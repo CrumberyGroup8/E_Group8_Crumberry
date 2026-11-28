@@ -32,3 +32,16 @@ butter-and-crumb-p3/
 1. Open the project folder (`butter-and-crumb-p3`) in **Visual Studio Code** (`File` → `Open Folder...`).
 2. Install the **Live Server** extension (`ritwickdey.LiveServer`) from the Extensions panel (`Ctrl+Shift+X`).
 3. Open `index.html`, `world-of-desserts.html`, or `gluten-free-desserts.html` and click **Go Live** in the bottom-right status bar.
+   
+## Feature Table (Person 3: Traditional Sweets, World of Desserts, Gluten-Free Desserts)
+
+| Feature | Category | Page | Member |
+|---|---|---|---|
+| Dessert cards generated from a JavaScript data array (js/data.js) | Data & Display | All 3 pages | Arooj Fatima (26I-3243) |
+| Live search with clear button and "no results" message | Data & Display | Traditional Sweets | Arooj Fatima (26I-3243) |
+| Filter pills (All, Vegetarian, Gluten-Free, Chilled) and continent filter | Data & Display | Traditional Sweets, World of Desserts | Arooj Fatima (26I-3243) |
+| Editable PKR price input on each card | Forms & Input | All 3 pages | Arooj Fatima (26I-3243) |
+| Cart and custom prices saved in localStorage across pages and reloads | State & Memory | All 3 pages | Arooj Fatima (26I-3243) |
+| Slide-over cart drawer and toast notifications | Interaction | All 3 pages | Arooj Fatima (26I-3243) |
+| Cart subtotal calculation in PKR | Logic & Calculation | All 3 pages | Arooj Fatima (26I-3243) |
+| Mobile hamburger menu, skip link, ARIA labels and live regions | Responsive & Accessible | All 3 pages | Arooj Fatima (26I-3243) |
