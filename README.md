@@ -45,3 +45,8 @@ butter-and-crumb-p3/
 | Slide-over cart drawer and toast notifications | Interaction | All 3 pages | Arooj Fatima (26I-3243) |
 | Cart subtotal calculation in PKR | Logic & Calculation | All 3 pages | Arooj Fatima (26I-3243) |
 | Mobile hamburger menu, skip link, ARIA labels and live regions | Responsive & Accessible | All 3 pages | Arooj Fatima (26I-3243) |
+
+## Contribution Table
+| Name | Roll No | Pages Built | Features Built |
+|---|---|---|---|
+| Arooj Fatima | 26I-3243 | Traditional Sweets, World of Desserts, Gluten-Free Desserts | Data-driven dessert cards, live search, filter pills and continent filter, editable PKR prices, localStorage cart, cart drawer with toast notifications, PKR subtotal, mobile menu with accessibility features |
