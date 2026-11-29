@@ -1,4 +1,4 @@
-# SE-E_Group08_Crumbery)
+# SE-E_Group08_Crumbery
 
 ## Theme
 Theme #20: Home Bakery
