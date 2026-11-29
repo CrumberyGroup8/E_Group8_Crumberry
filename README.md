@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
  # SE-E_Group08_Crumbery
 # — Traditional Sweets, World of Desserts & Gluten-Free Desserts
 
