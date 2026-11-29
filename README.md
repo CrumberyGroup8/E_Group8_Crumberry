@@ -73,7 +73,7 @@ Theme #20: Home Bakery
   - **24-Hour Sourdough & Lamination Schedule:** Responsive 4-column timeline highlighting daily levain refresh, cultured butter lamination, and hearth bakes.
   - **Regional Millers & Ingredient Provenance:** Structured specification table tracking extraction rates, butterfat percentages, and local suppliers.
   - **Interactive Baker's FAQ Accordion:** Powered by `js/about.js` with full WAI-ARIA (`aria-expanded`, `aria-controls`) accessibility.
-=======
+
 # SE-E_Group08_Crumbery
 ## My Contributions:
 I'm responsible for developing the **Add to Cart, Checkout, and Account** pages. These sections allow users to manage selected products, place orders, and access their account details, providing a simple and user-friendly shopping experience.
