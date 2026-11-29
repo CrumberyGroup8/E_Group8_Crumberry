@@ -111,24 +111,33 @@ function renderTiers(member, current) {
 
 /* ---------- rewards catalogue ---------- */
 
+const REWARD_ICONS = {
+  'free-croissant': `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 13.11l5.79-3.21c1.89-1.05 4.79 1.78 3.71 3.71l-3.22 5.81C8.8 23.16.79 15.23 4.6 13.11z"/><path d="M10.5 9.5L12 2l4 3-1 5"/><path d="M14.5 13.5L22 12l-3-4-5 1"/></svg>`,
+  'free-delivery': `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>`,
+  'free-cake': `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>`,
+};
+
 function renderCatalog(member) {
+  const themes = ['scallop-bubble--terracotta', 'scallop-bubble--plum', 'scallop-bubble--butter'];
   $('#redeemCatalog').innerHTML = REWARDS.redemptions
-    .map((r) => {
+    .map((r, idx) => {
       const short = r.cost - member.balance;
+      const theme = themes[idx % themes.length];
+      const icon = REWARD_ICONS[r.id] || REWARD_ICONS['free-croissant'];
       return `
         <div class="col-12 col-md-4">
-          <article class="product-card">
-            <div class="product-card__media"><img src="${r.image}" alt="${esc(r.title)}" loading="lazy"></div>
-            <div class="product-card__cat">${r.category}</div>
-            <h3 class="product-card__title">${r.title}</h3>
-            <div class="product-card__footer">
-              <span class="product-card__price">${fmt(r.cost)} pts</span>
-              ${
-                short > 0
-                  ? `<button type="button" class="pill-btn pill-btn--sm" disabled>Need ${fmt(short)} pts</button>`
-                  : `<button type="button" class="pill-btn pill-btn--sm" data-redeem="${r.id}">Redeem +</button>`
-              }
+          <article class="scallop-bubble ${theme} h-100 text-center p-4">
+            <div class="scallop-bubble__badge" style="width: 68px; height: 68px;">
+              ${icon}
             </div>
+            <div class="small text-uppercase fw-bold opacity-75" style="letter-spacing: 0.08em;">${r.category}</div>
+            <h3 class="scallop-bubble__title fs-5 my-1">${r.title}</h3>
+            <div class="fw-bold fs-5 mb-2">${fmt(r.cost)} pts</div>
+            ${
+              short > 0
+                ? `<button type="button" class="pill-btn pill-btn--sm" disabled style="opacity: 0.75;">Need ${fmt(short)} pts</button>`
+                : `<button type="button" class="pill-btn pill-btn--sm" data-redeem="${r.id}">Redeem +</button>`
+            }
           </article>
         </div>`;
     })

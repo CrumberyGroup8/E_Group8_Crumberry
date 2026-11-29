@@ -55,7 +55,28 @@
 
   <main id="mainContent" class="container-xl py-5">
     <!-- ==================== CAKE STUDIO ==================== -->
-    <section id="cakeStudioSection" aria-labelledby="studioHeading">
+    <!-- 3-Item Scallop Bubble Highlights -->
+    <section class="mt-5 reveal-on-scroll" aria-label="Bakery highlights">
+      <div class="bubble-cluster">
+        <div class="scallop-bubble scallop-bubble--terracotta">
+          <span class="scallop-bubble__badge">01</span>
+          <h2 class="scallop-bubble__title">3D Custom Studio</h2>
+          <p class="scallop-bubble__desc">Spin, slice &amp; layer your dream cake with instant PKR pricing.</p>
+        </div>
+        <div class="scallop-bubble scallop-bubble--plum">
+          <span class="scallop-bubble__badge">02</span>
+          <h2 class="scallop-bubble__title">F-7 Markaz Oven</h2>
+          <p class="scallop-bubble__desc">Small-batch sourdough, French butter pastries &amp; celebration cakes.</p>
+        </div>
+        <div class="scallop-bubble scallop-bubble--butter">
+          <span class="scallop-bubble__badge">03</span>
+          <h2 class="scallop-bubble__title">Sweet Rewards Club</h2>
+          <p class="scallop-bubble__desc">Earn points on every order for free croissants &amp; Islamabad delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cakeStudioSection" class="reveal-on-scroll" aria-labelledby="studioHeading">
       <div class="text-center mb-4">
         <span class="sticker sticker--terracotta sticker--sm mb-2">3d cake studio</span>
         <h2 id="studioHeading" class="display-headline display-headline--section">
@@ -130,7 +151,11 @@
           <h3 class="opt-title"><span class="opt-num">10</span>Dietary <small class="opt-small">(optional)</small></h3>
           <div class="chip-row" id="optDiet"></div>
 
-          <h3 class="opt-title"><label for="optNotes"><span class="opt-num">11</span>Anything else?</label></h3>
+          <h3 class="opt-title"><label for="optDate"><span class="opt-num">11</span>Preferred Date <small class="opt-small">(24h+ notice)</small></label></h3>
+          <input type="date" class="form-control crumb-input" id="optDate">
+          <p id="dateWarning" class="small fw-bold text-terracotta mt-2 mb-0 d-none" role="alert"></p>
+
+          <h3 class="opt-title"><label for="optNotes"><span class="opt-num">12</span>Anything else?</label></h3>
           <textarea class="form-control crumb-input" id="optNotes" rows="3" placeholder="Theme, allergies, the colour of the party napkins…"></textarea>
 
           <div class="price-panel mt-4" aria-live="polite">
@@ -153,6 +178,10 @@
             </details>
           </div>
           <p id="afterAdd" class="studio-feedback d-none">Added. <a href="estimate.html">Open the estimator</a> to see delivery time and total, or keep designing.</p>
+          <div id="orderConfirmCard" class="p-3 rounded-4 mt-3 d-none" style="background: var(--plum); color: var(--cream);" role="status">
+            <div class="fw-bold mb-1">Order Estimate Confirmed · <span id="confirmOrderNum">#1043</span></div>
+            <div class="small" id="confirmOrderDetails"></div>
+          </div>
           <p id="studioFeedback" class="studio-feedback d-none" role="status"></p>
         </div>
       </div>
@@ -167,7 +196,7 @@
     </section>
 
     <!-- ==================== STORY SECTION (Reference Match) ==================== -->
-    <section class="story-section mt-5" aria-labelledby="storyHeading">
+    <section class="story-section editorial-band editorial-band--terracotta mt-5 reveal-on-scroll" aria-labelledby="storyHeading">
       <div class="row align-items-center g-4">
         <div class="col-12 col-lg-5">
           <img src="assets/images/croissant.jpg" alt="Fresh butter croissants dusted with sugar in the Crumbery kitchen" class="rounded-4 w-100 object-fit-cover" style="max-height: 360px;" loading="lazy">
@@ -188,7 +217,7 @@
     </section>
 
     <!-- ==================== PROMO CARDS ==================== -->
-    <section class="row g-4 mt-4" aria-label="Featured promotions">
+    <section class="row g-4 mt-4 reveal-on-scroll" aria-label="Featured promotions">
       <div class="col-12 col-md-6">
         <div class="promo-card promo-card--butter h-100 d-flex flex-column justify-content-between">
           <div>
@@ -220,7 +249,7 @@
     </section>
 
     <!-- ==================== MARQUEE SHOWCASE ==================== -->
-    <section class="marquee-showcase my-5" aria-hidden="true">
+    <section class="marquee-showcase my-5 reveal-on-scroll" aria-hidden="true">
       <div class="marquee-band">
         <div class="marquee-band__track">
           <span class="marquee-band__text">FRESHLY BAKED IN ISLAMABAD &bull;</span>
@@ -288,5 +317,65 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="js/layout.js"></script>
   <script type="module" src="js/studio.js"></script>
+  <script>
+    (function () {
+      const dateInput = document.getElementById('optDate');
+      const warnEl = document.getElementById('dateWarning');
+      const addBtn = document.getElementById('addToEstimateBtn');
+      const confirmCard = document.getElementById('orderConfirmCard');
+      const confirmNum = document.getElementById('confirmOrderNum');
+      const confirmDetails = document.getElementById('confirmOrderDetails');
+      if (!dateInput || !warnEl || !addBtn) return;
+
+      const getRequiredDays = () => {
+        const dietActive = document.querySelector('#optDiet .is-selected, #optDiet [aria-pressed="true"]');
+        const dietText = (dietActive?.textContent || '').toLowerCase();
+        if (dietText.includes('gluten') || dietText.includes('sugar')) return 5;
+        const layersActive = document.querySelector('#optLayers .is-selected, #optLayers [aria-pressed="true"]');
+        const layerNum = parseInt(layersActive?.textContent || '1', 10);
+        return layerNum >= 2 ? 3 : 1;
+      };
+
+      const validateDate = () => {
+        if (!dateInput.value) {
+          warnEl.classList.add('d-none');
+          addBtn.disabled = false;
+          return true;
+        }
+        const reqDays = getRequiredDays();
+        const minDate = new Date();
+        minDate.setHours(0, 0, 0, 0);
+        minDate.setDate(minDate.getDate() + reqDays);
+        const picked = new Date(dateInput.value + 'T00:00:00');
+        if (picked < minDate) {
+          const minStr = minDate.toLocaleDateString('en-PK', { month: 'short', day: 'numeric', year: 'numeric' });
+          warnEl.textContent = reqDays === 5
+            ? `Gluten-free / sugar-free cakes need 5 days' notice — pick ${minStr} or later.`
+            : `${reqDays === 3 ? 'Multi-tier cakes need 3 days' : 'Custom cakes need 24 hours'}' notice — pick ${minStr} or later.`;
+          warnEl.classList.remove('d-none');
+          addBtn.disabled = true;
+          return false;
+        }
+        warnEl.classList.add('d-none');
+        addBtn.disabled = false;
+        return true;
+      };
+
+      dateInput.addEventListener('change', validateDate);
+      document.getElementById('optLayers')?.addEventListener('click', () => setTimeout(validateDate, 50));
+      document.getElementById('optDiet')?.addEventListener('click', () => setTimeout(validateDate, 50));
+
+      addBtn.addEventListener('click', () => {
+        if (!validateDate() || !confirmCard || !confirmNum || !confirmDetails) return;
+        const orderId = '#' + (1043 + Math.floor(Math.random() * 90));
+        const priceText = document.getElementById('cakePrice')?.textContent || 'Rs 0';
+        const layersText = document.querySelector('#optLayers .is-selected, #optLayers [aria-pressed="true"]')?.textContent || '1';
+        const dateText = dateInput.value || 'Earliest available';
+        confirmNum.textContent = orderId;
+        confirmDetails.textContent = `Date: ${dateText} · Tiers/Layers: ${layersText} · Total: ${priceText}`;
+        confirmCard.classList.remove('d-none');
+      });
+    })();
+  </script>
 </body>
 </html>

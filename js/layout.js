@@ -58,6 +58,10 @@ function renderHeader(targetEl) {
         <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close navigation"></button>
       </div>
       <div class="offcanvas-body d-flex flex-column gap-3">
+        <div class="d-flex align-items-center justify-content-between p-2 rounded-3" style="background: rgba(201, 80, 58, 0.14);">
+          <span class="small fw-bold">Hi Baker</span>
+          <span class="badge rounded-pill" style="background: var(--terracotta); color: var(--cream);">680 pts</span>
+        </div>
         <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
           ${[...NAV_LEFT, ...NAV_RIGHT].map((item) => `
             <li>
@@ -67,6 +71,10 @@ function renderHeader(targetEl) {
             </li>
           `).join('')}
         </ul>
+        <div class="mt-auto pt-3 border-top small opacity-75">
+          <div>Contact: <strong>0342-87498125</strong></div>
+          <div>crumbery@gmail.com</div>
+        </div>
       </div>
     </div>
   `;
@@ -118,8 +126,14 @@ function renderFooter(targetEl) {
           </div>
         </div>
 
-        <div class="text-center small opacity-50 mt-4 pt-3 border-top border-light border-opacity-10">
-          &copy; ${new Date().getFullYear()} Crumbery Bakery Islamabad. All prices in PKR.
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 small opacity-75 mt-4 pt-3 border-top border-light border-opacity-10">
+          <span>&copy; ${new Date().getFullYear()} Crumbery Bakery Islamabad. All prices in PKR.</span>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="index.html#storyHeading" class="text-cream text-decoration-none">About Us</a>
+            <a href="estimate.html" class="text-cream text-decoration-none">Contact</a>
+            <span>crumbery@gmail.com</span>
+            <span>0342-87498125</span>
+          </div>
         </div>
       </div>
     </footer>
@@ -141,12 +155,45 @@ function renderFooter(targetEl) {
   });
 }
 
+function initScrollReveal() {
+  const targets = document.querySelectorAll('.reveal-on-scroll');
+  if (!targets.length) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  document.documentElement.classList.add('js-reveal');
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+
+  // Safety fallback so nothing ever stays hidden if scroll triggers don't fire
+  setTimeout(() => {
+    targets.forEach((el) => el.classList.add('is-visible'));
+  }, 1800);
+}
+
 export function initLayout() {
   const headerSlot = document.getElementById('siteHeaderSlot');
   const footerSlot = document.getElementById('siteFooterSlot');
 
   if (headerSlot) renderHeader(headerSlot);
   if (footerSlot) renderFooter(footerSlot);
+  initScrollReveal();
 }
 
 initLayout();

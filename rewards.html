@@ -43,8 +43,28 @@
   <main id="mainContent" class="container-xl py-5">
     <!-- ==================== DASHBOARD SECTIONS ==================== -->
     <div id="rewardsDashboard">
+      <!-- Personalized Greeting & Signup Banner -->
+      <section class="editorial-band editorial-band--terracotta mb-4 reveal-on-scroll" aria-label="Member rewards banner">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+          <div>
+            <p class="mb-1 fw-bold fs-5" id="rewardsGreetingBanner">
+              Hi <span id="bannerMemberName">Baker</span>, you have <span id="bannerPoints">680</span> pts = <span id="bannerDiscount">5%</span> off on your next order!
+            </p>
+            <p class="mb-0 small opacity-75" id="bannerSubNote">Toggle below to apply your points automatically on your next estimate.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="pill-btn pill-btn--sm pill-btn--plum" id="usePointsToggleBtn" aria-pressed="false">
+              Use my Points
+            </button>
+            <button type="button" class="pill-btn pill-btn--sm" style="background: var(--butter); color: var(--choco); border-color: var(--butter);" id="signupBonusBtn">
+              New here? Sign up to earn 100 pts!
+            </button>
+          </div>
+        </div>
+      </section>
+
       <!-- Tier Progress -->
-      <section class="p-4 rounded-4 mb-5" style="background: var(--tan);" aria-labelledby="progressHeading">
+      <section class="editorial-band editorial-band--plum mb-5 reveal-on-scroll" aria-labelledby="progressHeading">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
           <h2 id="progressHeading" class="h5 fw-bold mb-0">Progress to Crust Tier</h2>
           <span class="small fw-bold text-terracotta" id="pointsToNextText">1,320 points to Crust</span>
@@ -56,7 +76,7 @@
       </section>
 
       <!-- Membership Tiers -->
-      <section class="mb-5" aria-labelledby="tiersHeading">
+      <section class="mb-5 reveal-on-scroll" aria-labelledby="tiersHeading">
         <div class="text-center mb-4">
           <span class="sticker sticker--sm mb-2"><span id="tierCountLabel">3</span> sweet levels</span>
           <h2 id="tiersHeading" class="display-headline display-headline--section">Membership Tiers</h2>
@@ -66,7 +86,7 @@
       </section>
 
       <!-- Ways to Earn -->
-      <section class="mb-5" aria-labelledby="earnHeading">
+      <section class="mb-5 reveal-on-scroll" aria-labelledby="earnHeading">
         <h2 id="earnHeading" class="display-headline display-headline--sub mb-3">Ways to Earn</h2>
         <div class="row g-3">
           <div class="col-6 col-md-4 col-lg"><div class="earn-card"><div class="fw-bold">Place Orders</div><div class="small opacity-75">1–1.5 pts / Rs 100</div></div></div>
@@ -75,10 +95,33 @@
           <div class="col-6 col-md-6 col-lg"><div class="earn-card"><div class="fw-bold">Refer a Friend</div><div class="small opacity-75">+150 pts</div></div></div>
           <div class="col-12 col-md-6 col-lg"><div class="earn-card"><div class="fw-bold">Birthday Bonus</div><div class="small opacity-75">+200 pts</div></div></div>
         </div>
+
+        <!-- Once-a-Month / New-User Mini-Game under Ways to Earn -->
+        <div class="editorial-band editorial-band--plum mt-4" aria-labelledby="miniGameHeading">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <div>
+              <span class="sticker sticker--terracotta mb-2">monthly bake challenge</span>
+              <h3 id="miniGameHeading" class="h4 fw-bold mb-1">Oven Timer Challenge</h3>
+              <p class="small mb-0 opacity-75">Stop the oven needle in the golden-crust zone (40%–60%) to win up to 75 Sweet Points. Playable once every 30 days.</p>
+            </div>
+            <span class="badge rounded-pill px-3 py-2" id="gameEligibilityBadge" style="background: var(--butter); color: var(--choco);">Checking...</span>
+          </div>
+
+          <div class="p-3 rounded-4 mt-3" style="background: rgba(252, 235, 216, 0.12);">
+            <div class="position-relative rounded-pill overflow-hidden mb-3" style="height: 22px; background: rgba(252, 235, 216, 0.22);">
+              <div style="position: absolute; left: 40%; width: 20%; top: 0; bottom: 0; background: var(--terracotta); opacity: 0.85;"></div>
+              <div id="ovenNeedle" style="position: absolute; left: 0%; top: 0; bottom: 0; width: 6px; background: var(--butter); border-radius: 999px;"></div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <button type="button" class="pill-btn pill-btn--sm pill-btn--terracotta" id="ovenGameBtn">Start Oven</button>
+              <p class="small mb-0 fw-bold" id="ovenGameStatus" aria-live="polite">Ready to bake!</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Redeem Rewards Catalog -->
-      <section class="mb-5" aria-labelledby="redeemHeading">
+      <section class="mb-5 reveal-on-scroll" aria-labelledby="redeemHeading">
         <div class="d-flex align-items-center justify-content-between mb-3">
           <h2 id="redeemHeading" class="display-headline display-headline--sub mb-0">Redeem Rewards</h2>
         </div>
@@ -87,7 +130,7 @@
       </section>
 
       <!-- Points History -->
-      <section class="mb-5" aria-labelledby="historyHeading">
+      <section class="mb-5 reveal-on-scroll" aria-labelledby="historyHeading">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
           <h2 id="historyHeading" class="display-headline display-headline--sub mb-0">Points History</h2>
           <div class="d-flex gap-2" role="group" aria-label="Filter points history">
@@ -113,7 +156,7 @@
       </section>
 
       <!-- Rewards FAQ -->
-      <section aria-labelledby="rewardsFaqHeading">
+      <section class="reveal-on-scroll" aria-labelledby="rewardsFaqHeading">
         <h2 id="rewardsFaqHeading" class="display-headline display-headline--sub mb-3">Rewards FAQ</h2>
         <div class="accordion faq-accordion" id="rewardsFaq">
           <div class="accordion-item">
@@ -179,5 +222,104 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="js/layout.js"></script>
   <script type="module" src="js/rewards.js"></script>
+  <script>
+    (function () {
+      const useBtn = document.getElementById('usePointsToggleBtn');
+      const signupBtn = document.getElementById('signupBonusBtn');
+      const ptsEl = document.getElementById('bannerPoints');
+      const subNote = document.getElementById('bannerSubNote');
+      if (useBtn) {
+        let active = localStorage.getItem('crumbery_use_points') === '1';
+        const syncUse = () => {
+          useBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          useBtn.textContent = active ? 'Using Points (Active)' : 'Use my Points';
+          if (subNote) subNote.textContent = active ? 'Points discount will be applied on your next order.' : 'Toggle below to apply your points automatically on your next estimate.';
+        };
+        syncUse();
+        useBtn.addEventListener('click', () => {
+          active = !active;
+          localStorage.setItem('crumbery_use_points', active ? '1' : '0');
+          syncUse();
+        });
+      }
+      if (signupBtn && ptsEl) {
+        if (localStorage.getItem('crumbery_signup_bonus') === '1') {
+          signupBtn.textContent = '100 Bonus Pts Claimed!';
+          signupBtn.disabled = true;
+        }
+        signupBtn.addEventListener('click', () => {
+          if (localStorage.getItem('crumbery_signup_bonus') === '1') return;
+          localStorage.setItem('crumbery_signup_bonus', '1');
+          const cur = parseInt(ptsEl.textContent.replace(/,/g, ''), 10) || 680;
+          ptsEl.textContent = (cur + 100).toLocaleString();
+          signupBtn.textContent = '100 Bonus Pts Claimed!';
+          signupBtn.disabled = true;
+        });
+      }
+
+      // 30-Day / New-User Oven Timer Mini-Game
+      const GAME_KEY = 'crumbery_minigame_last_played';
+      const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+      const gameBtn = document.getElementById('ovenGameBtn');
+      const needle = document.getElementById('ovenNeedle');
+      const gameStatus = document.getElementById('ovenGameStatus');
+      const badge = document.getElementById('gameEligibilityBadge');
+
+      if (gameBtn && needle && gameStatus && badge) {
+        const lastPlayed = parseInt(localStorage.getItem(GAME_KEY) || '0', 10);
+        const now = Date.now();
+        const elapsed = now - lastPlayed;
+        const canPlay = !lastPlayed || elapsed >= THIRTY_DAYS_MS;
+
+        if (!canPlay) {
+          const daysLeft = Math.ceil((THIRTY_DAYS_MS - elapsed) / (24 * 60 * 60 * 1000));
+          badge.textContent = `Next play in ${daysLeft}d`;
+          gameBtn.disabled = true;
+          gameBtn.textContent = 'Already Played';
+          gameStatus.textContent = `You already claimed your monthly bake! Come back in ${daysLeft} day(s).`;
+        } else {
+          badge.textContent = 'Eligible Now';
+          let running = false;
+          let pos = 0;
+          let dir = 1;
+          let rafId = null;
+
+          const tick = () => {
+            pos += dir * 1.9;
+            if (pos >= 98) { pos = 98; dir = -1; }
+            if (pos <= 0) { pos = 0; dir = 1; }
+            needle.style.left = pos + '%';
+            if (running) rafId = requestAnimationFrame(tick);
+          };
+
+          gameBtn.addEventListener('click', () => {
+            if (!running) {
+              running = true;
+              gameBtn.textContent = 'Pull Out Now!';
+              gameStatus.textContent = 'Watch the needle — hit the terracotta zone!';
+              rafId = requestAnimationFrame(tick);
+            } else {
+              running = false;
+              cancelAnimationFrame(rafId);
+              localStorage.setItem(GAME_KEY, String(Date.now()));
+              const inSweetSpot = pos >= 40 && pos <= 60;
+              const won = inSweetSpot ? 75 : 15;
+              const cur = parseInt((ptsEl?.textContent || '680').replace(/,/g, ''), 10) || 680;
+              const nextTotal = cur + won;
+              if (ptsEl) ptsEl.textContent = nextTotal.toLocaleString();
+              const heroPts = document.getElementById('heroPointsCount');
+              if (heroPts) heroPts.textContent = `${nextTotal.toLocaleString()} pts`;
+              badge.textContent = 'Next play in 30d';
+              gameBtn.disabled = true;
+              gameBtn.textContent = 'Played';
+              gameStatus.textContent = inSweetSpot
+                ? `Golden crust! You won +${won} Sweet Points!`
+                : `Slightly ${pos < 40 ? 'underbaked' : 'overbaked'} — you still earned +${won} pts!`;
+            }
+          });
+        }
+      }
+    })();
+  </script>
 </body>
 </html>

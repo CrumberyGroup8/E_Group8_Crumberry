@@ -326,10 +326,7 @@ function renderMenu() {
       return `
         <div class="col-12 col-sm-6">
           <article class="product-card" style="background: var(--cream);">
-            <button type="button" class="product-card__media border-0 p-0 text-start w-100 position-relative" data-detail-id="${item.id}" aria-label="View details for ${escapeHtml(item.name)}">
-              <img src="${item.image}" alt="${escapeHtml(item.name)}" loading="lazy">
-              ${badgeHtml}
-            </button>
+            ${badgeHtml ? `<div class="mb-2">${badgeHtml}</div>` : ''}
             <div class="product-card__cat">${escapeHtml(item.category)}</div>
             <h3 class="product-card__title">
               <button type="button" class="btn btn-link p-0 text-start text-decoration-none fw-bold" style="color: var(--choco); font-size: inherit;" data-detail-id="${item.id}">

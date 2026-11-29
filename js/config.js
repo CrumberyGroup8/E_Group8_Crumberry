@@ -65,7 +65,7 @@ export const REWARDS = {
     {
       id: 'crumb',
       name: 'Crumb',
-      label: 'Entry',
+      label: '0–499 pts · up to 5% off',
       minPoints: 0,
       discountRate: 0.05,
       earnPer100: 1,
@@ -76,7 +76,7 @@ export const REWARDS = {
     {
       id: 'loaf',
       name: 'Loaf',
-      label: 'Regular',
+      label: '500–1499 pts · 10–15% off',
       minPoints: 500,
       discountRate: 0.1,
       earnPer100: 1.25,
@@ -87,8 +87,8 @@ export const REWARDS = {
     {
       id: 'crust',
       name: 'Crust',
-      label: 'Elite',
-      minPoints: 2000,
+      label: '1500+ pts · 20–25% off',
+      minPoints: 1500,
       discountRate: 0.2,
       earnPer100: 1.5,
       freeDelivery: true,
@@ -97,9 +97,9 @@ export const REWARDS = {
     },
   ],
   redemptions: [
-    { id: 'free-croissant', title: 'Free Butter Croissant', category: 'Pastry Reward', cost: 150, image: 'assets/images/croissant.jpg' },
-    { id: 'free-delivery', title: 'Free Islamabad Delivery', category: 'Delivery Perk', cost: 200, image: 'assets/images/free-delivery.svg' },
-    { id: 'free-cake', title: 'Free 1 kg Custom Cake', category: 'Cake Reward', cost: 2500, image: 'assets/images/hero-cake.jpg' },
+    { id: 'free-croissant', title: 'Free Butter Croissant', category: 'Pastry Reward', cost: 150, image: 'assets/images/croissant-studio.jpg' },
+    { id: 'free-delivery', title: 'Free Islamabad Delivery', category: 'Delivery Perk', cost: 200, image: 'assets/images/free-delivery-studio.jpg' },
+    { id: 'free-cake', title: 'Free 1 kg Custom Cake', category: 'Cake Reward', cost: 2500, image: 'assets/images/custom-cake-studio.jpg' },
   ],
   pointsExpireMonths: 12,
 };

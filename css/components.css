@@ -95,66 +95,41 @@ a {
 /* ---------- 1. Striped Brown Frame ---------- */
 
 .striped-frame {
-  background-color: var(--choco);
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--choco) 0,
-    var(--choco) 24px,
-    var(--choco-stripe) 24px,
-    var(--choco-stripe) 48px
-  );
-  border-radius: var(--radius-section);
-  padding: 1rem 1.15rem 1.75rem;
-  color: var(--cream);
+  background: transparent;
+  border: none;
+  padding: 1rem 0 1.25rem;
+  color: #2C1810;
   position: relative;
 }
 
 @media (min-width: 768px) {
   .striped-frame {
-    padding: 1.25rem 2rem 2.25rem;
+    padding: 1.25rem 2rem 2rem;
   }
 }
 
-/* ---------- 2. Wavy Cream Panel ---------- */
+/* ---------- 2. Seamless Hero Panel (No Scallops) ---------- */
 
 .wavy-panel {
   position: relative;
-  background-color: var(--cream);
+  background-color: transparent;
   color: var(--choco);
-  border-radius: 28px;
-  padding: 3.25rem 1.25rem 3.5rem;
-  margin-top: 0.75rem;
-  /* Crisp scalloped edges top & bottom via radial-gradient mask */
-  --scallop-size: 28px;
-  background-clip: padding-box;
-}
-
-.wavy-panel::before,
-.wavy-panel::after {
-  content: '';
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  height: 14px;
-  /* "round" stretches the bumps slightly so the edge always ends on a whole bump */
-  background-repeat: round no-repeat;
-  background-size: 28px 14px;
-  pointer-events: none;
-}
-
-.wavy-panel::before {
-  top: -13px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 Q14 -6 28 14 Z' fill='%23FCEBD8'/%3E%3C/svg%3E");
-}
-
-.wavy-panel::after {
-  bottom: -13px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0 Q14 20 28 0 Z' fill='%23FCEBD8'/%3E%3C/svg%3E");
+  border-radius: 0;
+  padding: 2.25rem 1.25rem 2.5rem;
+  margin-top: 0.5rem;
 }
 
 @media (min-width: 768px) {
   .wavy-panel {
-    padding: 4rem 3rem 4.25rem;
+    padding: 2.75rem 3rem 3rem;
+  }
+
+  header.striped-frame .wavy-panel {
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
   }
 }
 
@@ -190,28 +165,32 @@ a {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(252, 235, 216, 0.85);
-  padding: 0.35rem 0.6rem;
+  color: #2C1810;
+  padding: 0.4rem 0.75rem;
   border-radius: var(--radius-pill);
   transition: color 0.2s ease, background-color 0.2s ease;
   white-space: nowrap;
 }
 
-.site-nav__link:hover,
+.site-nav__link:hover {
+  color: #6E4A75;
+  background-color: rgba(110, 74, 117, 0.1);
+}
+
 .site-nav__link[aria-current="page"] {
-  color: var(--butter);
-  background-color: rgba(252, 235, 216, 0.1);
+  color: var(--cream);
+  background-color: #C8523B;
 }
 
 .site-nav__brand {
   font-size: clamp(1.85rem, 3vw, 2.35rem);
-  color: var(--cream);
+  color: #2C1810;
   padding: 0 0.75rem;
   text-align: center;
 }
 
 .site-nav__brand:hover {
-  color: var(--butter);
+  color: #C8523B;
 }
 
 .site-nav__auth {
@@ -744,5 +723,250 @@ a {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================================================
+   Editorial Flow, Terracotta & Plum Accents, 3-Item Bubble Clusters & Motion
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Editorial full-width / seamless bands */
+.editorial-band {
+  position: relative;
+  border-radius: var(--radius-section);
+  padding: 2.5rem 1.5rem;
+  transition: transform 0.35s var(--ease-snappy), box-shadow 0.35s var(--ease-snappy);
+}
+
+@media (min-width: 768px) {
+  .editorial-band {
+    padding: 3rem 2.5rem;
+  }
+}
+
+.editorial-band--terracotta {
+  background: linear-gradient(135deg, var(--terracotta) 0%, #b5422e 100%);
+  color: var(--cream);
+  box-shadow: var(--shadow-soft);
+}
+
+.editorial-band--terracotta .text-muted,
+.editorial-band--terracotta p {
+  color: rgba(252, 235, 216, 0.92);
+}
+
+.editorial-band--plum {
+  background: linear-gradient(135deg, var(--plum) 0%, #461e38 100%);
+  color: var(--cream);
+  box-shadow: var(--shadow-soft);
+}
+
+.editorial-band--plum p {
+  color: rgba(252, 235, 216, 0.9);
+}
+
+/* Terracotta & Plum Stickers / Buttons */
+.sticker--terracotta {
+  background-color: var(--terracotta);
+  color: var(--cream);
+}
+
+.sticker--plum {
+  background-color: var(--plum);
+  color: var(--butter);
+}
+
+.pill-btn--plum {
+  background-color: var(--plum);
+  color: var(--cream);
+  border-color: var(--plum);
+}
+
+.pill-btn--plum:hover,
+.pill-btn--plum:focus-visible {
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--cream);
+}
+
+.pill-btn--terracotta {
+  background-color: var(--terracotta);
+  color: var(--cream);
+  border-color: var(--terracotta);
+}
+
+.pill-btn--terracotta:hover,
+.pill-btn--terracotta:focus-visible {
+  background-color: var(--plum);
+  border-color: var(--plum);
+  color: var(--cream);
+}
+
+/* 3-Item Scallop / Bubble Cluster */
+.bubble-cluster {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .bubble-cluster {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.scallop-bubble {
+  position: relative;
+  border-radius: 28px;
+  padding: 1.75rem 1.35rem;
+  text-align: center;
+  border: 2px dashed rgba(252, 235, 216, 0.35);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s var(--ease-snappy), box-shadow 0.3s var(--ease-snappy);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.scallop-bubble:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: var(--shadow-lift);
+}
+
+.scallop-bubble--terracotta {
+  background-color: var(--terracotta);
+  color: var(--cream);
+}
+
+.scallop-bubble--plum {
+  background-color: var(--plum);
+  color: var(--cream);
+}
+
+.scallop-bubble--butter {
+  background-color: var(--butter);
+  color: var(--choco);
+  border-color: rgba(59, 35, 20, 0.22);
+}
+
+.scallop-bubble__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  background: rgba(252, 235, 216, 0.2);
+}
+
+.scallop-bubble--butter .scallop-bubble__badge {
+  background: rgba(59, 35, 20, 0.12);
+  color: var(--terracotta);
+}
+
+.scallop-bubble__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.scallop-bubble__desc {
+  font-size: 0.88rem;
+  margin: 0;
+  opacity: 0.92;
+  line-height: 1.45;
+}
+
+/* Scroll-Driven Reveal Motion (Progressive Enhancement) */
+html.js-reveal .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s var(--ease-snappy), transform 0.6s var(--ease-snappy);
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Richer Terracotta & Plum Accents on Cards, Badges & Controls */
+.opt-num,
+.est-section__num {
+  background-color: var(--terracotta) !important;
+  color: var(--cream) !important;
+}
+
+.sticker {
+  background-color: var(--plum);
+  color: var(--butter);
+  border: 1px solid rgba(252, 235, 216, 0.25);
+}
+
+.product-card,
+.est-section {
+  border: 1px solid rgba(201, 80, 58, 0.14);
+  transition: transform 0.28s var(--ease-snappy), border-color 0.28s var(--ease-snappy), box-shadow 0.28s var(--ease-snappy);
+}
+
+.product-card:hover {
+  border-color: var(--plum);
+  box-shadow: var(--shadow-lift);
+}
+
+.pill-btn:hover,
+.pill-btn:focus-visible {
+  background-color: var(--plum);
+  border-color: var(--plum);
+  color: var(--cream);
+}
+
+/* One-Shot Page-Entry Intro Animation (Header/Hero Only) */
+@keyframes crumberyHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+header.striped-frame .wavy-panel {
+  animation: crumberyHeroEnter 0.55s var(--ease-snappy) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header.striped-frame .wavy-panel {
+    animation: none !important;
   }
 }
