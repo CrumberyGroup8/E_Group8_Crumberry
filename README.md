@@ -60,9 +60,15 @@ Theme #20: Home Bakery
 ## Contribution Table
 | Name | Roll No | Pages Built | Features Built |
 |------|---------|-------------|----------------|
-| Mian Muhammad Hashir | 26I-3278 | Home, About, Contact | Mobile hamburger navigation, contact form validation and success message |
+| Mian Muhammad Hashir | 26I-3278 | Home, About, Contact | 24-hour sourdough schedule, ingredient provenance table, interactive WAI-ARIA FAQ accordion (`js/about.js`), mobile navigation |
 | Muhammad Fahad | 26I-3224 | Menu, Cakes, Breads | Product cards from JavaScript data, search, category filters, sorting, add to cart |
 | Arooj Fatima | 26I-3243 | Pakistani Sweets, World Desserts, Gluten-Free | Continent filter, gluten-free product filtering, product cards, add to cart |
 | Imaan Asghar | 26I-3282 | Allergy Info, Custom Orders, Events | Allergen filters, custom order form with validation and review summary |
 | Tayyab Nisar | 26I-3218 | Cart, Payment, Login / Logout | Cart quantity and totals, promo codes, demo checkout, demo login/sign-up with browser storage |
  
+## About & Craft Page (`pages/about.html`)
+- **Contributor:** Mian Muhammad Hashir (`26I-3278`)
+- **Features & Architecture:**
+  - **24-Hour Sourdough & Lamination Schedule:** Responsive 4-column timeline highlighting daily levain refresh, cultured butter lamination, and hearth bakes.
+  - **Regional Millers & Ingredient Provenance:** Structured specification table tracking extraction rates, butterfat percentages, and local suppliers.
+  - **Interactive Baker's FAQ Accordion:** Powered by `js/about.js` with full WAI-ARIA (`aria-expanded`, `aria-controls`) accessibility.
