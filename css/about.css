@@ -1058,4 +1058,145 @@ ol {
   .visit-actions .btn {
     width: 100%;
   }
+  .schedule-section {
+  padding: 5rem 0;
+  background-color: #faf6f0;
+  border-top: 1px solid rgba(62, 43, 31, 0.1);
+}
+
+.schedule-section .section-header {
+  max-width: 680px;
+  margin-bottom: 2.75rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9c4a27;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  margin-top: 0.75rem;
+  color: #5c4b3e;
+  line-height: 1.65;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.schedule-card {
+  background: #ffffff;
+  border: 1px solid rgba(62, 43, 31, 0.12);
+  border-radius: 14px;
+  padding: 1.75rem 1.5rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.schedule-card:hover {
+  transform: translateY(-4px);
+  border-color: #9c4a27;
+  box-shadow: 0 12px 24px rgba(45, 30, 20, 0.08);
+}
+
+.schedule-time {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #9c4a27;
+  background: rgba(156, 74, 39, 0.1);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.schedule-card h3 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.2rem;
+  color: #2b1d14;
+  margin-bottom: 0.65rem;
+}
+
+.schedule-card p {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #5c4b3e;
+}
+
+/* ==========================================================================
+   Regional Millers & Ingredient Provenance Table
+   ========================================================================== */
+.provenance-section {
+  padding: 5rem 0;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(62, 43, 31, 0.1);
+}
+
+.provenance-table-wrap {
+  margin-top: 2rem;
+  overflow-x: auto;
+  border: 1px solid rgba(62, 43, 31, 0.14);
+  border-radius: 14px;
+  background: #fdfbf7;
+}
+
+.provenance-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 680px;
+}
+
+.provenance-table thead {
+  background-color: #2b1d14;
+  color: #faf6f0;
+}
+
+.provenance-table th {
+  padding: 1rem 1.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.provenance-table td {
+  padding: 1.1rem 1.25rem;
+  font-size: 0.95rem;
+  color: #3e2b1f;
+  border-bottom: 1px solid rgba(62, 43, 31, 0.1);
+}
+
+.provenance-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.provenance-table tbody tr:hover {
+  background-color: rgba(156, 74, 39, 0.05);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .schedule-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .schedule-section,
+  .provenance-section {
+    padding: 3.5rem 0;
+  }
+
+  .schedule-grid {
+    grid-template-columns: 1fr;
+  }
+}
 }
