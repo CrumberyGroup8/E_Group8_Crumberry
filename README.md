@@ -3,6 +3,8 @@
 
 A responsive, 3-page dessert showcase website for **Crumbery** built with semantic HTML, modular CSS, and vanilla JavaScript.
 
+- **About Page & Documentation:** Mian M. Hashir (26i-3278)
+
 ## Project Structure
 
 ```text
