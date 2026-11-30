@@ -83,7 +83,9 @@ function addToCart(productId, triggerButton) {
   if (triggerButton) {
     const originalHtml = triggerButton.innerHTML;
     triggerButton.classList.add("is-added");
-    triggerButton.innerHTML = "Added &#10003;";
+    triggerButton.innerHTML = triggerButton.classList.contains("bc-add-icon")
+      ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+      : "Added &#10003;";
     triggerButton.disabled = true;
     setTimeout(() => {
       triggerButton.classList.remove("is-added");

@@ -25,12 +25,12 @@ function createProductCardHtml(product) {
         <span class="bc-allergen-label">Allergens:</span>
         ${allergenPills}
       </div>
-      <div class="mt-auto d-flex gap-2">
-        <button type="button" class="bc-btn-primary flex-grow-1" data-add-cart="${product.id}">
-          Add to Cart
-        </button>
-        <button type="button" class="bc-btn-outline" data-quick-view="${product.id}" aria-label="View details for ${product.name}">
+      <div class="mt-auto bc-card-actions">
+        <button type="button" class="bc-details-btn" data-quick-view="${product.id}" aria-label="View details for ${product.name}">
           Details
+        </button>
+        <button type="button" class="bc-add-icon" data-add-cart="${product.id}" aria-label="Add ${product.name} to cart" title="Add to cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v5M9.5 14.5h5"/></svg>
         </button>
       </div>
     </article>
@@ -369,6 +369,12 @@ function initBreadsPage() {
 /* ==========================================================================
    Bootstrap App Initialization
    ========================================================================== */
+// Card quantity stepper (js/card-stepper.js) changes the cart through these
+window.CrumberyCardActions = {
+  add: (id) => addToCart(id),
+  change: (id, delta) => updateCartQuantity(id, delta),
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   updateCartBadge();
   renderCartDrawer();

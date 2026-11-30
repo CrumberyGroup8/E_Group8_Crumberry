@@ -2124,3 +2124,161 @@ html.js-reveal .reveal-on-scroll.is-visible:not(.reveal-done) .reveal-group > * 
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Product card actions (Menu, Cakes, Breads and the dessert pages):
+   a small "Details" pill bottom-left, a round add-to-cart icon bottom-right.
+   ========================================================================== */
+.bc-product-card > .bc-card-actions {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.85rem !important;
+}
+
+.bc-details-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding: 0 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--choco);
+  background: transparent;
+  border: 1.5px solid rgba(59, 35, 20, 0.35);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.bc-details-btn:hover {
+  border-color: var(--choco);
+  background-color: rgba(59, 35, 20, 0.06);
+}
+
+.bc-add-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--cream);
+  background-color: var(--choco);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.bc-add-icon:hover {
+  background-color: var(--terracotta);
+  transform: scale(1.06);
+}
+
+.bc-add-icon.is-added {
+  background-color: var(--terracotta);
+}
+
+.bc-details-btn:focus-visible,
+.bc-add-icon:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-add-icon,
+  .bc-add-icon:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Tag chips (allergens / dessert details): same look on every page, including
+   the dessert pages, which don't load css/style.css */
+.bc-allergen-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.bc-allergen-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(74, 44, 29, 0.75);
+  margin-right: 0.15rem;
+}
+
+.bc-allergen-tag {
+  background-color: var(--cream);
+  border: 1px solid rgba(74, 44, 29, 0.2);
+  color: var(--choco);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+/* Full-width add button inside the dessert Details popup */
+.cb-details .bc-btn-primary {
+  min-height: 44px;
+  justify-content: center;
+}
+
+/* Quantity stepper that replaces the add-to-cart icon once the item is in the cart
+   (js/card-stepper.js): [ − qty + ], same height as the icon it replaces */
+.bc-qty {
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0 0.25rem;
+  color: var(--cream);
+  background-color: var(--choco);
+  border-radius: var(--radius-pill);
+}
+
+.bc-qty[hidden],
+.bc-add-icon[hidden] {
+  display: none !important;
+}
+
+.bc-qty__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  padding: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bc-qty__btn:hover {
+  background-color: rgba(252, 235, 216, 0.16);
+}
+
+.bc-qty__btn:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 1px;
+}
+
+.bc-qty__num {
+  min-width: 1.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

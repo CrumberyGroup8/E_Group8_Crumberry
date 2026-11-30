@@ -311,3 +311,107 @@
     display: none; /* icons only, to leave room for the search field */
   }
 }
+
+/* ==========================================================================
+   Dessert cards use the same .bc-product-card markup as Menu / Cakes / Breads
+   (styled in css/theme.css). The dessert pages don't load Bootstrap, so the few
+   utility classes that card markup relies on are filled in here.
+   ========================================================================== */
+.desserts-grid .bc-product-card > p.small {
+  margin-bottom: 0.5rem !important;
+}
+
+.desserts-grid .bc-allergen-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* ---------- Dessert "Details" popup (same content as the bakery quick view) ---------- */
+.cb-details {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  overflow: auto;
+  color: var(--choco, #3b2314);
+  background-color: var(--cream, #fcebd8);
+  border: 1.5px solid rgba(59, 35, 20, 0.15);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(59, 35, 20, 0.3);
+}
+
+.cb-details::backdrop {
+  background: rgba(30, 18, 10, 0.55);
+}
+
+.cb-details__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+  width: 2.2rem;
+  height: 2.2rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--choco, #3b2314);
+  background-color: var(--cream, #fcebd8);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.cb-details__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.cb-details__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem 1.4rem 1.5rem;
+}
+
+.cb-details__badge {
+  position: static !important;
+  align-self: flex-start;
+}
+
+.cb-details__title {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.cb-details__price,
+.cb-details__desc {
+  margin: 0;
+}
+
+.cb-details__desc {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--choco-muted, #6b5547);
+}
+
+.cb-details .bc-allergen-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Cards in a row share one height, so Details / add-to-cart line up (as on Menu) */
+.desserts-grid {
+  align-items: stretch !important;
+}
+
+.desserts-grid > .bc-product-card {
+  height: auto !important; /* a % height in a flex row blocks the stretch */
+  align-self: stretch;
+}
