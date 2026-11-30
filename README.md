@@ -4,7 +4,7 @@
 Theme #20: Home Bakery
 
 ## Links
-- Live Website: https://crumberygroup8.github.io/E_Group8_Crumberry/
+- Live Website: https://crumberygroup8.github.io/E_Group8_Crumbery/
 - Google Form:  https://forms.gle/DyTiR33fZZ1Uhv4GA
 
 ## Feature Table
