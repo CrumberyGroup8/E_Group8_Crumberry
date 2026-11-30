@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Hero section — two-col layout, flavour ribbon, scalloped edge
+   These rules are scoped to .hero-* so they don't touch the Studio below.
+   ========================================================================== */
+
+/* ---- Hero wrapper container ---- */
+/* The striped-frame <header> gets overflow hidden so the rotated ribbon
+   and scallop edge can't cause horizontal scroll. */
+.striped-frame {
+  overflow: hidden;
+}
+
+/* ---- Two-column hero panel ---- */
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2.25rem 1.25rem 0;
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .hero-panel {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem 2rem 0;
+    /* Fill roughly the viewport height minus nav + ribbon + scallop */
+    min-height: calc(100svh - 180px);
+  }
+}
+
+/* ---- Left: text ---- */
+.hero-panel__text {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Mobile: centre-align text */
+@media (max-width: 1023.98px) {
+  .hero-panel__text {
+    align-items: center;
+    text-align: center;
+  }
+  .hero-panel__text .doodle-line {
+    margin-inline: auto;
+  }
+}
+
+.hero-panel__sub {
+  max-width: 520px;
+  color: var(--choco-muted);
+}
+
+@media (max-width: 1023.98px) {
+  .hero-panel__sub {
+    max-width: 540px;
+  }
+}
+
+/* ---- Right: 3D cake column ---- */
+.hero-panel__cake-col {
+  flex: 1 1 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  /* Reserve space to avoid layout shift */
+  min-height: 420px;
+}
+
+@media (max-width: 1023.98px) {
+  .hero-panel__cake-col {
+    min-height: 340px;
+    width: 100%;
+  }
+}
+
+/* The <a> wrapper is a transparent overlay — it must not clip the 3D cake */
+.hero-cake-link {
+  display: block;
+  width: 100%;
+  flex: 1;
+  cursor: pointer;
+  border-radius: 999px 999px 24px 24px;
+  transition: filter 0.2s ease;
+}
+
+.hero-cake-link:hover {
+  filter: brightness(1.03);
+}
+
+.hero-cake-link:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 4px;
+}
+
+/* The mount point for heroCakeStage shares the same .c3d styles */
+.hero-cake-stage {
+  position: relative;
+  height: 420px;
+  width: 100%;
+  /* Same 3D perspective as the Studio .c3d */
+  perspective: 1100px;
+  perspective-origin: 50% 25%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  border-radius: 999px 999px 24px 24px;
+  background-color: var(--tan);
+  background-image: repeating-linear-gradient(90deg, transparent 0 24px, rgba(255,255,255,0.18) 24px 48px);
+}
+
+.hero-cake-stage.grabbing {
+  cursor: grabbing;
+}
+
+/* Sit the cake higher than the Studio's default (82%). The wide hero frame
+   lets the cake render at full size, and with the 3D tilt the plate in front
+   then ran past the bottom edge and got cut off. 60% keeps the cake, plate
+   and shadow inside the arch on desktop and on phones. */
+.hero-cake-stage .c3d-world {
+  top: 60%;
+}
+
+@media (max-width: 575.98px) {
+  .hero-cake-stage {
+    height: 320px;
+  }
+  .hero-panel__cake-col {
+    min-height: 320px;
+  }
+}
+
+.hero-cake-hint {
+  font-size: 0.74rem;
+  color: var(--choco-muted);
+  letter-spacing: 0.04em;
+  margin: 0;
+  opacity: 0.75;
+}
+
+/* ---- Scalloped piped-icing bottom edge ---- */
+.hero-scallop-wrap {
+  position: relative;
+  margin-top: 0;
+  overflow: hidden;
+}
+
+/* Bead row — slightly darker cream circles just above the scallops */
+.hero-beads {
+  display: block;
+  width: 100%;
+  height: 12px;
+  overflow: visible;
+}
+
+/* Scallop SVG — a repeating pattern so it scales to any viewport width */
+.hero-scallop {
+  display: block;
+  width: 100%;
+  height: 28px;
+  overflow: visible;
+}
+
+/* ---- Reduced motion: hero cake assembled, no entrance, no spin ---- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-cake-stage .c3d-world * {
+    transition: none !important;
+  }
+}
+

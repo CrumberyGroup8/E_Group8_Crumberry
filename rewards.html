@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Rewards — Crumbery Bakery Islamabad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=DM+Sans:wght@400;500;700&family=Gluten:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/rewards.css">
+</head>
+<body id="top">
+  <a class="sr-only-focusable" href="#mainContent">Skip to main content</a>
+
+  <div class="container-xl pt-3">
+    <header class="striped-frame position-relative">
+      <div id="siteHeaderSlot"></div>
+
+      <!-- Rewards header: the terracotta greeting band from the prototype -->
+      <section class="rewards-banner" id="rewardsHeroStat" aria-labelledby="rewardsPageTitle">
+        <h1 id="rewardsPageTitle" class="visually-hidden">Crumbery Sweet Rewards</h1>
+
+        <div class="rewards-banner__band">
+          <div class="rewards-banner__main">
+            <div class="rewards-banner__eyebrow">
+              <span class="rewards-banner__club">crumbery club</span>
+              <span class="rewards-banner__tier"><span id="heroTierBadge">Loaf</span> tier</span>
+            </div>
+
+            <p class="rewards-banner__greeting" id="rewardsGreetingBanner">
+              Hi <span id="bannerMemberName">Baker</span>, you have
+              <span class="rewards-banner__points" id="heroPointsCount" aria-live="polite">680 pts</span>
+              <span class="rewards-banner__offer">= <span id="bannerDiscount">5%</span> off on your next order!</span>
+              <span class="visually-hidden"><span id="bannerPoints">680</span> points available</span>
+            </p>
+
+            <p class="rewards-banner__meta">
+              <span id="heroMemberGreeting">Sweet Rewards Member</span> · <span id="heroLifetime">Lifetime: 680 pts</span>
+            </p>
+          </div>
+
+          <div class="rewards-banner__actions">
+            <button type="button" class="rewards-banner__use" id="usePointsToggleBtn" aria-pressed="false">
+              Use my Points
+            </button>
+            <p class="rewards-banner__note" id="bannerSubNote">Tap to apply your points on your next estimate.</p>
+          </div>
+        </div>
+
+        <p class="rewards-banner__signup">
+          <button type="button" class="rewards-banner__signup-btn" id="signupBonusBtn">New here? Sign up to earn 100 pts!</button>
+        </p>
+      </section>
+      <div class="hero-piped-edge" aria-hidden="true"></div>
+    </header>
+  </div>
+
+  <main id="mainContent" class="container-xl py-5">
+    <!-- ==================== DASHBOARD SECTIONS ==================== -->
+    <div id="rewardsDashboard">
+
+      <!-- Tier Progress: Crumb -> Loaf -> Crust Path -->
+      <section class="rw-panel rw-progress mb-5 reveal-on-scroll" aria-labelledby="progressHeading">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <h2 id="progressHeading" class="rw-progress__title">Progress to Crust Tier</h2>
+          <span class="rw-progress__next" id="pointsToNextText">1,320 points to Crust</span>
+        </div>
+        <div class="tier-path mb-3" role="progressbar" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100">
+          <div class="tier-path__marker" id="tierPathMarker" style="left: 45%;">You are here · 680 pts</div>
+          <div class="tier-path__track">
+            <div class="tier-path__fill" id="tierProgressFill" style="width: 45%;"></div>
+          </div>
+          <div class="tier-path__nodes">
+            <div class="tier-path__node" data-tier="crumb">
+              <span class="tier-path__dot" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><circle cx="7" cy="8" r="1.5"/><circle cx="17" cy="16" r="1.5"/></svg>
+              </span>
+              <span class="tier-path__label">Crumb</span>
+              <span class="tier-path__pts">0 pts</span>
+            </div>
+            <div class="tier-path__node" data-tier="loaf">
+              <span class="tier-path__dot" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-4 3.5-7 8-7s8 3 8 7c0 2-1.5 3-3.5 3h-9C5.5 18 4 17 4 15z"/><path d="M9 11l1.5 3M15 11l-1.5 3"/></svg>
+              </span>
+              <span class="tier-path__label">Loaf</span>
+              <span class="tier-path__pts">500 pts</span>
+            </div>
+            <div class="tier-path__node" data-tier="crust">
+              <span class="tier-path__dot" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.8-4.2 4.1 1 5.8-5.3-2.8-5.3 2.8 1-5.8-4.2-4.1 5.9-.8z"/></svg>
+              </span>
+              <span class="tier-path__label">Crust</span>
+              <span class="tier-path__pts">1,500 pts</span>
+            </div>
+          </div>
+        </div>
+        <p class="small opacity-75 mb-0" id="expiringPointsNote">120 points expiring on 31 Dec 2026.</p>
+      </section>
+
+      <!-- Membership Tiers -->
+      <section class="mb-5 reveal-on-scroll" aria-labelledby="tiersHeading">
+        <div class="rw-head">
+          <div>
+            <span class="rw-head__eyebrow"><span id="tierCountLabel">3</span> sweet levels</span>
+            <h2 id="tiersHeading" class="rw-head__title">Membership Tiers</h2>
+          </div>
+        </div>
+        <div class="row g-4 justify-content-center" id="tiersGrid">
+        </div>
+      </section>
+
+      <!-- Ways to Earn -->
+      <section class="mb-5 reveal-on-scroll" aria-labelledby="earnHeading">
+        <div class="rw-head">
+          <div>
+            <span class="rw-head__eyebrow">more points</span>
+            <h2 id="earnHeading" class="rw-head__title">Ways to Earn</h2>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-6 col-md-4 col-lg">
+            <div class="earn-card">
+              <div class="earn-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <div class="earn-card__amount">+1–1.5</div>
+              <div class="fw-bold">Place Orders</div>
+              <div class="small opacity-75">pts / Rs 100</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg">
+            <div class="earn-card">
+              <div class="earn-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="8" rx="2"/><path d="M4 15h16M12 7v4"/><circle cx="12" cy="5.5" r="1.2"/></svg>
+              </div>
+              <div class="earn-card__amount">+50</div>
+              <div class="fw-bold">Cake Studio</div>
+              <div class="small opacity-75">on custom design</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg">
+            <div class="earn-card">
+              <div class="earn-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="earn-card__amount">+40</div>
+              <div class="fw-bold">Leave a Review</div>
+              <div class="small opacity-75">per order</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-6 col-lg">
+            <div class="earn-card">
+              <div class="earn-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="earn-card__amount">+150</div>
+              <div class="fw-bold">Refer a Friend</div>
+              <div class="small opacity-75">on first order</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg">
+            <div class="earn-card">
+              <div class="earn-card__icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              </div>
+              <div class="earn-card__amount">+200</div>
+              <div class="fw-bold">Birthday Bonus</div>
+              <div class="small opacity-75">every year</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Once-a-Month / New-User Mini-Game under Ways to Earn -->
+        <div class="oven-game mt-5" role="region" aria-labelledby="miniGameHeading">
+          <div class="oven-game__intro">
+            <div class="oven-game__tags">
+              <span class="oven-game__sticker">monthly bake challenge</span>
+              <span class="oven-game__badge" id="gameEligibilityBadge">Checking...</span>
+            </div>
+            <h3 id="miniGameHeading" class="oven-game__title">Oven Timer Challenge</h3>
+            <p class="oven-game__desc">Start the oven, then take the croissant out while the needle is in the <strong>golden crust</strong> zone to win <strong>75 Sweet Points</strong>. Miss it and you still get 15. Playable once every 30 days.</p>
+            <div class="oven-game__play">
+              <button type="button" class="oven-bake-btn" id="ovenGameBtn">Bake!</button>
+              <p class="oven-game__status" id="ovenGameStatus" aria-live="polite">Ready to bake!</p>
+            </div>
+          </div>
+
+          <div class="oven-machine" id="ovenMachine">
+            <div class="oven-body">
+              <div class="oven-controls" aria-hidden="true">
+                <div class="oven-knobs">
+                  <span class="oven-knob"></span>
+                  <span class="oven-knob"></span>
+                </div>
+                <span class="oven-temp">180&deg;C</span>
+              </div>
+
+              <div class="oven-window" id="ovenWindow" aria-hidden="true">
+                <div class="oven-rack oven-rack--top"></div>
+                <div class="oven-rack oven-rack--bottom"></div>
+
+                <div class="oven-steam" id="ovenSteam">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="oven-smoke" id="ovenSmoke">
+                  <span></span><span></span><span></span>
+                </div>
+
+                <svg id="ovenCroissant" class="oven-croissant" width="170" height="100" viewBox="0 0 170 100">
+                  <!-- crescent croissant: tapered horns curling down, layered ridges across the middle -->
+                  <path class="oven-croissant__body" d="M12 74 C8 62 14 50 26 42 C38 30 56 20 85 18 C114 20 132 30 144 42 C156 50 162 62 158 74 C154 80 146 80 140 74 C130 64 116 60 104 62 C98 70 92 74 85 74 C78 74 72 70 66 62 C54 60 40 64 30 74 C24 80 16 80 12 74 Z" fill="#F3D9BF" stroke="var(--choco)" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path class="oven-croissant__crust" d="M34 40 C42 48 46 56 44 66 M58 26 C66 38 68 50 66 62 M85 18 C88 32 88 48 85 74 M112 26 C104 38 102 50 104 62 M136 40 C128 48 124 56 126 66" fill="none" stroke="var(--choco)" stroke-width="2.6" stroke-linecap="round"/>
+                  <path class="oven-croissant__shine" d="M70 28 C78 24 92 24 100 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+
+                <div class="oven-stamp d-none" id="ovenStamp">GOLDEN CRUST +75</div>
+                <div class="oven-closed-sign d-none" id="ovenClosedSign">Closed · back in 30 days</div>
+              </div>
+            </div>
+
+            <div class="oven-gauge-wrap">
+              <div class="oven-gauge" aria-hidden="true">
+                <svg class="oven-gauge__svg" viewBox="0 0 240 130">
+                  <path d="M 20 120 A 100 100 0 0 1 89 25" fill="none" stroke="var(--tan)" stroke-width="22"/>
+                  <path d="M 89 25 A 100 100 0 0 1 151 25" fill="none" stroke="var(--butter-deep)" stroke-width="22"/>
+                  <path d="M 151 25 A 100 100 0 0 1 220 120" fill="none" stroke="var(--choco)" stroke-width="22"/>
+                </svg>
+                <div class="oven-gauge__labels">
+                  <span>Underbaked</span>
+                  <span>Golden crust</span>
+                  <span>Burnt</span>
+                </div>
+                <div class="oven-gauge__needle" id="ovenDialNeedle"></div>
+                <div class="oven-gauge__hub"></div>
+              </div>
+              <div id="ovenNeedle" class="visually-hidden" style="left: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Redeem Rewards Catalog -->
+      <section class="mb-5 reveal-on-scroll" aria-labelledby="redeemHeading">
+        <div class="rw-head">
+          <div>
+            <span class="rw-head__eyebrow">treat yourself</span>
+            <h2 id="redeemHeading" class="rw-head__title">Redeem Rewards</h2>
+          </div>
+        </div>
+        <div class="row g-4" id="redeemCatalog">
+        </div>
+      </section>
+
+      <!-- Points History -->
+      <section class="mb-5 reveal-on-scroll" aria-labelledby="historyHeading">
+        <div class="rw-head">
+          <div>
+            <span class="rw-head__eyebrow">your activity</span>
+            <h2 id="historyHeading" class="rw-head__title">Points History</h2>
+          </div>
+          <div class="d-flex gap-2" role="group" aria-label="Filter points history">
+            <button type="button" class="pill-btn pill-btn--sm" data-history-filter="all">All</button>
+            <button type="button" class="pill-btn pill-btn--sm pill-btn--outline" data-history-filter="earned">Earned</button>
+            <button type="button" class="pill-btn pill-btn--sm pill-btn--outline" data-history-filter="redeemed">Redeemed</button>
+          </div>
+        </div>
+        <div class="history-table-wrap">
+          <div class="table-responsive">
+            <table class="table table-borderless align-middle mb-0" id="pointsHistoryTable">
+              <thead>
+                <tr class="small text-uppercase opacity-75">
+                  <th>Date</th>
+                  <th>Activity</th>
+                  <th class="text-end">Points</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rewards FAQ -->
+      <section class="reveal-on-scroll" aria-labelledby="rewardsFaqHeading">
+        <div class="rw-head">
+          <div>
+            <span class="rw-head__eyebrow">good to know</span>
+            <h2 id="rewardsFaqHeading" class="rw-head__title">Rewards FAQ</h2>
+          </div>
+        </div>
+        <div class="accordion faq-accordion" id="rewardsFaq">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#rFaq1">
+                Do my tier discounts apply in the Estimator?
+              </button>
+            </h3>
+            <div id="rFaq1" class="accordion-collapse collapse show" data-bs-parent="#rewardsFaq">
+              <div class="accordion-body">
+                Yes! Your active tier discount and free-delivery threshold are automatically read by the Delivery &amp; Bill Estimator.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rFaq2">
+                Does redeeming points lower my tier?
+              </button>
+            </h3>
+            <div id="rFaq2" class="accordion-collapse collapse" data-bs-parent="#rewardsFaq">
+              <div class="accordion-body">
+                No. Your tier is based on the points you've earned in total, so spending points on rewards never moves you down a level.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rFaq3">
+                Do my points expire?
+              </button>
+            </h3>
+            <div id="rFaq3" class="accordion-collapse collapse" data-bs-parent="#rewardsFaq">
+              <div class="accordion-body">
+                Points expire 12 months after you earn them. The progress card above shows which points expire next.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Redeem confirmation -->
+  <div class="modal fade" id="redeemModal" tabindex="-1" aria-labelledby="redeemModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content redeem-modal">
+        <div class="modal-header border-0 pb-0">
+          <h2 class="modal-title h5 fw-bold" id="redeemModalTitle">Redeem reward?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="redeemModalBody"></div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="pill-btn pill-btn--sm pill-btn--outline" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="pill-btn pill-btn--sm pill-btn--terracotta" id="redeemConfirmBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooterSlot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/rewards.js"></script>
+  <script>
+    (function () {
+      const useBtn = document.getElementById('usePointsToggleBtn');
+      const signupBtn = document.getElementById('signupBonusBtn');
+      const ptsEl = document.getElementById('bannerPoints');
+      const subNote = document.getElementById('bannerSubNote');
+      if (useBtn) {
+        let active = localStorage.getItem('crumbery_use_points') === '1';
+        const syncUse = () => {
+          useBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          useBtn.textContent = active ? 'Using Points (Active)' : 'Use my Points';
+          if (subNote) subNote.textContent = active ? 'Your points discount will be applied on your next order.' : 'Tap to apply your points on your next estimate.';
+        };
+        syncUse();
+        useBtn.addEventListener('click', () => {
+          active = !active;
+          localStorage.setItem('crumbery_use_points', active ? '1' : '0');
+          syncUse();
+        });
+      }
+      if (signupBtn && ptsEl) {
+        if (localStorage.getItem('crumbery_signup_bonus') === '1') {
+          signupBtn.textContent = '100 Bonus Pts Claimed!';
+          signupBtn.disabled = true;
+        }
+        signupBtn.addEventListener('click', () => {
+          if (localStorage.getItem('crumbery_signup_bonus') === '1') return;
+          localStorage.setItem('crumbery_signup_bonus', '1');
+          const cur = parseInt(ptsEl.textContent.replace(/,/g, ''), 10) || 680;
+          ptsEl.textContent = (cur + 100).toLocaleString();
+          const heroPts = document.getElementById('heroPointsCount');
+          if (heroPts) heroPts.textContent = `${(cur + 100).toLocaleString()} pts`;
+          signupBtn.textContent = '100 Bonus Pts Claimed!';
+          signupBtn.disabled = true;
+        });
+      }
+
+      // 30-Day / New-User Oven Timer Mini-Game
+      const GAME_KEY = 'crumbery_minigame_last_played';
+      const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+      const gameBtn = document.getElementById('ovenGameBtn');
+      const needle = document.getElementById('ovenNeedle');
+      const dialNeedle = document.getElementById('ovenDialNeedle');
+      const gameStatus = document.getElementById('ovenGameStatus');
+      const badge = document.getElementById('gameEligibilityBadge');
+      const ovenMachine = document.getElementById('ovenMachine');
+      const closedSign = document.getElementById('ovenClosedSign');
+      const stampEl = document.getElementById('ovenStamp');
+      const steamEl = document.getElementById('ovenSteam');
+      const smokeEl = document.getElementById('ovenSmoke');
+
+      if (gameBtn && needle && gameStatus && badge) {
+        const lastPlayed = parseInt(localStorage.getItem(GAME_KEY) || '0', 10);
+        const now = Date.now();
+        const elapsed = now - lastPlayed;
+        const canPlay = !lastPlayed || elapsed >= THIRTY_DAYS_MS;
+
+        if (!canPlay) {
+          const daysLeft = Math.ceil((THIRTY_DAYS_MS - elapsed) / (24 * 60 * 60 * 1000));
+          badge.textContent = `Next play in ${daysLeft}d`;
+          gameBtn.disabled = true;
+          gameBtn.textContent = 'Closed';
+          ovenMachine?.classList.add('is-closed');
+          if (closedSign) {
+            closedSign.textContent = `Closed · back in ${daysLeft} day${daysLeft === 1 ? '' : 's'}`;
+            closedSign.classList.remove('d-none');
+          }
+          gameStatus.textContent = `You already claimed your monthly bake! Come back in ${daysLeft} day(s).`;
+        } else {
+          badge.textContent = 'Eligible Now';
+          let running = false;
+          let pos = 0;
+          let dir = 1;
+          let rafId = null;
+
+          const croissant = document.getElementById('ovenCroissant');
+          const croissantBody = croissant?.querySelector('.oven-croissant__body');
+          const croissantCrust = croissant?.querySelector('.oven-croissant__crust');
+
+          // Smoothly blend the croissant from raw dough -> golden -> burnt as the needle moves
+          const DOUGH = [243, 217, 191];
+          const GOLDEN = [222, 160, 72];
+          const BURNT = [58, 34, 24];
+          const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+          const rgb = (c) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
+
+          const updateCroissantVisuals = (p) => {
+            const colour = p <= 50 ? mix(DOUGH, GOLDEN, p / 50) : mix(GOLDEN, BURNT, (p - 50) / 48);
+            if (croissantBody) croissantBody.style.fill = rgb(colour);
+            if (croissantCrust) croissantCrust.style.stroke = p > 75 ? '#1F110B' : 'var(--choco)';
+            if (smokeEl) {
+              smokeEl.classList.toggle('is-smoking', p >= 85);
+            }
+          };
+
+          const updateNeedles = (p) => {
+            needle.style.left = p + '%';
+            if (dialNeedle) {
+              const deg = -90 + (p / 98) * 180;
+              dialNeedle.style.transform = `translateX(-50%) rotate(${deg}deg)`;
+            }
+          };
+
+          const countUpPoints = (from, to) => {
+            const heroPts = document.getElementById('heroPointsCount');
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) {
+              if (ptsEl) ptsEl.textContent = to.toLocaleString();
+              if (heroPts) heroPts.textContent = `${to.toLocaleString()} pts`;
+              return;
+            }
+            const start = performance.now();
+            const duration = 700;
+            const step = (ts) => {
+              const t = Math.min(1, (ts - start) / duration);
+              const val = Math.round(from + (to - from) * t);
+              if (ptsEl) ptsEl.textContent = val.toLocaleString();
+              if (heroPts) heroPts.textContent = `${val.toLocaleString()} pts`;
+              if (t < 1) requestAnimationFrame(step);
+            };
+            requestAnimationFrame(step);
+          };
+
+          const tick = () => {
+            pos += dir * 1.9;
+            if (pos >= 98) { pos = 98; dir = -1; }
+            if (pos <= 0) { pos = 0; dir = 1; }
+            updateNeedles(pos);
+            updateCroissantVisuals(pos);
+            if (running) rafId = requestAnimationFrame(tick);
+          };
+
+          gameBtn.addEventListener('click', () => {
+            if (!running) {
+              running = true;
+              croissant?.classList.remove('is-puffed');
+              steamEl?.classList.remove('is-steaming');
+              stampEl?.classList.add('d-none');
+              ovenMachine?.classList.add('is-baking');
+              gameBtn.textContent = 'Take it out!';
+              gameStatus.textContent = 'Watch the dial — hit the Golden crust zone!';
+              rafId = requestAnimationFrame(tick);
+            } else {
+              running = false;
+              cancelAnimationFrame(rafId);
+              ovenMachine?.classList.remove('is-baking');
+              smokeEl?.classList.remove('is-smoking');
+              localStorage.setItem(GAME_KEY, String(Date.now()));
+              const inSweetSpot = pos >= 40 && pos <= 60;
+              const won = inSweetSpot ? 75 : 15;
+              if (inSweetSpot) {
+                croissant?.classList.add('is-puffed');
+                steamEl?.classList.add('is-steaming');
+              }
+              if (stampEl) {
+                stampEl.textContent = inSweetSpot
+                  ? 'GOLDEN CRUST +75'
+                  : (pos < 40 ? 'UNDERBAKED +15' : 'BURNT +15');
+                stampEl.classList.remove('d-none');
+              }
+              const cur = parseInt((ptsEl?.textContent || '680').replace(/,/g, ''), 10) || 680;
+              countUpPoints(cur, cur + won);
+              badge.textContent = 'Next play in 30d';
+              gameBtn.disabled = true;
+              gameBtn.textContent = 'Played';
+              gameStatus.textContent = inSweetSpot
+                ? `Golden crust! You won +${won} Sweet Points!`
+                : `Slightly ${pos < 40 ? 'underbaked' : 'overbaked'} — you still earned +${won} pts!`;
+            }
+          });
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
