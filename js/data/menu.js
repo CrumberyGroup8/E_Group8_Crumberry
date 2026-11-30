@@ -195,7 +195,7 @@ export const MENU_ITEMS = [
     popular: 15,
     badge: 'Chef Special',
     image: 'assets/images/cheesecake.jpg',
-    description: 'Caramelized blistered top with a custard-soft vanilla cheesecake center.',
+    description: 'Caramelised blistered top with a custard-soft vanilla cheesecake center.',
     ingredients: 'Cream cheese, whipping cream, caster sugar, free-range eggs, Madagascar vanilla.',
     allergens: 'Dairy, Egg',
   },

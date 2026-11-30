@@ -16,7 +16,7 @@ const STORAGE_KEYS = {
  * Format a numeric amount cleanly in Pakistani Rupees (Rs.).
  */
 function formatPrice(amount) {
-  return 'Rs. ' + Number(amount).toLocaleString('en-PK');
+  return 'Rs ' + Number(amount).toLocaleString('en-PK');
 }
 
 /**

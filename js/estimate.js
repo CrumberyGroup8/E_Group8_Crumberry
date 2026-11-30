@@ -825,6 +825,21 @@ function renderReceiptAndEta() {
     }
   }
   if (taxEl) taxEl.textContent = formatPKR(tax);
+
+  // Info strip "Charges": the delivery fee for the chosen area, before any
+  // free-delivery perk (so it isn't Rs 0 just because the order is empty)
+  const chargesEl = document.getElementById('estSummaryCharges');
+  if (chargesEl) {
+    if (est.fulfillmentMode === 'pickup') {
+      chargesEl.textContent = 'Free';
+    } else if (subtotal > 0 && qualifiesForFreeDelivery(tier, subtotal)) {
+      chargesEl.textContent = `Free (${tier.name})`;
+    } else {
+      const band = DELIVERY.bands.find((b) => distanceKm <= b.maxKm) || DELIVERY.bands[DELIVERY.bands.length - 1];
+      chargesEl.textContent = formatPKR(band.fee);
+    }
+  }
+
   if (totalEl) {
     animateTotalCount(totalEl, prevTotalValue, total);
     prevTotalValue = total;

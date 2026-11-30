@@ -61,7 +61,7 @@
      Helpers
      ------------------------------------------------------------------------ */
   function formatPkr(amount) {
-    return `PKR ${Number(amount).toLocaleString("en-PK")}`;
+    return `Rs ${Number(amount).toLocaleString("en-PK")}`;
   }
 
   function getPrice(dessert) {
@@ -164,7 +164,7 @@
         <div class="card-footer">
           <div class="price-editor-row">
             <label class="price-label-group" for="price-${dessert.id}">
-              <span class="currency-prefix">PKR</span>
+              <span class="currency-prefix">Rs</span>
               <input
                 class="price-input"
                 id="price-${dessert.id}"
@@ -313,7 +313,7 @@
     if (existing) {
       existing.qty += 1;
     } else {
-      state.cart.push({ id: dessertId, qty: 1 });
+      state.cart.push({ id: dessertId, qty: 1, name: dessert.name, price: getPrice(dessert), image: dessert.image });
     }
 
     persistAndRefreshCart();
@@ -378,7 +378,7 @@
           <p>Add traditional or international desserts to build your bespoke Crumbery box.</p>
         </div>
       `;
-      if (els.cartSubtotal) els.cartSubtotal.textContent = "PKR 0";
+      if (els.cartSubtotal) els.cartSubtotal.textContent = "Rs 0";
       if (els.checkoutBtn) els.checkoutBtn.disabled = true;
       if (els.clearCartBtn) els.clearCartBtn.disabled = true;
       return;
@@ -391,10 +391,17 @@
     const fragment = document.createDocumentFragment();
 
     state.cart.forEach((entry) => {
-      const dessert = getDessertById(entry.id);
-      if (!dessert) return;
+      // Items added on other pages carry their own name, price and photo (shared cart)
+      const known = getDessertById(entry.id);
+      const dessert = known || {
+        id: entry.id,
+        name: entry.name || "Crumbery bake",
+        image: window.CrumberyCart ? window.CrumberyCart.img(entry.image) : entry.image,
+        serving: "From our menu"
+      };
+      if (!known && entry.price == null) return;
 
-      const unitPrice = getPrice(dessert);
+      const unitPrice = known ? getPrice(known) : Number(entry.price);
       const lineTotal = unitPrice * entry.qty;
       subtotal += lineTotal;
 
@@ -609,12 +616,12 @@
       els.checkoutBtn.addEventListener("click", () => {
         if (state.cart.length === 0) return;
         const totalItems = getTotalCartCount();
-        const totalAmount = els.cartSubtotal ? els.cartSubtotal.textContent : "PKR 0";
+        const totalAmount = els.cartSubtotal ? els.cartSubtotal.textContent : "Rs 0";
         state.cart = [];
         storage.saveCart(state.cart);
         updateCartBadge(true);
         if (els.cartDrawerSubtitle) els.cartDrawerSubtitle.textContent = "Order confirmed";
-        if (els.cartSubtotal) els.cartSubtotal.textContent = "PKR 0";
+        if (els.cartSubtotal) els.cartSubtotal.textContent = "Rs 0";
         els.checkoutBtn.disabled = true;
         if (els.clearCartBtn) els.clearCartBtn.disabled = true;
         if (els.cartItemsContainer) {
@@ -633,7 +640,7 @@
 
     // Sync cart and custom prices across open tabs/windows
     window.addEventListener("storage", (event) => {
-      if (event.key === "crumbery_traditional_sweets_cart_v1") {
+      if (event.key === (window.CrumberyCart ? window.CrumberyCart.KEY : "crumbery_traditional_sweets_cart_v1")) {
         state.cart = storage.getCart();
         updateCartBadge(false);
         renderCart();

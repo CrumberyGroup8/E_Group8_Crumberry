@@ -120,7 +120,7 @@ window.CRUMBERY_DESSERTS = [
     id: "kulfi",
     name: "Kulfi",
     description:
-      "Dense, slow-reduced caramelized milk ice cream rolled in hand-crushed Iranian pistachios and saffron threads.",
+      "Dense, slow-reduced caramelised milk ice cream rolled in hand-crushed Iranian pistachios and saffron threads.",
     dietary: "Vegetarian",
     isVegetarian: true,
     glutenFree: true,
@@ -200,7 +200,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     name: "Malva Pudding",
     continent: "Africa",
     description:
-      "Warm South African caramelized sponge pudding infused with apricot jam and drenched in velvety butter-cream sauce.",
+      "Warm South African caramelised sponge pudding infused with apricot jam and drenched in velvety butter-cream sauce.",
     dietary: "Vegetarian",
     isVegetarian: true,
     glutenFree: false,
@@ -208,7 +208,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     serving: "Warm Portion",
     defaultPricePkr: 890,
     image: "assets/images/malva-pudding.jpg",
-    imageAlt: "Warm caramelized South African Malva Pudding served with cream sauce"
+    imageAlt: "Warm caramelised South African Malva Pudding served with cream sauce"
   },
 
   // Europe
@@ -247,7 +247,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     name: "Crème Brûlée",
     continent: "Europe",
     description:
-      "Rich French Madagascar vanilla bean custard topped with a freshly torched, glass-crisp caramelized sugar crust.",
+      "Rich French Madagascar vanilla bean custard topped with a freshly torched, glass-crisp caramelised sugar crust.",
     dietary: "Vegetarian",
     isVegetarian: true,
     glutenFree: true,
@@ -255,7 +255,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     serving: "1 Ceramic Ramekin",
     defaultPricePkr: 980,
     image: "assets/images/creme-brulee.jpg",
-    imageAlt: "French Crème Brûlée with a golden caramelized sugar crust"
+    imageAlt: "French Crème Brûlée with a golden caramelised sugar crust"
   },
 
   // North America
@@ -388,7 +388,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     name: "Anzac Biscuits",
     continent: "Oceania",
     description:
-      "Golden-baked rolled oat and coconut cookies caramelized with rich golden syrup for a comforting, chewy crunch.",
+      "Golden-baked rolled oat and coconut cookies caramelised with rich golden syrup for a comforting, chewy crunch.",
     dietary: "Vegetarian",
     isVegetarian: true,
     glutenFree: false,

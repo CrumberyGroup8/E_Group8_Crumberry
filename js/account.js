@@ -99,7 +99,7 @@ function handleSignupSubmit(event) {
   }
 
   if (password.length < 6) {
-    showAccountFeedback('Please choose a demo password with at least 6 characters.', 'error');
+    showAccountFeedback('Please choose a password with at least 6 characters.', 'error');
     passwordInput.focus();
     return;
   }
@@ -124,7 +124,7 @@ function handleSignupSubmit(event) {
 
   document.getElementById('signup-form').reset();
   renderAccountView();
-  showAccountFeedback('Welcome to Crumbery, ' + newUser.name + '! Your demo account is signed in.', 'success');
+  showAccountFeedback('Welcome to Crumbery, ' + newUser.name + '! Your account is signed in.', 'success');
 }
 
 function handleLoginSubmit(event) {
@@ -159,7 +159,7 @@ function handleLoginSubmit(event) {
   }
 
   if (!matchedUser) {
-    showAccountFeedback('Invalid email or password. Try the demo account or create a new account.', 'error');
+    showAccountFeedback('Invalid email or password. Check your details or create a new account.', 'error');
     return;
   }
 

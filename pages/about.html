@@ -5,63 +5,47 @@
   <meta name="author" content="Mian M. Hashir (26i-3278)" />
   <meta
     name="description"
-    content="Discover the origin story of CRUMBERRY, our 3-step stone-milled flour and 72-hour fermentation process, our bakers, and bakery hours in Portland."
+    content="Discover the origin story of Crumbery, our 3-step stone-milled flour and 72-hour fermentation process, our bakers, and bakery hours in Islamabad."
   />
-  <title>About &amp; Craft — CRUMBERRY Artisan Bakery</title>
+  <title>About &amp; Craft — Crumbery Artisan Bakery</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
   <link rel="stylesheet" href="../css/about.css" />
+  <!-- Crumbery shared theme: fonts, tokens, then the bridge (keep these last) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=DM+Sans:wght@400;500;700&family=Gluten:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/footer.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="../index.html" aria-label="CRUMBERRY Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5" />
-            <path
-              d="M9.5 22.5C11.5 16 14.5 13 18 13C21.5 13 24.5 16 26.5 22.5C23.5 24 20.8 24.6 18 24.6C15.2 24.6 12.5 24 9.5 22.5Z"
-              stroke="currentColor"
-              stroke-width="1.6"
-              stroke-linejoin="round"
-            />
-            <path d="M14.5 14.2L15.8 18.8M18 13.2V18.5M21.5 14.2L20.2 18.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">CRUMBERRY</span>
-          <span class="brand-tagline">Artisan Bakery</span>
-        </span>
-      </a>
-
-      <button
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="primary-navigation"
-        aria-label="Toggle navigation menu"
-      >
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-
-      <nav class="primary-nav" id="primary-navigation" aria-label="Primary">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link" href="menu.html">Menu</a></li>
-          <li><a class="nav-link is-active" href="about.html" aria-current="page">About</a></li>
-        </ul>
-        <a class="nav-cta" href="menu.html">Today’s Bake</a>
+  <!-- Shared Crumbery header: same markup as js/layout.js renders on studio/rewards/estimate -->
+  <div class="cb-header-wrap">
+    <header class="cb-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="cb-only-desktop"><ul class="site-nav__group site-nav__group--left"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="../traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="../studio.html">Cake Studio</a></li></ul></div>
+        <div class="cb-only-mobile"><button class="nav-hamburger" type="button" data-cb-drawer-open aria-controls="cbDrawer" aria-expanded="false">Menu</button></div>
+        <a href="../index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
+        <div class="cb-only-desktop"><ul class="site-nav__group site-nav__group--right"><li><a class="site-nav__link" href="../rewards.html">Rewards</a></li><li><a class="site-nav__link" href="../estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html" aria-current="page">About</a></li><li><a class="site-nav__cart" href="cart.html">Cart</a></li></ul></div>
+        <div class="cb-only-mobile cb-text-end"><a class="site-nav__cart" href="cart.html">Cart</a></div>
       </nav>
+    </header>
+  </div>
+  <div class="cb-drawer" id="cbDrawer" role="dialog" aria-modal="true" aria-labelledby="cbDrawerTitle" hidden>
+    <div class="cb-drawer__backdrop" data-cb-drawer-close></div>
+    <div class="cb-drawer__panel">
+      <div class="cb-drawer__head">
+        <span class="wordmark" id="cbDrawerTitle">crumbery</span>
+        <button type="button" class="cb-drawer__close" data-cb-drawer-close aria-label="Close navigation">&times;</button>
+      </div>
+      <ul class="cb-drawer__links"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="../traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="../studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="../rewards.html">Rewards</a></li><li><a class="site-nav__link" href="../estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html" aria-current="page">About</a></li><li><a class="site-nav__link" href="cart.html">Cart</a></li></ul>
+      <div class="cb-drawer__foot">
+        <div>Contact: <strong>+92 51 265 4321</strong></div>
+        <div>hello@crumbery.pk</div>
+      </div>
     </div>
-  </header>
+  </div>
 
   <main id="main-content">
     <section class="about-hero" aria-labelledby="about-heading">
@@ -69,20 +53,20 @@
         <p class="section-kicker">Our Story &amp; Craft · Est. 2019</p>
         <h1 id="about-heading">Flour, cultured butter, and unhurried mornings.</h1>
         <p class="about-hero-subtitle">
-          CRUMBERRY is a neighborhood bakehouse built around fresh-milled regional grain,
+          Crumbery is a neighbourhood bakehouse built around fresh-milled regional grain,
           patient cold fermentation, and the simple warmth of sharing pastry straight off the cooling rack.
         </p>
       </div>
     </section>
 
-    <!-- What is CRUMBERRY About? — Flavours, Journey & Orders -->
+    <!-- What is Crumbery About? — Flavours, Journey & Orders -->
     <section class="about-snapshot" aria-labelledby="snapshot-heading">
       <div class="container">
         <div class="snapshot-header">
           <p class="section-kicker">Who We Are</p>
-          <h2 id="snapshot-heading">What is CRUMBERRY About?</h2>
+          <h2 id="snapshot-heading">What is Crumbery About?</h2>
           <p class="snapshot-lead">
-            From our very first loaf to thousands of custom birthday cakes, every bake at CRUMBERRY
+            From our very first loaf to thousands of custom birthday cakes, every bake at Crumbery
             is made from scratch with real ingredients and genuine care. Here's a little about us.
           </p>
         </div>
@@ -123,13 +107,13 @@
             </div>
             <h3>Our Journey</h3>
             <p class="snapshot-desc">
-              CRUMBERRY started in <strong>2019</strong> from a small home kitchen with a cedar folding table
+              Crumbery started in <strong>2019</strong> from a small home kitchen with a cedar folding table
               and a dream. What began as weekend porch bread sales has grown into a beloved neighbourhood
               bakery. Every year we have grown, refined our recipes, and built lasting bonds with our community.
             </p>
             <dl class="snapshot-stats">
               <div class="snapshot-stat">
-                <dd>5+</dd>
+                <dd>7+</dd>
                 <dt>Years Baking</dt>
               </div>
               <div class="snapshot-stat">
@@ -137,8 +121,8 @@
                 <dt>Est. Year</dt>
               </div>
               <div class="snapshot-stat">
-                <dd>3</dd>
-                <dt>Master Bakers</dt>
+                <dd>5</dd>
+                <dt>Bakers</dt>
               </div>
             </dl>
           </div>
@@ -154,7 +138,7 @@
             </div>
             <h3>Orders &amp; Milestones</h3>
             <p class="snapshot-desc">
-              Since opening our doors, CRUMBERRY has fulfilled over <strong>12,000 orders</strong> — from
+              Since opening our doors, Crumbery has fulfilled over <strong>12,000 orders</strong> — from
               single morning croissants grabbed on the way to work, to elaborate multi-tier wedding cakes
               and birthday orders shipped across the city. Each one is baked fresh, never frozen.
             </p>
@@ -169,7 +153,7 @@
               </div>
               <div class="snapshot-stat">
                 <dd>98%</dd>
-                <dt>Happy Customers</dt>
+                <dt>Happy Guests</dt>
               </div>
             </dl>
           </div>
@@ -182,34 +166,34 @@
       <div class="container origin-grid">
         <div class="origin-copy">
           <p class="section-kicker">Where It Began</p>
-          <h2 id="origin-heading">From a Saturday porch bread table to Hearthstone Lane.</h2>
+          <h2 id="origin-heading">From a Saturday porch bread table to F-7 Markaz.</h2>
           <p>
-            In the autumn of 2019, founder Maren Lindqvist began baking twenty sourdough boules and two
-            sheet pans of cardamom knots out of a borrowed commissary kitchen each Friday night, setting
-            up a cedar folding table on her front porch every Saturday at 8:00 AM. Neighbors queued down
+            In the autumn of 2019, founder Imaan Asghar began baking twenty sourdough boules and two
+            sheet pans of cardamom knots out of a home kitchen each Friday night, setting up a folding
+            table by the front gate every Saturday at 8:00 AM. Neighbours queued down
             the sidewalk before the loaves had even finished crackling.
           </p>
           <p>
-            Two years later, together with boulanger Sébastien Moreau, we fired up our twin-deck stone
-            ovens at 418 Hearthstone Lane. Today, our team still mixes every batch in small wooden tubs,
+            Two years later, together with head baker Mian Muhammad Hashir, we fired up our twin-deck stone
+            ovens in F-7 Markaz, Islamabad. Today, our team still mixes every batch in small wooden tubs,
             mills grain in-house each week, and bakes to the rhythm of local harvests—never taking a
             shortcut that costs a pastry its aroma or shatter.
           </p>
           <blockquote class="origin-quote">
             <p>“Great viennoiserie asks for two things you cannot rush: cold butter that stays patient, and flour milled close enough to smell the field.”</p>
-            <footer>— Maren Lindqvist, Founder</footer>
+            <footer>— Imaan Asghar, Founder</footer>
           </blockquote>
         </div>
 
         <figure class="origin-media">
           <img
-            src="../images/morning-tasting-box.jpg"
+            src="../assets/images/morning-tasting-box.jpg"
            alt="Morning pastry assortment with croissant, cardamom knots, and kouign-amann"
             width="1376"
             height="768"
           />
           <figcaption>
-            Morning pastries fresh from the 7:00 AM bake at 418 Hearthstone Lane.
+            Morning pastries fresh from the first bake in F-7 Markaz.
           </figcaption>
         </figure>
       </div>
@@ -223,7 +207,7 @@
             <h2 id="process-heading">Three Steps of Slow Fermentation &amp; Stone-Milled Flour</h2>
             <p class="section-intro">
               Every loaf and laminated pastry travels through a deliberate three-day cycle designed for
-              depth of flavor, tender crumb, and crisp caramelization.
+              depth of flavour, tender crumb, and crisp caramelisation.
             </p>
           </div>
           <a class="section-link" href="menu.html">
@@ -240,7 +224,7 @@
             </div>
             <h3>Stone-Milled Regional Grain</h3>
             <p>
-              We partner with Willamette Valley family farms for organic red fife, heritage spelt, and
+              We partner with family farms in the Potohar region for organic red fife, heritage spelt, and
               dark rye. Milling berries slowly between granite stones keeps temperatures low, preserving
               sweet wheat-germ oils and warm toasted-nut aromatics.
             </p>
@@ -285,61 +269,90 @@
             <p class="section-kicker">Behind the Bench</p>
             <h2 id="team-heading">Meet the Bakers</h2>
             <p class="section-intro">
-              Our morning crew arrives while Hearthstone Lane is still quiet, shaping dough by hand and
-              greeting neighbors with warm coffee as the sun comes up.
+              Our morning crew arrives while F-7 Markaz is still quiet, shaping dough by hand and
+              greeting neighbours with warm coffee as the sun comes up.
             </p>
           </div>
         </div>
 
-        <div class="team-grid">
+        <div class="team-grid team-grid--five">
           <article class="team-card">
             <div class="team-header">
-              <div class="team-monogram" aria-hidden="true">ML</div>
+              <div class="team-monogram" aria-hidden="true">IA</div>
               <div>
-                <h3>Maren Lindqvist</h3>
-                <p class="team-role">Founder &amp; Head Viennoiserie Baker</p>
+                <h3>Imaan Asghar</h3>
+                <p class="team-role">Founder &amp; Cake Studio Lead</p>
               </div>
             </div>
             <p class="team-bio">
-              Trained in Copenhagen and Lyon for over a decade before returning to Oregon, Maren oversees
-              butter lamination, seasonal fruit galettes, and our 72-hour croissant schedule.
+              Imaan started Crumbery from a home kitchen and still signs off every custom cake, from the sponge and filling to the message piped on top.
             </p>
             <p class="team-favorite">
-              <strong>Bench favorite:</strong> Salted Brown-Butter Kouign-Amann warm at 7:15 AM.
+              <strong>Bench favourite:</strong> Mango Cake with an extra layer of fresh cream.
             </p>
           </article>
 
           <article class="team-card">
             <div class="team-header">
-              <div class="team-monogram" aria-hidden="true">SM</div>
+              <div class="team-monogram" aria-hidden="true">MH</div>
               <div>
-                <h3>Sébastien Moreau</h3>
-                <p class="team-role">Head Boulanger &amp; Grain Miller</p>
+                <h3>Mian Muhammad Hashir</h3>
+                <p class="team-role">Head Baker, Morning Pastries</p>
               </div>
             </div>
             <p class="team-bio">
-              Sébastien tends our eight-year-old mother starter, calibrates our granite stone mill each
-              Monday, and manages hydration and steam curves for our country levain and spelt boules.
+              Hashir runs the 4:30 AM bake, laminating cultured butter into the croissant dough and keeping the 72-hour pastry schedule on time.
             </p>
             <p class="team-favorite">
-              <strong>Bench favorite:</strong> Country Heritage Levain with cultured butter &amp; flaky salt.
+              <strong>Bench favourite:</strong> Salted Brown-Butter Kouign-Amann warm at 7:15 AM.
             </p>
           </article>
 
           <article class="team-card">
             <div class="team-header">
-              <div class="team-monogram" aria-hidden="true">ER</div>
+              <div class="team-monogram" aria-hidden="true">AF</div>
               <div>
-                <h3>Elena Rostova</h3>
-                <p class="team-role">Pastry Chef &amp; Morning Counter Lead</p>
+                <h3>Arooj Fatima</h3>
+                <p class="team-role">Dessert Chef, Mithai &amp; World Desserts</p>
               </div>
             </div>
             <p class="team-bio">
-              Elena crafts our freshly ground cardamom fillings, roasted almond frangipanes, and custom
-              celebration tarts while curating morning espresso and pour-over pairings at the bar.
+              Arooj makes our traditional sweets by hand and develops the world desserts menu, including the gluten-free range.
             </p>
             <p class="team-favorite">
-              <strong>Bench favorite:</strong> Swedish Cardamom Knot alongside an oat cortado.
+              <strong>Bench favourite:</strong> Gulab jamun straight from the syrup.
+            </p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-header">
+              <div class="team-monogram" aria-hidden="true">MF</div>
+              <div>
+                <h3>Muhammad Fahad</h3>
+                <p class="team-role">Boulanger, Breads &amp; Cakes</p>
+              </div>
+            </div>
+            <p class="team-bio">
+              Fahad tends the sourdough starter, shapes the daily loaves and bakes the celebration cakes on the menu.
+            </p>
+            <p class="team-favorite">
+              <strong>Bench favourite:</strong> Garlic Bread hot from the deck oven.
+            </p>
+          </article>
+
+          <article class="team-card">
+            <div class="team-header">
+              <div class="team-monogram" aria-hidden="true">TN</div>
+              <div>
+                <h3>Tayyab Nisar</h3>
+                <p class="team-role">Orders &amp; Front Counter</p>
+              </div>
+            </div>
+            <p class="team-bio">
+              Tayyab looks after every order, from the cart to the doorstep, and makes sure deliveries leave the shop on time.
+            </p>
+            <p class="team-favorite">
+              <strong>Bench favourite:</strong> Swedish Cardamom Knot alongside a cup of chai.
             </p>
           </article>
         </div>
@@ -359,23 +372,23 @@
           <div class="hours-block">
             <h3>Counter Hours</h3>
             <ul class="hours-list">
-              <li><span>Tuesday – Friday</span><span>7:00 AM – 3:00 PM</span></li>
-              <li><span>Saturday – Sunday</span><span>7:30 AM – 4:00 PM</span></li>
-              <li><span>Monday</span><span>Closed (Milling &amp; Starter Care)</span></li>
+              <li><span>Every day</span><span>9:00 AM – 9:00 PM</span></li>
+              <li><span>Same-day bread &amp; pastries</span><span>Order by 2:00 PM</span></li>
+              <li><span>Custom cakes</span><span>3 days' notice (5 for gluten-free or sugar-free)</span></li>
             </ul>
           </div>
 
           <div class="location-block">
             <h3>Find Us</h3>
             <address class="visit-address">
-              <strong>CRUMBERRY Bakehouse</strong><br />
-              418 Hearthstone Lane, Portland, OR 97209<br />
-              Corner of Hearthstone &amp; NW 11th Ave · Step-free entrance &amp; bike racks
+              <strong>Crumbery Bakehouse</strong><br />
+              Shop 12, F-7 Markaz (Jinnah Super), Islamabad<br />
+              Opposite Jinnah Super Market · Step-free entrance &amp; parking
             </address>
             <p class="visit-contact">
               Questions or same-day loaf holds:
-              <a href="tel:+15035550148">(503) 555-0148</a> ·
-              <a href="mailto:hello@butterandcrumb.com">hello@butterandcrumb.com</a>
+              <a href="tel:+92512654321">+92 51 265 4321</a> ·
+              <a href="mailto:hello@crumbery.pk">hello@crumbery.pk</a>
             </p>
           </div>
 
@@ -387,7 +400,7 @@
 
         <figure class="visit-media">
           <img
-           src="../images/sliced_sourdough_loaf.jpg"
+           src="../assets/images/sourdough-loaves.jpg"
             alt="Sliced crusty country heritage sourdough loaf showing open crumb on a ceramic plate"
             width="1200"
             height="900"
@@ -399,14 +412,14 @@
         </figure>
       </div>
     </section>
-    <!-- 24-Hour Sourdough & Lamination Schedule -->
+    <!-- Daily Sourdough & Lamination Schedule -->
     <section class="schedule-section" aria-labelledby="schedule-heading">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Daily Bake Rhythm</span>
-          <h2 id="schedule-heading">24-Hour Sourdough &amp; Lamination Schedule</h2>
+          <h2 id="schedule-heading">Daily Sourdough &amp; Lamination Schedule</h2>
           <p class="section-subtitle">
-            Every loaf and viennoiserie follows a strict 24-hour natural fermentation cycle before hitting our stone deck ovens.
+            Every loaf and viennoiserie follows the same daily rhythm, after its long cold fermentation, before hitting our stone deck ovens.
           </p>
         </div>
 
@@ -426,7 +439,7 @@
           <article class="schedule-card">
             <span class="schedule-time">08:00 AM</span>
             <h3>First Hearth Sourdough Bake</h3>
-            <p>Cold-retarded boules are scored by hand and baked at 475&deg;F with steam injection for a blistered, caramelized crust.</p>
+            <p>Cold-retarded boules are scored by hand and baked at 245&deg;C with steam injection for a blistered, caramelised crust.</p>
           </article>
 
           <article class="schedule-card">
@@ -445,7 +458,7 @@
             <p class="section-kicker">Full Transparency</p>
             <h2 id="provenance-heading">Regional Millers &amp; Ingredient Provenance</h2>
             <p class="section-intro">
-              We partner directly with Pacific Northwest growers and creameries, tracking every batch from harvest and extraction rate to our mixing bowls.
+              We partner directly with Pakistani growers and creameries, tracking every batch from harvest and extraction rate to our mixing bowls.
             </p>
           </div>
         </div>
@@ -463,32 +476,32 @@
             <tbody>
               <tr>
                 <td><strong>Organic Red Fife &amp; Spelt</strong></td>
-                <td>Camas Country Mill · Junction City, OR</td>
+                <td>Potohar stone mill · Chakwal, Punjab</td>
                 <td>85% high-extraction stone-milled, unbleached</td>
                 <td>Country Levain &amp; Heritage Boules</td>
               </tr>
               <tr>
                 <td><strong>Cultured European-Style Butter</strong></td>
-                <td>Tillamook Creamery Reserve · OR</td>
+                <td>Margalla Dairy Cooperative · Islamabad</td>
                 <td>84% butterfat, slow-cultured 48 hours</td>
                 <td>Croissants, Kouign-Amann &amp; Brioche</td>
               </tr>
               <tr>
                 <td><strong>Dark Whole-Grain Rye</strong></td>
-                <td>Willamette Valley Family Farms · OR</td>
+                <td>Swat Valley family farms · KPK</td>
                 <td>100% whole-berry granite ground weekly</td>
                 <td>Wild Levain Starter &amp; Seeded Rye</td>
               </tr>
               <tr>
                 <td><strong>Pasture-Raised Heirloom Eggs</strong></td>
-                <td>Sauvie Island Organics · Portland, OR</td>
+                <td>Bani Gala free-range farms · Islamabad</td>
                 <td>Deep-amber yolk, antibiotic-free pasture</td>
                 <td>Custards, Galettes &amp; Cardamom Knots</td>
               </tr>
               <tr>
-                <td><strong>Oregon Jacobsen Sea Salt</strong></td>
-                <td>Netarts Bay · Oregon Coast</td>
-                <td>Hand-harvested pyramid flake crystals</td>
+                <td><strong>Khewra Pink Salt</strong></td>
+                <td>Khewra Salt Mine · Jhelum</td>
+                <td>Hand-crushed Himalayan pink salt flakes</td>
                 <td>Crust Finishing &amp; Salted Caramel</td>
               </tr>
             </tbody>
@@ -545,7 +558,7 @@
             </h3>
             <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
               <p>
-                Because our laminated doughs ferment for 72 hours, weekend pastry box pre-orders close Thursday at 2:00 PM. Custom celebration cakes require at least 5 days&rsquo; advance notice.
+                Because our laminated doughs ferment for 72 hours, bread and pastry orders placed before 2:00 PM are baked the same day. Custom celebration cakes need 3 days&rsquo; notice, or 5 days for gluten-free and sugar-free cakes.
               </p>
             </div>
           </div>
@@ -574,69 +587,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand brand-footer" href="../index.html">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5" />
-              <path
-                d="M9.5 22.5C11.5 16 14.5 13 18 13C21.5 13 24.5 16 26.5 22.5C23.5 24 20.8 24.6 18 24.6C15.2 24.6 12.5 24 9.5 22.5Z"
-                stroke="currentColor"
-                stroke-width="1.6"
-                stroke-linejoin="round"
-              />
-              <path d="M14.5 14.2L15.8 18.8M18 13.2V18.5M21.5 14.2L20.2 18.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-            </svg>
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">CRUMBERRY</span>
-            <span class="brand-tagline">Artisan Bakery</span>
-          </span>
-        </a>
-        <p class="footer-about">
-          Small-batch viennoiserie, seasonal fruit galettes, and naturally leavened loaves baked warm
-          every morning in the heart of Hearthstone District.
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="../index.html">Home</a></li>
-          <li><a href="menu.html">Daily Menu</a></li>
-          <li><a href="about.html">About &amp; Craft</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Hours</h3>
-        <ul class="footer-hours">
-          <li><span>Tue – Fri</span><span>7:00 AM – 3:00 PM</span></li>
-          <li><span>Sat – Sun</span><span>7:30 AM – 4:00 PM</span></li>
-          <li><span>Monday</span><span>Resting the Starter</span></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h3>Visit Us</h3>
-        <address class="footer-address">
-          418 Hearthstone Lane<br />
-          Portland, OR 97209<br />
-          <a href="mailto:hello@butterandcrumb.com">hello@butterandcrumb.com</a><br />
-          <a href="tel:+15035550148">(503) 555-0148</a>
-        </address>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
-        <p>&copy; 2026 CRUMBERRY Bakery. Baked fresh daily.</p>
-        <p class="footer-note">Walk-ins welcome · Pre-orders via our daily menu · Note: Bakery and product images are AI-generated for project demonstration.</p>
-      </div>
-    </div>
-  </footer>
+  <div id="siteFooterSlot"></div>
 
   <script>
     (function () {
@@ -658,6 +609,10 @@
       });
     })();
   </script>
+  <script src="../js/shared-cart.js"></script>
   <script src="../js/about.js"></script>
+  <script src="../js/site-footer.js"></script>
+  <script src="../js/site-nav.js"></script>
+  <script src="../js/reveal.js"></script>
 </body>
 </html>

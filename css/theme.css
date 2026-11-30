@@ -1,0 +1,1993 @@
+/* ==========================================================================
+   Crumbery shared theme
+   --------------------------------------------------------------------------
+   Load this LAST on every page that is not built on tokens.css/components.css
+   (home, about, menu, cakes, breads, desserts, cart, checkout, account),
+   after the page's own stylesheet and after css/tokens.css.
+
+   Studio, Rewards and Estimate are the reference design. This file gives the
+   other pages the same design language while keeping each page's content,
+   flow and JavaScript. The order of sections is the order of the page:
+
+    1. Variable bridge      every member's CSS variable -> Crumbery token
+    2. Base type            body, headings, section labels, hero stickers
+    3. Header and drawer    same markup and look as js/layout.js renders
+    4. Section toggle bar   section links (+ search, login) under the banner
+    5. Banners              one rounded banner per page
+    6. Buttons
+    7. Forms                the estimator's field pattern
+    8. Product cards        one card design for every product grid
+    9. Other cards, tags and chips
+   10. Menu page            category cards, reviews, review form
+   11. About page           schedule, ingredient table, FAQ
+   12. Footer               (css/footer.css)
+   13. Motion               page-entry fade and scroll reveal
+
+   Colours and fonts come from css/tokens.css. A few tints that have no token
+   are named here once (section 1) instead of being repeated as hex values.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variable bridge
+   -------------------------------------------------------------------------- */
+:root {
+  /* Tints used below that tokens.css does not define */
+  --cb-ink: #2c1810;                         /* nav/logo text, as in components.css */
+  --cb-ink-muted: #7a5a47;
+  --cb-cream-soft: #ead2b8;
+  --cb-butter-soft: #fbefc4;
+  --cb-field-focus: #fff8ee;                 /* estimate.css input focus */
+  --cb-focus-glow: 0 0 0 3px rgba(200, 82, 59, 0.18);
+  --cb-card-border: rgba(200, 82, 59, 0.14);
+  --cb-dash: 1.5px dashed rgba(59, 35, 20, 0.14);
+  --cb-stripes-light: repeating-linear-gradient(135deg, transparent 0 18px, rgba(59, 35, 20, 0.035) 18px 36px);
+  --cb-stripes-dark: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.05) 18px 36px);
+  --cb-error: #b3261e;
+
+  /* Page column, copied from studio/rewards/estimate: Bootstrap .container-xl
+     (full width, 1140px from 1200px, 1320px from 1400px) with 0.75rem gutters.
+     Header, banners and sections all span this same width. */
+  --cb-wrap: 100%;
+
+  /* Hashir (home.css, about.css) and Tayyab (shared.css) */
+  --bg-cream: var(--cream);
+  --bg-linen: var(--tan);
+  --bg-footer: var(--choco);
+  --bg-card: var(--tan);
+  --ink-espresso: var(--choco);
+  --ink-walnut: var(--choco-muted);
+  --ink-brown: var(--choco-muted);
+  --ink-muted: var(--cb-ink-muted);
+  --ink-cream: var(--cream);
+  --ink-cream-soft: var(--cb-cream-soft);
+  --accent-honey: var(--terracotta);
+  --accent-caramel: var(--terracotta-stripe);
+  --accent-gold-soft: var(--butter);
+  --accent-crust: var(--terracotta);
+  --accent-crust-dark: var(--terracotta-stripe);
+  --accent-butter: var(--butter);
+  --border-warm: var(--border-subtle);
+  --border-wheat: var(--tan-hover);
+  --border-footer: rgba(252, 235, 216, 0.18);
+  --shadow-hover: var(--shadow-lift);
+  --radius-lg: var(--radius-card);
+  --font-sans: var(--font-body);
+
+  /* Arooj (styles.css) */
+  --crust-brown: var(--choco);
+  --crust-deep: var(--cb-ink);
+  --crust-soft: var(--choco-muted);
+  --terracotta-dark: var(--terracotta-stripe);
+  --mustard: var(--butter);
+  --mustard-soft: var(--cb-butter-soft);
+  --cream-light: var(--cream);
+  --cream-card: var(--tan);
+  --cream-border: var(--tan-hover);
+  --shadow-card: none;
+
+  /* Fahad (style.css) */
+  --bc-cream: var(--cream);
+  --bc-oat: var(--tan);
+  --bc-oat-dark: var(--tan-hover);
+  --bc-espresso: var(--choco);
+  --bc-espresso-deep: var(--cb-ink);
+  --bc-terracotta: var(--terracotta);
+  --bc-terracotta-dark: var(--terracotta-stripe);
+  --bc-butter: var(--butter);
+  --bc-butter-soft: var(--cb-butter-soft);
+  --bc-border: var(--border-subtle);
+  --bc-shadow: none;
+  --bc-shadow-hover: var(--shadow-soft);
+  --bc-font-display: var(--font-display);
+  --bc-font-body: var(--font-body);
+  --bc-radius-lg: var(--radius-card);
+  --bc-radius-pill: var(--radius-pill);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base type
+   -------------------------------------------------------------------------- */
+body {
+  background-color: var(--cream);
+  color: var(--choco);
+  font-family: var(--font-body);
+}
+
+/* Section and hero headings: condensed, uppercase, like .display-headline */
+h1,
+h2,
+.hero-title,
+.section-title,
+.bc-hero-title,
+.bc-section-heading {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 75, 'opsz' 72;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+}
+
+/* Card and sub-section titles: same family, normal case (like rewards cards) */
+h3,
+h4,
+.card-title,
+.bc-product-title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 100, 'opsz' 24;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+/* Section labels above headings: handwritten terracotta, like "3 sweet levels" */
+.section-kicker,
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-sticker) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: lowercase !important;
+  color: var(--terracotta) !important;
+  margin-bottom: 0.2rem;
+}
+
+/* Hero labels: tilted stickers, like "islamabad delivery estimate" */
+.hero-eyebrow,
+.bc-eyebrow,
+.about-hero .section-eyebrow,
+.about-hero .section-kicker {
+  display: inline-block !important;
+  font-family: var(--font-sticker) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+  text-transform: lowercase !important;
+  line-height: 1.05;
+  padding: 0.35rem 0.95rem !important;
+  border: 0 !important;
+  border-radius: var(--radius-pill) !important;
+  background-color: var(--plum) !important;
+  color: var(--butter) !important;
+  transform: rotate(-4deg);
+  box-shadow: 0 4px 10px rgba(59, 35, 20, 0.14);
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 1200px) {
+  :root { --cb-wrap: 1140px; }
+}
+
+@media (min-width: 1400px) {
+  :root { --cb-wrap: 1320px; }
+}
+
+/* Every page section uses that one column (each teammate's .container had its
+   own width: 1140, 1200, 1220px or Bootstrap's). Containers inside a banner
+   keep their own sizing. */
+.container:not(.hero-content):not(.hero-strip-inner):not(.about-hero-inner):not(.hero-inner):not(.visit-grid) {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: var(--cb-wrap) !important;
+  margin-inline: auto !important;
+  padding-inline: 0.75rem !important;
+}
+
+/* About's visit panel is a container that is also a box: it fills the
+   column's content width and keeps its own inner padding */
+.container.visit-grid {
+  box-sizing: border-box !important;
+  margin-inline: auto !important;
+  width: calc(100% - 1.5rem) !important;
+  max-width: calc(var(--cb-wrap) - 1.5rem) !important;
+  padding: clamp(1.75rem, 4vw, 2.75rem) !important;
+}
+
+/* One gap between the header and the banner on every page: 1.5rem, the
+   same as the rewards banner. Wrappers above the banner add nothing. */
+.hero:has(.hero-media),
+.hero:has(.hero-backdrop),
+.about-hero,
+.bc-hero-wrap .bc-hero-card,
+.page-hero-banner {
+  margin-top: 1.5rem !important;
+}
+
+#cart-page-root,
+#checkout-page-root,
+#account-page-root {
+  padding-top: 0 !important;
+}
+
+/* Banners that sit inside a container fill it, like the sections below */
+.bc-hero-wrap .bc-hero-card,
+.page-hero-banner {
+  margin-inline: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header and drawer: copied from css/components.css (.site-nav) so it
+      renders exactly like studio/rewards/estimate. Markup lives in each page;
+      js/site-nav.js runs the drawer and the cart count.
+   -------------------------------------------------------------------------- */
+.cb-header-wrap {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: var(--cb-wrap);
+  margin: 0 auto;
+  padding: 1rem 0.75rem 0;
+}
+
+.cb-header {
+  padding: 1rem 0 0;
+  color: var(--cb-ink);
+}
+
+@media (min-width: 768px) {
+  .cb-header {
+    padding: 1.25rem 0 0;
+  }
+}
+
+.wordmark {
+  font-family: var(--font-logo);
+  font-weight: 400;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.site-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0 0.9rem;
+}
+
+.site-nav__group {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__group--left {
+  justify-content: flex-end;
+}
+
+.site-nav__group--right {
+  justify-content: flex-start;
+}
+
+.site-nav__link {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cb-ink);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-pill);
+  transition: color 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.site-nav__link:hover {
+  color: var(--plum);
+  background-color: rgba(110, 74, 117, 0.1);
+}
+
+.site-nav__link[aria-current] {
+  color: var(--cream);
+  background-color: var(--terracotta);
+}
+
+.site-nav__brand {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  color: var(--cb-ink);
+  text-decoration: none;
+  padding: 0 0.75rem;
+  text-align: center;
+}
+
+.site-nav__brand:hover {
+  color: var(--terracotta);
+}
+
+/* Cart button at the end of the header (also in components.css for layout.js pages) */
+.site-nav__cart {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--cream);
+  background-color: var(--choco);
+  border: 2px solid var(--choco);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.95rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-nav__cart:hover,
+.site-nav__cart[aria-current="page"] {
+  color: var(--cream);
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.site-nav__cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.35rem;
+  padding: 0 0.3rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--butter);
+  color: var(--choco);
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.site-nav__cart-count[hidden] {
+  display: none;
+}
+
+.nav-hamburger {
+  background: transparent;
+  border: 1.5px solid var(--choco);
+  color: var(--choco);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.site-nav__link:focus-visible,
+.site-nav__brand:focus-visible,
+.site-nav__cart:focus-visible,
+.nav-hamburger:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Bootstrap's d-none d-lg-block / d-lg-none, for pages without Bootstrap */
+.cb-only-desktop {
+  display: none;
+}
+
+.cb-text-end {
+  text-align: right;
+}
+
+@media (min-width: 992px) {
+  .cb-only-desktop {
+    display: block;
+  }
+
+  .cb-only-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .site-nav {
+    gap: 0.35rem;
+  }
+
+  .site-nav__brand {
+    font-size: 1.7rem;
+    padding: 0 0.25rem;
+  }
+
+  .site-nav .site-nav__link,
+  .nav-hamburger {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.55rem;
+  }
+}
+
+/* Laptops: seven links only just fit, so tighten them like the reference does */
+@media (min-width: 992px) and (max-width: 1240px) {
+  .site-nav__group {
+    gap: 0.35rem;
+  }
+
+  .site-nav .site-nav__link {
+    font-size: 0.72rem;
+    letter-spacing: 0.07em;
+    padding: 0.4rem 0.55rem;
+  }
+}
+
+/* Drawer: looks like .offcanvas-crumbery on the reference pages */
+.cb-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+}
+
+.cb-drawer[hidden] {
+  display: none;
+}
+
+.cb-drawer__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(28, 17, 11, 0.5);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.cb-drawer__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(400px, 86vw);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem 1.25rem 1.5rem;
+  background-color: var(--choco);
+  color: var(--cream);
+  transform: translateX(-100%);
+  transition: transform 0.25s var(--ease-snappy);
+  overflow-y: auto;
+}
+
+.cb-drawer.is-open .cb-drawer__backdrop {
+  opacity: 1;
+}
+
+.cb-drawer.is-open .cb-drawer__panel {
+  transform: translateX(0);
+}
+
+.cb-drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cb-drawer__head .wordmark {
+  font-size: 2rem;
+}
+
+.cb-drawer__close {
+  background: transparent;
+  border: 1.5px solid rgba(252, 235, 216, 0.4);
+  color: var(--cream);
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cb-drawer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cb-drawer__links .site-nav__link {
+  display: block;
+  color: var(--cream);
+  font-size: 1rem;
+  padding: 0.55rem 0.9rem;
+}
+
+.cb-drawer__links .site-nav__link:hover {
+  color: var(--butter);
+  background-color: rgba(252, 235, 216, 0.1);
+}
+
+.cb-drawer__foot {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(252, 235, 216, 0.2);
+  font-size: 0.875rem;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cb-drawer__panel,
+  .cb-drawer__backdrop {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Section toggle bar: sits under the page's banner. The section links are
+      a toggle like the estimator's Delivery / Pickup switch (.est-mode-toggle),
+      the short note sits above it and page tools (search, login) to its right.
+   -------------------------------------------------------------------------- */
+.cb-pagebar {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: var(--cb-wrap);
+  margin: 1.75rem auto 2rem;
+  padding: 0 0.75rem;
+}
+
+main.container .cb-pagebar {
+  padding: 0;
+}
+
+.cb-pagebar__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.cb-pagebar__note {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--choco-muted);
+  text-align: center;
+}
+
+.cb-pagebar__note strong {
+  color: var(--terracotta);
+}
+
+.cb-pagebar__sections {
+  grid-column: 2;
+  justify-self: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  background-color: var(--cream);
+  border: 1.5px solid rgba(59, 35, 20, 0.15);
+  border-radius: var(--radius-pill);
+}
+
+.cb-pagebar__sections a {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--choco);
+  text-decoration: none;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cb-pagebar__sections a:hover {
+  background-color: rgba(59, 35, 20, 0.06);
+}
+
+.cb-pagebar__sections a[aria-current="page"] {
+  background-color: var(--choco);
+  color: var(--cream);
+}
+
+.cb-pagebar__actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cb-pagebar .header-user-area {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.cb-pagebar .btn {
+  white-space: nowrap;
+}
+
+/* The page's own cart button stays in the page (its scripts update the count
+   and open the drawer through it) but is not shown: the header Cart is the one cart. */
+.cb-pagebar .cart-button,
+.cb-pagebar .bc-cart-btn,
+.cb-pagebar .nav-cart-pill {
+  display: none !important;
+}
+
+/* Search (dessert pages): one cream pill with the icon inside */
+.cb-pagebar .search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 220px;
+  background-color: var(--cream);
+  border: 1.5px solid var(--tan-hover);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.9rem;
+}
+
+.cb-pagebar .search-box:focus-within {
+  border-color: var(--terracotta);
+  box-shadow: var(--cb-focus-glow);
+}
+
+.cb-pagebar .search-box input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  outline: none;
+  padding: 0.2rem 0;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--choco);
+}
+
+.cb-pagebar .search-box .search-icon {
+  position: static !important;
+  transform: none !important;
+  display: inline-flex;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--choco-muted);
+}
+
+.cb-pagebar .search-box .search-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cb-pagebar a:focus-visible,
+.cb-pagebar button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (max-width: 767.98px) {
+  .cb-pagebar__inner {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  /* Long labels (the dessert pages) wrap inside the pill rather than
+     pushing the page sideways */
+  .cb-pagebar__sections {
+    grid-column: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+    border-radius: var(--radius-card);
+  }
+
+  .cb-pagebar__sections a {
+    font-size: 0.76rem;
+    padding: 0.45rem 0.7rem;
+    white-space: nowrap;
+  }
+
+  .cb-pagebar__actions {
+    grid-column: 1;
+    justify-self: stretch;
+    justify-content: center;
+  }
+
+  .cb-pagebar .search-box {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Banners: every page opens on a rounded banner in the page column.
+      Photo (home) and colour (desserts) banners keep their image or colour;
+      text banners use the tan striped panel, as studio and estimate do.
+   -------------------------------------------------------------------------- */
+
+/* Hashir's home: the photo hero as a rounded banner, like the rewards banner */
+.hero:has(.hero-media) {
+  width: calc(100% - 1.5rem);
+  max-width: calc(var(--cb-wrap) - 1.5rem);
+  margin: 0.75rem auto 0;
+  min-height: clamp(460px, 66vh, 620px);
+  border-radius: var(--radius-section);
+  box-shadow: var(--shadow-lift);
+}
+
+.hero:has(.hero-media) .hero-content {
+  margin-inline: 0;
+  padding-inline: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.hero:has(.hero-media) .hero-strip-inner {
+  padding-inline: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+/* Arooj's dessert pages: a plum striped banner, like the oven challenge */
+.hero:has(.hero-backdrop) {
+  position: relative;
+  width: calc(100% - 1.5rem);
+  max-width: calc(var(--cb-wrap) - 1.5rem);
+  box-sizing: border-box;
+  margin: 0.75rem auto 0;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+  border-radius: var(--radius-section);
+  background: var(--plum);
+  color: var(--cream);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+
+.hero:has(.hero-backdrop)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.045) 18px 36px);
+  pointer-events: none;
+}
+
+.hero .hero-backdrop {
+  display: none;
+}
+
+.hero:has(.hero-backdrop) .hero-title {
+  color: var(--butter);
+}
+
+.hero:has(.hero-backdrop) .hero-eyebrow {
+  background-color: var(--terracotta) !important;
+  color: var(--cream) !important;
+}
+
+.hero .highlight-card {
+  background-color: rgba(252, 235, 216, 0.1) !important;
+  border: 1.5px dashed rgba(252, 235, 216, 0.3) !important;
+  border-radius: var(--radius-card) !important;
+}
+
+/* Text banners. One palette colour per header section, never the same as
+   its neighbour (see the list in css/components.css): Menu/Cakes/Breads and
+   About are butter, Cart/Checkout/Account are tan. */
+.about-hero,
+.bc-hero-wrap .bc-hero-card,
+.page-hero-banner {
+  background-color: var(--tan) !important;
+  background-image: var(--cb-stripes-light) !important;
+  border: 0 !important;
+  border-radius: var(--radius-section) !important;
+  box-shadow: none !important;
+}
+
+.about-hero,
+.bc-hero-wrap .bc-hero-card {
+  background-color: var(--butter) !important;
+  background-image: repeating-linear-gradient(135deg, transparent 0 18px, rgba(59, 35, 20, 0.045) 18px 36px) !important;
+}
+
+/* The butter pill inside the menu banner turns cream on butter */
+.bc-hero-card .bc-sticker {
+  background-color: var(--cream) !important;
+}
+
+/* Hashir's About: centred, like the estimator */
+.about-hero {
+  width: calc(100% - 1.5rem);
+  max-width: calc(var(--cb-wrap) - 1.5rem);
+  margin: 0.75rem auto 0;
+  text-align: center;
+  padding: clamp(2rem, 5vw, 3.5rem) 1.25rem clamp(1.5rem, 4vw, 2.5rem) !important;
+}
+
+.about-hero-inner,
+.about-hero-subtitle {
+  margin-inline: auto !important;
+}
+
+.about-hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+}
+
+/* Fahad's menu pages: centred, like the estimator */
+.bc-hero-wrap {
+  background: transparent !important;
+  padding: 0 0 1rem !important;
+}
+
+.bc-hero-wrap .bc-hero-card {
+  padding: clamp(2rem, 5vw, 3rem) 1.25rem !important;
+}
+
+.bc-hero-title {
+  font-size: clamp(2.6rem, 7vw, 5rem) !important;
+  color: var(--choco);
+}
+
+/* Tayyab's cart pages */
+.page-hero-banner {
+  padding: 1.75rem 2rem !important;
+}
+
+.page-hero-banner h1 {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.page-hero-thumb {
+  border-radius: var(--radius-card) !important;
+  border: 3px solid var(--cream) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. Buttons: chocolate pills, uppercase (like .pill-btn)
+   -------------------------------------------------------------------------- */
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-outline,
+.btn--primary,
+.btn--secondary,
+.add-to-cart-btn,
+.bc-btn-primary,
+.bc-btn-outline,
+.bc-view-all-btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: none;
+}
+
+.btn-primary,
+.btn--primary,
+.add-to-cart-btn,
+.bc-btn-primary {
+  background-color: var(--choco) !important;
+  border: 2px solid var(--choco) !important;
+  color: var(--cream) !important;
+}
+
+.btn-primary:hover,
+.btn--primary:hover,
+.add-to-cart-btn:hover,
+.bc-btn-primary:hover {
+  background-color: var(--terracotta) !important;
+  border-color: var(--terracotta) !important;
+}
+
+.btn-secondary,
+.btn-outline,
+.btn-ghost,
+.btn--secondary,
+.bc-btn-outline,
+.bc-view-all-btn {
+  background-color: transparent !important;
+  border: 2px solid var(--choco) !important;
+  color: var(--choco) !important;
+}
+
+/* On dark banners, primary is cream and the outlines are light */
+.hero .btn-primary {
+  background-color: var(--cream) !important;
+  border-color: var(--cream) !important;
+  color: var(--choco) !important;
+}
+
+.hero .btn-ghost,
+.hero .btn-outline,
+.hero .btn-secondary {
+  background-color: transparent !important;
+  border: 2px solid var(--cream) !important;
+  color: var(--cream) !important;
+}
+
+/* Bootstrap link-style buttons (search clear "x") are not pills or uppercase */
+.btn.btn-link {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.btn:focus-visible,
+.add-to-cart-btn:focus-visible,
+.bc-btn-primary:focus-visible,
+.filter-pill:focus-visible,
+.bc-filter-chip:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* --------------------------------------------------------------------------
+   7. Forms: the estimator pattern on every page (estimate.css .est-input)
+      cream pill fields, terracotta focus glow, small uppercase bold labels.
+      Search boxes are skipped: their field sits inside its own pill (section 4).
+   -------------------------------------------------------------------------- */
+main .form-control,
+main .form-select,
+main form:not(.search-box) input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="color"]),
+main form select,
+main form textarea {
+  background-color: var(--cream) !important;
+  border: 1.5px solid rgba(59, 35, 20, 0.2) !important;
+  border-radius: var(--radius-pill) !important;
+  color: var(--choco) !important;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.62rem 1.05rem;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+main textarea,
+main .form-control:is(textarea) {
+  border-radius: 18px !important;
+}
+
+main .form-control:focus,
+main .form-select:focus,
+main form:not(.search-box) input:focus,
+main form select:focus,
+main form textarea:focus {
+  background-color: var(--cb-field-focus) !important;
+  border-color: var(--terracotta) !important;
+  box-shadow: var(--cb-focus-glow) !important;
+  outline: none;
+}
+
+main .form-label,
+main form legend,
+main form label:not(:has(input)) {
+  font-family: var(--font-body);
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--choco) !important;
+  margin-bottom: 0.4rem;
+}
+
+/* Validation states stay visible on the pill fields */
+main .input-invalid,
+main form input:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: var(--cb-error) !important;
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.12) !important;
+}
+
+/* Cakes / Breads search: the same cream pill as the estimator search */
+.bc-search-box {
+  background-color: var(--cream) !important;
+  border: 1.5px solid rgba(59, 35, 20, 0.2) !important;
+  border-radius: var(--radius-pill) !important;
+  box-shadow: none !important;
+}
+
+.bc-search-box:focus-within {
+  border-color: var(--terracotta) !important;
+  box-shadow: var(--cb-focus-glow) !important;
+}
+
+.bc-search-input {
+  background: transparent !important;
+  color: var(--choco) !important;
+}
+
+/* Checkout: Delivery / Pickup switch, the estimator's .est-mode-toggle */
+.cb-field-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--choco);
+  margin-bottom: 0.4rem;
+}
+
+.cb-mode-toggle {
+  display: inline-flex;
+  align-self: flex-start;
+  width: fit-content;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  background-color: var(--cream);
+  border: 1.5px solid rgba(59, 35, 20, 0.15);
+  border-radius: var(--radius-pill);
+}
+
+.cb-mode-toggle label {
+  position: relative;
+  margin: 0 !important;
+  cursor: pointer;
+}
+
+.cb-mode-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cb-mode-toggle span {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--choco);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cb-mode-toggle input:checked + span {
+  background-color: var(--choco);
+  color: var(--cream);
+}
+
+.cb-mode-toggle input:focus-visible + span {
+  box-shadow: var(--cb-focus-glow);
+}
+
+.field-hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.8rem;
+  color: rgba(59, 35, 20, 0.7);
+}
+
+/* Cart, checkout and account columns may shrink below their content on phones */
+@media (max-width: 991.98px) {
+  .two-col-layout,
+  .account-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+[hidden].js-delivery-only {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Product cards: one design for every product grid
+      (home .pastry-card, menu/cakes/breads .bc-product-card,
+       desserts .dessert-card, cart catalogue .catalog-mini-card)
+      Spec, from .product-card on the reference pages: tan card, inset 4:3
+      photo with a butter badge, display-font title, terracotta price, muted
+      description, full-width choco button at the foot.
+   -------------------------------------------------------------------------- */
+/* Every product grid: 3 cards per row (2 on tablets, 1 on phones), the same
+   card width as the menu's Bootstrap .col-lg-4 grid, and an unfinished last
+   row centred like the menu's. */
+.pastry-grid,
+.desserts-grid,
+.catalog-mini-grid {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem !important;
+}
+
+.pastry-grid > *,
+.desserts-grid > *,
+.catalog-mini-grid > * {
+  flex: 0 0 calc((100% - 3rem) / 3);
+  max-width: calc((100% - 3rem) / 3);
+  min-width: 0;
+}
+
+@media (max-width: 991.98px) {
+  .pastry-grid > *,
+  .desserts-grid > *,
+  .catalog-mini-grid > * {
+    flex-basis: calc((100% - 1.5rem) / 2);
+    max-width: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (max-width: 767.98px) {
+  .pastry-grid > *,
+  .desserts-grid > *,
+  .catalog-mini-grid > * {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
+
+.pastry-card,
+.bc-product-card,
+.dessert-card,
+.catalog-mini-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100%;
+  background-color: var(--tan) !important;
+  background-image: none !important;
+  border: 1.5px solid var(--cb-card-border) !important;
+  border-radius: var(--radius-card) !important;
+  padding: 0.85rem 0.85rem 1.15rem !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  transition: transform 0.28s var(--ease-snappy), border-color 0.28s var(--ease-snappy), box-shadow 0.28s var(--ease-snappy);
+}
+
+.pastry-card:hover,
+.bc-product-card:hover,
+.dessert-card:hover,
+.catalog-mini-card:hover {
+  border-color: var(--plum) !important;
+  box-shadow: var(--shadow-lift) !important;
+  transform: translateY(-3px);
+}
+
+/* Photo */
+.pastry-media,
+.bc-product-img-wrap,
+.dessert-card .card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px !important;
+  overflow: hidden;
+  margin: 0 0 0.9rem !important;
+  background-color: rgba(252, 235, 216, 0.6);
+}
+
+.pastry-media img,
+.bc-product-img,
+.dessert-card .card-image,
+.catalog-mini-card > img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px !important;
+  transition: transform 0.35s var(--ease-snappy);
+}
+
+.catalog-mini-card > img {
+  aspect-ratio: 4 / 3;
+  height: auto !important;
+  margin-bottom: 0.9rem;
+}
+
+.pastry-card:hover .pastry-media img,
+.bc-product-card:hover .bc-product-img,
+.dessert-card:hover .card-image {
+  transform: scale(1.04);
+}
+
+/* Badges on the photo */
+.pastry-badge,
+.bc-category-badge {
+  position: absolute !important;
+  top: 0.65rem;
+  left: 0.65rem;
+  right: auto !important;
+}
+
+.dessert-card .card-badges {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  right: 0.65rem;
+}
+
+.pastry-badge,
+.bc-category-badge,
+.continent-tag,
+.gf-tag,
+.dietary-badge {
+  font-size: 0.68rem !important;
+  padding: 0.3rem 0.7rem !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+/* Body */
+.pastry-body,
+.dessert-card .card-body,
+.catalog-mini-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 0 0.35rem !important;
+  gap: 0.4rem;
+}
+
+.bc-product-card > :not(.bc-product-img-wrap) {
+  margin-left: 0.35rem;
+  margin-right: 0.35rem;
+}
+
+.pastry-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: flex-start;
+}
+
+.pastry-card h3,
+.bc-product-title,
+.dessert-card .card-title,
+.catalog-mini-card h3 {
+  font-family: var(--font-display) !important;
+  font-variation-settings: 'wdth' 100, 'opsz' 24;
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.01em;
+  text-transform: none !important;
+  color: var(--choco) !important;
+  margin: 0 !important;
+}
+
+.pastry-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pastry-link:hover {
+  color: var(--terracotta);
+}
+
+/* Prices: terracotta everywhere, "Rs 1,200" */
+.pastry-price,
+.bc-product-price,
+.catalog-mini-price,
+.cart-item-price {
+  font-family: var(--font-body);
+  font-weight: 800 !important;
+  color: var(--terracotta) !important;
+}
+
+.pastry-price,
+.bc-product-price,
+.catalog-mini-price {
+  font-size: 1.05rem !important;
+  margin: 0 !important;
+}
+
+.pastry-desc,
+.bc-product-card > p.small,
+.dessert-card .card-description,
+.catalog-mini-card p {
+  font-size: 0.9rem !important;
+  line-height: 1.5;
+  color: var(--choco-muted) !important;
+  margin: 0 !important;
+}
+
+.pastry-meta,
+.dessert-card .card-meta-row,
+.bc-allergen-group {
+  font-size: 0.78rem !important;
+  color: var(--choco-muted) !important;
+}
+
+.pastry-meta {
+  margin: 0 !important;
+  padding-top: 0.6rem;
+  border-top: var(--cb-dash);
+}
+
+/* Foot of the card: the button row sits at the bottom */
+.pastry-card .cb-add-btn,
+.bc-product-card > .mt-auto,
+.dessert-card .card-footer,
+.catalog-mini-card .quick-add-btn {
+  margin-top: auto !important;
+}
+
+.dessert-card .card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.75rem !important;
+  border-top: var(--cb-dash) !important;
+}
+
+/* Arooj's editable price: the terracotta price in a small cream pill */
+.dessert-card .price-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--cream) !important;
+  border: 1.5px solid rgba(59, 35, 20, 0.15) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.25rem 0.75rem !important;
+  color: var(--terracotta) !important;
+  font-weight: 800;
+}
+
+.dessert-card .price-label-group .price-input {
+  width: 5.5ch;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--terracotta) !important;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.dessert-card .price-edit-btn {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--choco-muted) !important;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-decoration: underline;
+  box-shadow: none !important;
+}
+
+/* The add button: full-width choco pill, terracotta on hover */
+.pastry-card .cb-add-btn,
+.bc-product-card .bc-btn-primary,
+.dessert-card .add-to-cart-btn,
+.catalog-mini-card .quick-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background-color: var(--choco) !important;
+  border: 2px solid var(--choco) !important;
+  border-radius: var(--radius-pill) !important;
+  color: var(--cream) !important;
+  padding: 0.6rem 1rem !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pastry-card .cb-add-btn:hover,
+.bc-product-card .bc-btn-primary:hover,
+.dessert-card .add-to-cart-btn:hover,
+.catalog-mini-card .quick-add-btn:hover {
+  background-color: var(--terracotta) !important;
+  border-color: var(--terracotta) !important;
+}
+
+.pastry-card .cb-add-btn.is-added {
+  background-color: var(--plum) !important;
+  border-color: var(--plum) !important;
+}
+
+/* Menu cards: Add and Details side by side when there is room; on narrow
+   (4-per-row) cards Details drops below Add instead of squeezing */
+.bc-product-card > .mt-auto {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+}
+
+.bc-product-card .bc-btn-primary {
+  flex: 1 1 140px !important;
+  width: auto;
+}
+
+.bc-product-card .bc-btn-outline {
+  flex: 1 1 90px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   9. Other cards, tags and chips
+   -------------------------------------------------------------------------- */
+.feature-card,
+.process-card,
+.snapshot-card,
+.team-card,
+.cart-item-card,
+.order-confirmation-card,
+.card {
+  background-color: var(--tan) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+}
+
+/* Results bars and notes */
+.collection-header + div,
+.results-bar {
+  background-color: var(--tan);
+  border: 0;
+  border-radius: var(--radius-card);
+}
+
+.pastry-badge,
+.card-category,
+.continent-tag,
+.gf-tag,
+.process-tag,
+.bc-category-badge {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius-pill);
+}
+
+.pastry-badge,
+.bc-category-badge,
+.continent-tag {
+  background-color: var(--butter) !important;
+  color: var(--choco) !important;
+  border: 0 !important;
+}
+
+.filter-pill,
+.bc-filter-chip,
+.auth-tab-btn {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.74rem;
+  border-radius: var(--radius-pill) !important;
+  border: 1.5px solid var(--choco) !important;
+  color: var(--choco);
+  background-color: transparent;
+}
+
+.filter-pill.is-active,
+.filter-pill[aria-pressed="true"],
+.bc-filter-chip.active,
+.auth-tab-btn.is-active,
+.auth-tab-btn[aria-selected="true"] {
+  background-color: var(--choco) !important;
+  color: var(--cream) !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. Menu page: category cards, reviews and the review form
+   -------------------------------------------------------------------------- */
+
+/* Cakes / Breads: striped feature cards, like the rewards redeem cards */
+.bc-explore-card {
+  background-color: var(--terracotta) !important;
+  background-image: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.06) 18px 36px) !important;
+  color: var(--cream) !important;
+  border: 0 !important;
+  border-radius: var(--radius-section) !important;
+  box-shadow: none !important;
+}
+
+.bc-explore-card.breads-card {
+  background-color: var(--plum) !important;
+}
+
+.bc-explore-card h3,
+.bc-explore-card p {
+  color: var(--cream) !important;
+}
+
+.bc-explore-card .bc-view-all-btn {
+  border-color: var(--cream) !important;
+  color: var(--cream) !important;
+}
+
+.bc-explore-card .bc-view-all-btn:hover {
+  background-color: var(--cream) !important;
+  color: var(--choco) !important;
+}
+
+/* Reviews sit on the page, each in its own card of the same height */
+.bc-section-alt {
+  background-color: transparent !important;
+  border: 0 !important;
+}
+
+.bc-review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 100%;
+  min-height: 210px;
+  background-color: var(--tan) !important;
+  border: 1.5px solid rgba(200, 82, 59, 0.18) !important;
+  border-radius: var(--radius-card) !important;
+  padding: 1.35rem 1.4rem !important;
+  box-shadow: none !important;
+  transition: border-color 0.25s var(--ease-snappy), box-shadow 0.25s var(--ease-snappy);
+}
+
+.bc-review-card:hover {
+  border-color: var(--plum) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.bc-review-card > p {
+  flex: 1 1 auto;
+  margin: 0 !important;
+  color: var(--choco);
+}
+
+/* Name and date always on the bottom line */
+.bc-review-card > :last-child {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  border-top: var(--cb-dash);
+}
+
+.bc-stars {
+  color: var(--terracotta) !important;
+  letter-spacing: 0.08em;
+}
+
+.bc-review-product-pill {
+  background-color: var(--butter) !important;
+  color: var(--choco) !important;
+  border: 0 !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 700;
+}
+
+/* The form box is an estimator section card with a numbered heading */
+.bc-review-form-box {
+  background-color: var(--tan) !important;
+  border: 1.5px solid rgba(200, 82, 59, 0.18) !important;
+  border-radius: var(--radius-section) !important;
+  padding: 1.75rem !important;
+  box-shadow: none !important;
+}
+
+.bc-review-form-box > h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  margin-bottom: 0.4rem !important;
+}
+
+.bc-review-form-box > h3::before {
+  content: '\2605';
+  flex: 0 0 32px;
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--choco);
+  color: var(--cream);
+  font-size: 0.85rem;
+}
+
+.bc-review-form-box > p {
+  color: var(--choco-muted) !important;
+  margin-bottom: 1.1rem !important;
+}
+
+.bc-review-form-box form > div {
+  margin-bottom: 0.9rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. About page: schedule, ingredient table and FAQ (about.css uses fixed
+       colours here, so they are mapped to the reference look directly)
+   -------------------------------------------------------------------------- */
+/* ---- About, styled like the rewards and delivery pages: tan cards with no
+   outlines, terracotta icons and numbers in cream, butter pills. A few
+   boxes are solid colour, like the rewards Redeem cards: "Our Journey" is
+   terracotta, the founder's quote is plum, and "How we bake" is chocolate,
+   like the estimator banner. ---- */
+.snapshot-card,
+.process-card,
+.team-card,
+.schedule-card {
+  background-color: var(--tan) !important;
+  border: 2px solid transparent !important;
+}
+
+.snapshot-card--accent {
+  background-color: var(--terracotta) !important;
+  color: var(--cream);
+}
+
+.snapshot-card--accent h3,
+.snapshot-card--accent .snapshot-desc,
+.snapshot-card--accent .snapshot-desc strong {
+  color: var(--cream) !important;
+}
+
+.snapshot-card:hover,
+.process-card:hover,
+.team-card:hover,
+.schedule-card:hover {
+  box-shadow: var(--shadow-soft) !important;
+}
+
+/* What is Crumbery about: cream icon circles, cream chips */
+.snapshot-icon {
+  background-color: var(--cream) !important;
+  color: var(--terracotta) !important;
+  border-radius: 50% !important;
+}
+
+.snapshot-card--accent .snapshot-icon {
+  background-color: var(--cream) !important;
+  color: var(--terracotta) !important;
+}
+
+.snapshot-card--accent .snapshot-stats {
+  border-top-color: rgba(252, 235, 216, 0.35) !important;
+}
+
+.snapshot-tags {
+  border-top-color: rgba(59, 35, 20, 0.15) !important;
+}
+
+.snapshot-tags li {
+  background-color: var(--cream) !important;
+  border: 0 !important;
+  color: var(--choco) !important;
+}
+
+/* Stats: equal boxes, number on top, one-line label below */
+.snapshot-stats {
+  border-top-color: rgba(59, 35, 20, 0.15) !important;
+  align-items: stretch;
+}
+
+.snapshot-stat {
+  flex-direction: column !important;
+  justify-content: center;
+  min-height: 84px;
+  padding: 0.75rem 0.4rem !important;
+  background-color: var(--cream) !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+}
+
+.snapshot-card--accent .snapshot-stat {
+  background-color: rgba(252, 235, 216, 0.16) !important;
+}
+
+.snapshot-card--accent .snapshot-stat dd {
+  color: var(--cream) !important;
+}
+
+.snapshot-card--accent .snapshot-stat dt {
+  color: rgba(252, 235, 216, 0.82) !important;
+}
+
+.snapshot-stat dd {
+  margin: 0;
+  font-size: 1.6rem !important;
+  font-weight: 800 !important;
+  color: var(--terracotta) !important;
+}
+
+.snapshot-stat dt {
+  white-space: nowrap;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  color: var(--choco-muted) !important;
+}
+
+/* Home's craft stats: the same box, cream on the tan band */
+.craft-stats {
+  align-items: stretch;
+}
+
+.stat-box {
+  justify-content: center;
+  min-height: 104px;
+  padding: 1rem 0.5rem !important;
+  background-color: var(--cream) !important;
+  border: 0 !important;
+  border-radius: var(--radius-card) !important;
+}
+
+.stat-box dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.9rem !important;
+  font-weight: 800 !important;
+  line-height: 1 !important;
+  color: var(--terracotta) !important;
+}
+
+.stat-box dt {
+  white-space: nowrap;
+  font-size: 0.68rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  color: var(--choco-muted) !important;
+}
+
+/* Where it began: a solid plum quote box, photo in a tan frame */
+.origin-quote {
+  background-color: var(--plum) !important;
+  border: 0 !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: none !important;
+}
+
+.origin-quote p {
+  color: var(--cream) !important;
+}
+
+.origin-quote footer {
+  color: var(--butter) !important;
+}
+
+.origin-media {
+  background-color: var(--tan) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* How we bake: the page's one dark block, chocolate stripes in the column */
+.process-section {
+  box-sizing: border-box;
+  width: calc(100% - 1.5rem);
+  max-width: calc(var(--cb-wrap) - 1.5rem);
+  margin-inline: auto;
+  background-color: var(--choco) !important;
+  background-image: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.04) 18px 36px) !important;
+  border: 0 !important;
+  border-radius: var(--radius-section);
+  color: var(--cream);
+}
+
+.process-section .container {
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem) !important;
+}
+
+.process-section h2 {
+  color: var(--cream) !important;
+}
+
+.process-section .section-kicker,
+.process-section .section-link {
+  color: var(--butter) !important;
+}
+
+.process-section .section-intro {
+  color: rgba(252, 235, 216, 0.82) !important;
+}
+
+.process-step {
+  color: var(--terracotta) !important;
+}
+
+.process-tag {
+  background-color: var(--butter) !important;
+  color: var(--choco) !important;
+  border: 0 !important;
+}
+
+.process-detail {
+  border-top-color: rgba(59, 35, 20, 0.15) !important;
+}
+
+/* Meet the bakers: cream monogram circles with terracotta letters */
+.team-monogram {
+  background: var(--cream) !important;
+  border: 0 !important;
+  color: var(--terracotta) !important;
+}
+
+.team-role {
+  color: var(--terracotta) !important;
+}
+
+.team-favorite {
+  border-top-color: rgba(59, 35, 20, 0.15) !important;
+}
+
+/* Meet the Bakers: five cards, the last two centred under the first three */
+@media (min-width: 1025px) {
+  .team-grid--five {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  }
+
+  .team-grid--five .team-card {
+    grid-column: span 2;
+  }
+
+  .team-grid--five .team-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+
+.schedule-section,
+.provenance-section,
+.faq-section {
+  background-color: transparent !important;
+  border-top: 0 !important;
+}
+
+/* Daily schedule: tan cards with a butter time pill, like the rewards cards */
+.schedule-card {
+  border-radius: var(--radius-card) !important;
+}
+
+.schedule-time {
+  background: var(--butter) !important;
+  color: var(--choco) !important;
+  font-weight: 700;
+}
+
+.schedule-card h3 {
+  font-family: var(--font-display) !important;
+  color: var(--choco) !important;
+}
+
+.schedule-card p,
+.faq-panel,
+.section-subtitle {
+  color: var(--choco-muted) !important;
+}
+
+/* Ingredient table: tan panel with a choco header row */
+.provenance-table-wrap {
+  background: var(--tan) !important;
+  border: 0 !important;
+  border-radius: var(--radius-card) !important;
+  overflow: hidden;
+}
+
+.provenance-table thead {
+  background-color: var(--choco) !important;
+  color: var(--cream) !important;
+}
+
+.provenance-table th {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.provenance-table td {
+  color: var(--choco) !important;
+  border-bottom-color: rgba(59, 35, 20, 0.12) !important;
+}
+
+.provenance-table tbody tr:hover {
+  background-color: rgba(252, 235, 216, 0.6) !important;
+}
+
+/* FAQ: tan accordion items with a round choco +, like .faq-accordion */
+.faq-item {
+  background: var(--tan) !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+.faq-trigger {
+  font-family: var(--font-display) !important;
+  font-size: 0.98rem !important;
+  font-weight: 800 !important;
+  color: var(--choco) !important;
+}
+
+.faq-trigger:hover {
+  background-color: rgba(252, 235, 216, 0.5) !important;
+}
+
+.faq-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--choco);
+  color: var(--cream) !important;
+  font-size: 1.1rem !important;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer: shared by every page, see css/footer.css and js/site-footer.js
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   13. Motion: same as css/components.css on studio/rewards/estimate
+       - the banner fades up once when the page opens
+       - later sections fade up as they scroll into view (js/reveal.js)
+   -------------------------------------------------------------------------- */
+@keyframes crumberyHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > .hero,
+main > section:first-child,
+.about-hero,
+.bc-hero-wrap,
+.page-hero-banner {
+  animation: crumberyHeroEnter 0.55s var(--ease-snappy) both;
+}
+
+html.js-reveal .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s var(--ease-snappy), transform 0.6s var(--ease-snappy);
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main > .hero,
+  main > section:first-child,
+  .about-hero,
+  .bc-hero-wrap,
+  .page-hero-banner {
+    animation: none !important;
+  }
+
+  html.js-reveal .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

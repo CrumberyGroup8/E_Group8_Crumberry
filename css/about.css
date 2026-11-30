@@ -354,7 +354,7 @@ ol {
 }
 
 /* --------------------------------------------------------------------------
-   About Snapshot — What is CRUMBERRY About?
+   About Snapshot — What is Crumbery About?
    -------------------------------------------------------------------------- */
 
 .about-snapshot {
@@ -1058,7 +1058,9 @@ ol {
   .visit-actions .btn {
     width: 100%;
   }
-  .schedule-section {
+}
+
+.schedule-section {
   padding: 5rem 0;
   background-color: #faf6f0;
   border-top: 1px solid rgba(62, 43, 31, 0.1);
@@ -1260,5 +1262,4 @@ ol {
   color: #5c4b3e;
   line-height: 1.65;
   font-size: 0.96rem;
-}
 }

@@ -5,50 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shopping Cart | Crumbery Home Bakery</title>
   <link rel="stylesheet" href="../css/shared.css" />
+  <!-- Crumbery shared theme: fonts, tokens, then the bridge (keep these last) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=DM+Sans:wght@400;500;700&family=Gluten:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/footer.css">
 </head>
 <body>
   <a class="skip-link" href="#cart-page-root">Skip to main content</a>
 
-  <div class="top-strip">
-    Use code <strong>MITHAI10</strong> for 10% off or <strong>WELCOME200</strong> for Rs. 200 off your bakery order.
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="cart.html" class="brand">
-        <span class="brand-badge" aria-hidden="true">C</span>
-        <span>
-          <span class="brand-name">Crumbery</span>
-          <span class="brand-tagline">Home Bakery</span>
-        </span>
-      </a>
-
-      <button
-        type="button"
-        class="mobile-nav-toggle"
-        id="mobile-nav-toggle"
-        aria-expanded="false"
-        aria-controls="main-nav"
-      >
-        Menu
-      </button>
-
-      <nav aria-label="Main navigation">
-        <ul class="main-nav" id="main-nav">
-          <li><a href="cart.html" class="is-active" aria-current="page">Cart</a></li>
-          <li><a href="checkout.html">Checkout</a></li>
-          <li><a href="account.html">Account</a></li>
-        </ul>
+  <!-- Shared Crumbery header: same markup as js/layout.js renders on studio/rewards/estimate -->
+  <div class="cb-header-wrap">
+    <header class="cb-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="cb-only-desktop"><ul class="site-nav__group site-nav__group--left"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="../traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="../studio.html">Cake Studio</a></li></ul></div>
+        <div class="cb-only-mobile"><button class="nav-hamburger" type="button" data-cb-drawer-open aria-controls="cbDrawer" aria-expanded="false">Menu</button></div>
+        <a href="../index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
+        <div class="cb-only-desktop"><ul class="site-nav__group site-nav__group--right"><li><a class="site-nav__link" href="../rewards.html">Rewards</a></li><li><a class="site-nav__link" href="../estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li><a class="site-nav__cart" href="cart.html" aria-current="page">Cart</a></li></ul></div>
+        <div class="cb-only-mobile cb-text-end"><a class="site-nav__cart" href="cart.html" aria-current="page">Cart</a></div>
       </nav>
-
-      <div class="header-actions">
-        <div class="header-user-area" id="header-user-area"></div>
-        <a href="cart.html" class="nav-cart-pill" aria-label="View shopping cart">
-          Cart <span class="cart-count-badge" id="header-cart-count">0</span>
-        </a>
+    </header>
+  </div>
+  <div class="cb-drawer" id="cbDrawer" role="dialog" aria-modal="true" aria-labelledby="cbDrawerTitle" hidden>
+    <div class="cb-drawer__backdrop" data-cb-drawer-close></div>
+    <div class="cb-drawer__panel">
+      <div class="cb-drawer__head">
+        <span class="wordmark" id="cbDrawerTitle">crumbery</span>
+        <button type="button" class="cb-drawer__close" data-cb-drawer-close aria-label="Close navigation">&times;</button>
+      </div>
+      <ul class="cb-drawer__links"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="../traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="../studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="../rewards.html">Rewards</a></li><li><a class="site-nav__link" href="../estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li><a class="site-nav__link" href="cart.html">Cart</a></li></ul>
+      <div class="cb-drawer__foot">
+        <div>Contact: <strong>+92 51 265 4321</strong></div>
+        <div>hello@crumbery.pk</div>
       </div>
     </div>
-  </header>
+  </div>
 
   <main id="cart-page-root" class="container">
     <section class="page-hero-banner" aria-labelledby="cart-page-title">
@@ -56,8 +47,20 @@
         <h1 id="cart-page-title">Your Bakery Cart</h1>
         <p>Review your freshly baked items, adjust quantities, apply a promotional code, and continue to checkout.</p>
       </div>
-      <img class="page-hero-thumb" src="../assets/hero-bakery.jpg" alt="Freshly baked Crumbery sourdough and pastries" />
+      <img class="page-hero-thumb" src="../assets/images/hero-bakery.jpg" alt="Freshly baked Crumbery sourdough and pastries" />
     </section>
+    <div class="cb-pagebar">
+      <div class="cb-pagebar__inner">
+        <p class="cb-pagebar__note">Use code <strong>MITHAI10</strong> for 10% off or <strong>WELCOME200</strong> for Rs 200 off your bakery order.</p>
+        <nav class="cb-pagebar__sections" aria-label="Section pages"><a href="cart.html" aria-current="page">Cart</a><a href="checkout.html">Checkout</a><a href="account.html">Account</a></nav>
+        <div class="cb-pagebar__actions">
+          <div class="header-user-area" id="header-user-area"></div>
+          <a href="cart.html" class="nav-cart-pill" aria-label="View shopping cart">
+            Cart <span class="cart-count-badge" id="header-cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
 
     <div id="cart-action-feedback" class="status-message" role="status" aria-live="polite" hidden></div>
 
@@ -74,18 +77,35 @@
 
         <div class="summary-row">
           <span>Subtotal</span>
-          <strong id="cart-subtotal">Rs. 0</strong>
+          <strong id="cart-subtotal">Rs 0</strong>
         </div>
 
         <div class="summary-row">
-          <span>Discount</span>
-          <strong id="cart-discount">Rs. 0</strong>
+          <span id="cart-tier-label">Member discount</span>
+          <strong id="cart-tier-discount">- Rs 0</strong>
+        </div>
+
+        <div class="summary-row">
+          <span id="cart-promo-label">Promo code</span>
+          <strong id="cart-discount">- Rs 0</strong>
+        </div>
+
+        <div class="summary-row">
+          <span id="cart-delivery-label">Delivery</span>
+          <strong id="cart-delivery">Rs 0</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Tax (5%)</span>
+          <strong id="cart-tax">Rs 0</strong>
         </div>
 
         <div class="summary-row summary-row--total">
-          <span>Final Total</span>
-          <span id="cart-total">Rs. 0</span>
+          <span>Total</span>
+          <span id="cart-total">Rs 0</span>
         </div>
+
+        <p class="promo-hint" id="cart-delivery-note">Choose delivery or pickup at checkout.</p>
 
         <div id="active-promo-container"></div>
 
@@ -96,14 +116,11 @@
               type="text"
               id="promo-code-input"
               name="promoCode"
-              placeholder="e.g. MITHAI10 or WELCOME200"
+              placeholder="Enter your code"
               autocomplete="off"
             />
             <button type="submit" class="btn btn--secondary btn--sm">Apply</button>
           </div>
-          <p class="promo-hint">
-            Try <strong>MITHAI10</strong> (10% off) or <strong>WELCOME200</strong> (Rs. 200 flat off).
-          </p>
           <div id="promo-feedback" class="status-message" role="status" aria-live="polite" hidden></div>
         </form>
 
@@ -113,44 +130,24 @@
       </aside>
     </div>
 
-    <!-- Shared Product Catalog Helper so users can test Cart & Checkout immediately -->
+    <!-- More bakes to add without leaving the cart -->
     <section class="catalog-helper-section" aria-labelledby="quick-add-heading">
-      <h2 id="quick-add-heading">Add Fresh Bakes from Crumbery Catalog</h2>
-      <p>Items below load directly from the shared product catalog (<code>products-data.js</code>) and save to <code>localStorage</code>.</p>
+      <h2 id="quick-add-heading">Add Something Else?</h2>
+      <p>A few favourites from today's bake. Tap to add them to your order.</p>
       <div id="quick-add-grid" class="catalog-mini-grid"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h2>Crumbery Home Bakery</h2>
-          <p>Small-batch sourdough, warm morning pastries, cookies, and celebration cakes baked fresh from our home kitchen.</p>
-        </div>
-        <div>
-          <h3>Customer Pages</h3>
-          <ul class="footer-links">
-            <li><a href="cart.html">Shopping Cart</a></li>
-            <li><a href="checkout.html">Checkout &amp; Payment</a></li>
-            <li><a href="account.html">Customer Account</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>University Demo Info</h3>
-          <p>Member 5 Module: Cart, Checkout/Payment &amp; Account. Built with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Crumbery Home Bakery. University Web Development Project.</span>
-        <span>Browser localStorage demo — simulated payments only.</span>
-      </div>
-    </div>
-  </footer>
+  <div id="siteFooterSlot"></div>
 
+  <script src="../js/shared-cart.js"></script>
   <script src="../js/products-data.js"></script>
   <script src="../js/shared-auth-nav.js"></script>
   <script src="../js/crumbery-cart.js"></script>
+  <script type="module" src="../js/pricing.js"></script>
+  <script src="../js/site-footer.js"></script>
+  <script src="../js/site-nav.js"></script>
+  <script src="../js/reveal.js"></script>
 </body>
 </html>
 

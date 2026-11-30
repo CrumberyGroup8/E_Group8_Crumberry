@@ -28,7 +28,7 @@ function sub(cartItems) {
 /**
  * 2. disc(): Calculate the applicable discount based on subtotal and promo code.
  * - MITHAI10: 10% discount on subtotal.
- * - WELCOME200: Flat Rs. 200 discount (no minimum purchase; capped at subtotal).
+ * - WELCOME200: Flat Rs 200 discount (no minimum purchase; capped at subtotal).
  */
 function disc(subtotalAmount, promoCode) {
   if (!subtotalAmount || subtotalAmount <= 0 || !promoCode) {
@@ -56,6 +56,42 @@ function total(subtotalAmount, discountAmount) {
   return finalAmount > 0 ? finalAmount : 0;
 }
 
+/**
+ * 4. bill(): The full order bill, using the same rules as the estimator
+ * (js/pricing.js): member tier discount, promo, delivery fee and 5% tax.
+ * Falls back to subtotal minus promo if the pricing module has not loaded.
+ */
+function bill(cartItems, promoCode) {
+  const subtotalAmount = sub(cartItems);
+  const promoAmount = disc(subtotalAmount, promoCode);
+  if (window.CrumberyPricing) {
+    return window.CrumberyPricing.quote(subtotalAmount, promoAmount);
+  }
+  return {
+    subtotal: subtotalAmount, tierName: '', tierRate: 0, tierDiscount: 0,
+    promoDiscount: promoAmount, pickup: false, area: '', delivery: 0,
+    freeDelivery: false, tax: 0, total: total(subtotalAmount, promoAmount)
+  };
+}
+
+/** Writes a bill into the summary rows whose ids start with the given prefix. */
+function renderBillRows(prefix, quote, promoCode) {
+  const set = function (suffix, text) {
+    const el = document.getElementById(prefix + suffix);
+    if (el) el.textContent = text;
+  };
+
+  set('-subtotal', formatPrice(quote.subtotal));
+  set('-tier-label', quote.tierName ? 'Member discount (' + quote.tierName + ', ' + Math.round(quote.tierRate * 100) + '%)' : 'Member discount');
+  set('-tier-discount', '- ' + formatPrice(quote.tierDiscount));
+  set('-promo-label', promoCode && quote.promoDiscount > 0 ? 'Promo code (' + promoCode + ')' : 'Promo code');
+  set('-discount', '- ' + formatPrice(quote.promoDiscount));
+  set('-delivery-label', quote.pickup ? 'Pickup at F-7 Markaz' : quote.area ? 'Delivery to ' + quote.area : 'Delivery');
+  set('-delivery', quote.pickup ? 'Rs 0' : quote.freeDelivery ? 'Free (' + quote.tierName + ')' : formatPrice(quote.delivery));
+  set('-tax', formatPrice(quote.tax));
+  set('-total', formatPrice(quote.total));
+}
+
 /* ---------- Cart Operations (Add, Update Qty, Remove) ---------- */
 
 function addToCart(productId) {
@@ -76,7 +112,7 @@ function addToCart(productId) {
   }
 
   if (!found) {
-    cart.push({ id: productId, qty: 1 });
+    cart.push({ id: productId, qty: 1, name: product.name, price: product.price, image: (window.CrumberyCart ? window.CrumberyCart.rootPath(product.image) : product.image) });
   }
 
   saveCart(cart);
@@ -104,7 +140,7 @@ function decreaseQuantity(productId) {
     if (cart[i].id === productId) {
       const newQty = cart[i].qty - 1;
       if (newQty > 0) {
-        updatedCart.push({ id: cart[i].id, qty: newQty });
+        updatedCart.push(Object.assign({}, cart[i], { qty: newQty }));
       }
     } else {
       updatedCart.push(cart[i]);
@@ -149,7 +185,7 @@ function applyPromoCode(rawInput) {
 
   const enteredCode = rawInput.trim().toUpperCase();
   if (!enteredCode) {
-    setPromoMessage(promoMsgEl, 'Please enter a promo code (MITHAI10 or WELCOME200).', 'error');
+    setPromoMessage(promoMsgEl, 'Please enter a promo code.', 'error');
     return;
   }
 
@@ -175,7 +211,7 @@ function applyPromoCode(rawInput) {
   if (enteredCode !== 'MITHAI10' && enteredCode !== 'WELCOME200') {
     setPromoMessage(
       promoMsgEl,
-      'Invalid promo code "' + enteredCode + '". Valid codes are MITHAI10 and WELCOME200.',
+      'Sorry, "' + enteredCode + '" is not a valid promo code.',
       'error'
     );
     return;
@@ -187,7 +223,7 @@ function applyPromoCode(rawInput) {
   if (enteredCode === 'MITHAI10') {
     setPromoMessage(promoMsgEl, 'MITHAI10 applied! You received a 10% discount.', 'success');
   } else {
-    setPromoMessage(promoMsgEl, 'WELCOME200 applied! You received Rs. 200 off.', 'success');
+    setPromoMessage(promoMsgEl, 'WELCOME200 applied! You received Rs 200 off.', 'success');
   }
 }
 
@@ -221,9 +257,6 @@ function showCartFeedback(text, type) {
 
 function renderCartPage() {
   const listContainer = document.getElementById('cart-items-list');
-  const subtotalEl = document.getElementById('cart-subtotal');
-  const discountEl = document.getElementById('cart-discount');
-  const totalEl = document.getElementById('cart-total');
   const activePromoEl = document.getElementById('active-promo-container');
   const checkoutBtn = document.getElementById('proceed-checkout-btn');
 
@@ -235,7 +268,6 @@ function renderCartPage() {
   const appliedPromo = getAppliedPromo();
   const subtotalAmount = sub(cart);
   const discountAmount = disc(subtotalAmount, appliedPromo);
-  const finalTotal = total(subtotalAmount, discountAmount);
 
   if (cart.length === 0 || subtotalAmount === 0) {
     listContainer.innerHTML =
@@ -299,15 +331,7 @@ function renderCartPage() {
     }
   }
 
-  if (subtotalEl) {
-    subtotalEl.textContent = formatPrice(subtotalAmount);
-  }
-  if (discountEl) {
-    discountEl.textContent = discountAmount > 0 ? '- ' + formatPrice(discountAmount) : formatPrice(0);
-  }
-  if (totalEl) {
-    totalEl.textContent = formatPrice(finalTotal);
-  }
+  renderBillRows('cart', bill(cart, appliedPromo), appliedPromo);
 
   if (activePromoEl) {
     if (appliedPromo && discountAmount > 0) {
@@ -340,8 +364,8 @@ function renderCatalogHelper() {
       '  <img src="' + item.image + '" alt="' + escapeHtml(item.name) + '" />' +
       '  <div class="catalog-mini-body">' +
       '    <h3>' + escapeHtml(item.name) + '</h3>' +
-      '    <p>' + escapeHtml(item.description) + '</p>' +
       '    <span class="catalog-mini-price">' + formatPrice(item.price) + '</span>' +
+      '    <p>' + escapeHtml(item.description) + '</p>' +
       '    <button type="button" class="btn btn--primary btn--sm quick-add-btn" data-add-id="' + item.id + '">+ Add to Cart</button>' +
       '  </div>' +
       '</article>';

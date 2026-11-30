@@ -13,7 +13,7 @@ function createProductCardHtml(product) {
     .join("");
 
   return `
-    <article class="bc-product-card" aria-label="${product.name}">
+    <article class="bc-product-card"${product.category === "pastries" ? ` id="pastry-${product.id}"` : ""} aria-label="${product.name}">
       <div class="bc-product-img-wrap">
         <img src="${product.image}" alt="${product.alt}" class="bc-product-img" loading="lazy">
         <span class="bc-category-badge">${product.categoryLabel}</span>
@@ -151,7 +151,17 @@ function renderReviews(reviews) {
 function initMenuPage() {
   const popularGrid = document.getElementById("popularProductsGrid");
   const popularProducts = BAKERY_PRODUCTS.filter((item) => item.showOnMenu);
-  renderProductGrid(popularGrid, popularProducts, "col-md-6");
+  renderProductGrid(popularGrid, popularProducts, "col-lg-4 col-md-6");
+
+  // Morning pastries (also featured on the home page, whose cards link here)
+  const pastriesGrid = document.getElementById("pastriesGrid");
+  if (pastriesGrid) {
+    renderProductGrid(pastriesGrid, BAKERY_PRODUCTS.filter((item) => item.showOnPastries), "col-lg-4 col-md-6");
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) setTimeout(() => target.scrollIntoView({ block: "center" }), 50);
+    }
+  }
 
   // Populate product dropdown in Review Form
   const reviewProductSelect = document.getElementById("reviewProduct");
@@ -280,7 +290,7 @@ function initCakesPage() {
       }
     } else {
       emptyState.classList.add("d-none");
-      renderProductGrid(cakesGrid, filtered, "col-md-6");
+      renderProductGrid(cakesGrid, filtered, "col-lg-4 col-md-6");
     }
   }
 

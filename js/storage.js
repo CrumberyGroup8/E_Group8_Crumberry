@@ -26,6 +26,8 @@ window.CrumberyStorage = (function () {
 
   return {
     getCart() {
+      // One cart for the whole site (js/shared-cart.js); entries carry their own name/price/image
+      if (window.CrumberyCart) return window.CrumberyCart.read();
       const items = safeRead(CART_KEY, []);
       return Array.isArray(items)
         ? items.filter((item) => item && typeof item.id === "string" && Number(item.qty) > 0)
@@ -33,6 +35,10 @@ window.CrumberyStorage = (function () {
     },
 
     saveCart(cart) {
+      if (window.CrumberyCart) {
+        window.CrumberyCart.write(cart);
+        return;
+      }
       safeWrite(CART_KEY, cart);
     },
 

@@ -5,9 +5,23 @@
 
 const CART_STORAGE_KEY = "butterCrumbCart";
 const PROMO_STORAGE_KEY = "butterCrumbPromo";
-const VALID_PROMO_CODE = "SWEET10";
+const VALID_PROMO_CODE = "MITHAI10"; // same 10% code as the cart page (crumbery-cart.js)
 
+// The menu pages now share one cart with the rest of the site (js/shared-cart.js).
+// Items keep this file's shape ({ id, name, price, image, quantity }) while in use here.
 function getCart() {
+  if (window.CrumberyCart) {
+    return window.CrumberyCart.read().map((item) => {
+      const product = BAKERY_PRODUCTS.find((p) => p.id === item.id);
+      return {
+        id: item.id,
+        name: item.name || (product ? product.name : item.id),
+        price: item.price != null ? item.price : product ? product.price : 0,
+        image: window.CrumberyCart.img(item.image || (product ? product.image : '')),
+        quantity: item.qty
+      };
+    });
+  }
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : [];
@@ -18,6 +32,10 @@ function getCart() {
 }
 
 function saveCart(cart) {
+  if (window.CrumberyCart) {
+    window.CrumberyCart.write(cart.map((item) => ({ id: item.id, name: item.name, price: item.price, image: item.image, qty: item.quantity })));
+    return;
+  }
   localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
 }
 
@@ -129,9 +147,9 @@ function calculateCartTotals(cart, promoCode) {
   if (normalizedCode === VALID_PROMO_CODE && subtotal > 0) {
     discount = Math.round(subtotal * 0.1);
     promoValid = true;
-    promoStatus = "Promo SWEET10 applied (10% off).";
+    promoStatus = "Promo MITHAI10 applied (10% off).";
   } else if (normalizedCode !== "" && subtotal > 0) {
-    promoStatus = "Invalid promo code. Try SWEET10 for 10% off.";
+    promoStatus = "Invalid promo code. Try MITHAI10 for 10% off.";
   }
 
   const total = Math.max(0, subtotal - discount);
@@ -211,7 +229,7 @@ function renderCartDrawer() {
     <div class="border-top pt-3 mt-3">
       <label for="promoCodeInput" class="form-label small fw-bold mb-1">Promo Code (Optional)</label>
       <div class="input-group input-group-sm mb-2">
-        <input type="text" id="promoCodeInput" class="form-control" placeholder="Enter SWEET10" value="${activePromo}">
+        <input type="text" id="promoCodeInput" class="form-control" placeholder="Enter MITHAI10" value="${activePromo}">
         <button type="button" class="btn btn-dark" id="applyPromoBtn">Apply</button>
       </div>
       ${
