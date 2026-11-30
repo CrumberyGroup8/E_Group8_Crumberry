@@ -1,4 +1,4 @@
-:::writing{variant="document" id="63821"}
+
 # Crumbery
 
 ## Theme
@@ -34,4 +34,4 @@ Theme #20: Home Bakery
 | Arooj Fatima | 26I-3243 | Pakistani Sweets, World Desserts, Gluten-Free | Continent filter, gluten-free product filtering, product cards, add to cart |
 | Imann Ashar | 26I-3282 | Custom Orders, Rewards, Estimate | Custom order form, rewards and estimate functionality |
 | Tayyab Nisar | 26I-3218 | Cart, Payment, Login / Logout | Cart quantity and totals, promo codes, demo checkout, demo login/sign-up with browser storage |
-:::
+
