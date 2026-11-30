@@ -1,5 +1,5 @@
 /**
- * Hero 3D cake — index.html only.
+ * Hero 3D cake — studio.html only.
  *
  * Reuses createCake3D from cake/cake3d.js (zero new deps).
  * - Idle auto-rotation (~one full turn every 40s via cake3d's built-in 0.15°/frame).

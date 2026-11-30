@@ -6,7 +6,7 @@
 import { getMember } from './store.js';
 
 const NAV_LEFT = [
-  { label: 'Cake Studio', href: 'index.html' },
+  { label: 'Cake Studio', href: 'studio.html' },
   { label: 'Rewards', href: 'rewards.html' },
 ];
 
@@ -17,7 +17,7 @@ const NAV_RIGHT = [
 const MOBILE_NAV_LINKS = [
   { label: 'Home', href: 'index.html' },
   { label: 'Menu', href: 'estimate.html#menu' },
-  { label: 'Custom Order', href: 'index.html#studio' },
+  { label: 'Custom Order', href: 'studio.html#cakeStudioSection' },
   { label: 'Rewards', href: 'rewards.html' },
   { label: 'Delivery Info', href: 'estimate.html' },
   { label: 'Contact', href: '#contact' },
@@ -119,7 +119,7 @@ function renderFooter(targetEl) {
           <div class="col-6 col-md-4">
             <h3 class="h6 text-uppercase fw-bold opacity-75 mb-3">Pages</h3>
             <ul class="list-unstyled d-flex flex-column gap-2 small">
-              <li><a href="index.html" class="text-decoration-none">Cake Studio</a></li>
+              <li><a href="studio.html" class="text-decoration-none">Cake Studio</a></li>
               <li><a href="rewards.html" class="text-decoration-none">Sweet Rewards</a></li>
               <li><a href="estimate.html" class="text-decoration-none">Delivery</a></li>
             </ul>
@@ -141,7 +141,7 @@ function renderFooter(targetEl) {
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 small opacity-75 mt-4 pt-3 border-top border-light border-opacity-10">
           <span>&copy; ${new Date().getFullYear()} Crumbery Bakery Islamabad. All prices in PKR.</span>
           <div class="d-flex flex-wrap gap-3">
-            <a href="index.html#storyHeading" class="text-cream text-decoration-none">About Us</a>
+            <a href="studio.html#storyHeading" class="text-cream text-decoration-none">About Us</a>
             <a href="#contact" class="text-cream text-decoration-none">Contact</a>
             <span>crumbery@gmail.com</span>
             <span>0342-87498125</span>

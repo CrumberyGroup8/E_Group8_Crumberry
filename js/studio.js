@@ -1,5 +1,5 @@
 /**
- * Cake Studio page (index.html).
+ * Cake Studio page (studio.html).
  * Renders every option from CAKE in config.js, keeps the 3D cake, caption,
  * price, lead time and points in sync, and handles saving / adding to the estimate.
  */
