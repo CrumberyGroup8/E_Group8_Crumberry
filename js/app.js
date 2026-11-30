@@ -34,6 +34,7 @@
     searchInput: document.getElementById("dessert-search"),
     searchForm: document.getElementById("nav-search-form"),
     searchClear: document.getElementById("search-clear"),
+    sortSelect: document.getElementById("dessert-sort"),
     filterPills: document.querySelectorAll(".filter-pill"),
     resetPricesBtn: document.getElementById("reset-prices-btn"),
     clearFiltersBtn: document.getElementById("clear-filters-btn"),
@@ -61,12 +62,13 @@
      Helpers
      ------------------------------------------------------------------------ */
   function formatPkr(amount) {
-    return `PKR ${Number(amount).toLocaleString("en-PK")}`;
+    return `Rs ${Number(amount).toLocaleString("en-PK")}`;
   }
 
+  // Prices are fixed catalog prices (the old per-card price editing was removed),
+  // so they always match the cart, checkout and estimator
   function getPrice(dessert) {
-    const custom = Number(state.customPrices[dessert.id]);
-    return Number.isFinite(custom) && custom > 0 ? custom : dessert.defaultPricePkr;
+    return dessert.defaultPricePkr;
   }
 
   function getDessertById(id) {
@@ -106,8 +108,11 @@
   function getFilteredDesserts() {
     const query = state.searchQuery.trim().toLowerCase();
 
-    return pageDesserts.filter((dessert) => {
-      if (pageMode === "world") {
+    const filtered = pageDesserts.filter((dessert) => {
+      // "cat:<category>" chips (gluten-free page) filter by the dessert's category
+      if (state.activeFilter.startsWith("cat:")) {
+        if (dessert.category !== state.activeFilter.slice(4)) return false;
+      } else if (pageMode === "world") {
         if (state.activeFilter !== "all" && dessert.continent !== state.activeFilter) {
           return false;
         }
@@ -121,83 +126,54 @@
       const haystack = `${dessert.name} ${dessert.description} ${dessert.category} ${dessert.continent || ""} ${dessert.dietary}`.toLowerCase();
       return haystack.includes(query);
     });
+
+    // Same sort options as the Menu, Cakes and Breads pages
+    const mode = els.sortSelect ? els.sortSelect.value : "default";
+    if (mode === "price-asc") return [...filtered].sort((a, b) => getPrice(a) - getPrice(b));
+    if (mode === "price-desc") return [...filtered].sort((a, b) => getPrice(b) - getPrice(a));
+    if (mode === "name-asc") return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    return filtered;
   }
 
+  function dessertTags(dessert) {
+    return [dessert.dietary, dessert.glutenFree ? "Gluten-free" : "", dessert.serving].filter(Boolean);
+  }
+
+  // Same markup and classes as the bakery cards on Menu / Cakes / Breads (js/pages.js)
   function createDessertCard(dessert) {
     const article = document.createElement("article");
-    article.className = "dessert-card";
+    article.className = "bc-product-card dessert-product";
     article.dataset.id = dessert.id;
+    article.setAttribute("aria-label", dessert.name);
 
-    const currentPrice = getPrice(dessert);
-    const dietaryClass = dessert.isVegetarian ? "is-veg" : "is-nonveg";
-    const rightBadge = dessert.continent
-      ? `<span class="continent-tag">${dessert.continent}</span>`
-      : dessert.glutenFree
-      ? '<span class="gf-tag">Gluten-Free</span>'
-      : "";
+    const badge = dessert.continent || dessert.category;
+    const tags = dessertTags(dessert)
+      .map((tag) => `<span class="bc-allergen-tag">${tag}</span>`)
+      .join("");
 
     article.innerHTML = `
-      <div class="card-media">
-        <img
-          class="card-image"
-          src="${dessert.image}"
-          alt="${dessert.imageAlt}"
-          loading="lazy"
-        />
-        <div class="card-badges">
-          <span class="dietary-badge ${dietaryClass}">
-            <span class="dietary-mark" aria-hidden="true"></span>
-            ${dessert.dietary}
-          </span>
-          ${rightBadge}
-        </div>
+      <div class="bc-product-img-wrap">
+        <img src="${dessert.image}" alt="${dessert.imageAlt}" class="bc-product-img" loading="lazy">
+        <span class="bc-category-badge">${badge}</span>
       </div>
-
-      <div class="card-body">
-        <div class="card-meta-row">
-          <span class="card-category">${dessert.category}</span>
-          <span class="card-serving">${dessert.serving}</span>
-        </div>
-        <h3 class="card-title">${dessert.name}</h3>
-        <p class="card-description">${dessert.description}</p>
-
-        <div class="card-footer">
-          <div class="price-editor-row">
-            <label class="price-label-group" for="price-${dessert.id}">
-              <span class="currency-prefix">PKR</span>
-              <input
-                class="price-input"
-                id="price-${dessert.id}"
-                type="number"
-                min="50"
-                max="99999"
-                step="10"
-                value="${currentPrice}"
-                aria-label="Edit price in PKR for ${dessert.name}"
-              />
-            </label>
-            <button
-              type="button"
-              class="price-edit-btn"
-              data-edit-price="${dessert.id}"
-              aria-label="Focus price input for ${dessert.name}"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M12 20h9" stroke-linecap="round" />
-                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z" stroke-linejoin="round" />
-              </svg>
-              Edit Price
-            </button>
-          </div>
-
-          <button type="button" class="add-to-cart-btn" data-add-cart="${dessert.id}">
-            Add to Cart
-          </button>
-        </div>
+      <h3 class="bc-product-title">${dessert.name}</h3>
+      <p class="bc-product-price">${formatPkr(getPrice(dessert))}</p>
+      <p class="small text-muted mb-2">${dessert.description}</p>
+      <div class="bc-allergen-group" aria-label="Details: ${dessertTags(dessert).join(", ")}">
+        <span class="bc-allergen-label">Details:</span>
+        ${tags}
+      </div>
+      <div class="mt-auto bc-card-actions">
+        <button type="button" class="bc-details-btn" data-dessert-details="${dessert.id}" aria-label="View details for ${dessert.name}">
+          Details
+        </button>
+        <button type="button" class="bc-add-icon" data-add-cart="${dessert.id}" aria-label="Add ${dessert.name} to cart" title="Add to cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M12 12v5M9.5 14.5h5"/></svg>
+        </button>
       </div>
     `;
 
-    const img = article.querySelector(".card-image");
+    const img = article.querySelector(".bc-product-img");
     img.addEventListener(
       "error",
       () => {
@@ -206,45 +182,58 @@
       { once: true }
     );
 
-    const priceInput = article.querySelector(".price-input");
-    const editBtn = article.querySelector(".price-edit-btn");
-    const addBtn = article.querySelector(".add-to-cart-btn");
-
-    editBtn.addEventListener("click", () => {
-      priceInput.focus();
-      priceInput.select();
-    });
-
-    const commitPrice = () => {
-      const parsed = Math.round(Number(priceInput.value));
-      if (!Number.isFinite(parsed) || parsed < 1) {
-        priceInput.value = getPrice(dessert);
-        showToast("Please enter a valid price in PKR.");
-        return;
-      }
-      priceInput.value = parsed;
-      if (parsed !== getPrice(dessert)) {
-        state.customPrices = storage.saveCustomPrice(dessert.id, parsed);
-        updateResetPricesVisibility();
-        renderCart();
-        showToast(`${dessert.name} updated to ${formatPkr(parsed)}`);
-      }
-    };
-
-    priceInput.addEventListener("change", commitPrice);
-    priceInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        priceInput.blur();
-      }
-    });
-
-    addBtn.addEventListener("click", () => {
-      commitPrice();
-      addToCart(dessert.id, addBtn);
-    });
+    const addBtn = article.querySelector("[data-add-cart]");
+    addBtn.addEventListener("click", () => addToCart(dessert.id, addBtn));
+    article.querySelector("[data-dessert-details]").addEventListener("click", () => openDessertDetails(dessert));
 
     return article;
+  }
+
+  /* Details popup: the same information the bakery pages show in their quick view */
+  let detailsDialog = null;
+
+  function openDessertDetails(dessert) {
+    if (!detailsDialog) {
+      detailsDialog = document.createElement("dialog");
+      detailsDialog.className = "cb-details";
+      detailsDialog.setAttribute("aria-labelledby", "cbDetailsTitle");
+      detailsDialog.innerHTML = `
+        <button type="button" class="cb-details__close" data-close aria-label="Close details">&times;</button>
+        <img class="cb-details__img" alt="">
+        <div class="cb-details__body">
+          <span class="bc-category-badge cb-details__badge"></span>
+          <h2 id="cbDetailsTitle" class="cb-details__title"></h2>
+          <p class="bc-product-price cb-details__price"></p>
+          <p class="cb-details__desc"></p>
+          <div class="bc-allergen-group cb-details__tags"></div>
+          <button type="button" class="bc-btn-primary w-100" data-details-add>Add to Cart</button>
+        </div>
+      `;
+      document.body.appendChild(detailsDialog);
+      detailsDialog.addEventListener("click", (event) => {
+        // close on the X or a click on the backdrop
+        if (event.target.closest("[data-close]") || event.target === detailsDialog) detailsDialog.close();
+      });
+    }
+    const d = detailsDialog;
+    const img = d.querySelector(".cb-details__img");
+    img.src = dessert.image;
+    img.alt = dessert.imageAlt;
+    d.querySelector(".cb-details__badge").textContent = dessert.continent || dessert.category;
+    d.querySelector(".cb-details__title").textContent = dessert.name;
+    d.querySelector(".cb-details__price").textContent = formatPkr(getPrice(dessert));
+    d.querySelector(".cb-details__desc").textContent = dessert.description;
+    d.querySelector(".cb-details__tags").innerHTML =
+      '<span class="bc-allergen-label">Details:</span>' +
+      dessertTags(dessert).map((tag) => `<span class="bc-allergen-tag">${tag}</span>`).join("");
+    const oldAdd = d.querySelector("[data-details-add]");
+    const addBtn = oldAdd.cloneNode(true); // drop the previous dessert's listener
+    oldAdd.replaceWith(addBtn);
+    addBtn.addEventListener("click", () => {
+      addToCart(dessert.id, addBtn);
+      d.close();
+    });
+    d.showModal();
   }
 
   function renderDesserts() {
@@ -313,18 +302,22 @@
     if (existing) {
       existing.qty += 1;
     } else {
-      state.cart.push({ id: dessertId, qty: 1 });
+      state.cart.push({ id: dessertId, qty: 1, name: dessert.name, price: getPrice(dessert), image: dessert.image });
     }
 
     persistAndRefreshCart();
     showToast(`Added ${dessert.name} to your cart`);
 
     if (buttonEl) {
+      const originalHtml = buttonEl.innerHTML;
       buttonEl.classList.add("is-added");
-      buttonEl.textContent = "Added to Cart ✓";
+      // Icon buttons show a tick; text buttons (the Details popup) say so
+      buttonEl.innerHTML = buttonEl.classList.contains("bc-add-icon")
+        ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+        : "Added to Cart ✓";
       window.setTimeout(() => {
         buttonEl.classList.remove("is-added");
-        buttonEl.textContent = "Add to Cart";
+        buttonEl.innerHTML = originalHtml;
       }, 950);
     }
   }
@@ -378,7 +371,7 @@
           <p>Add traditional or international desserts to build your bespoke Crumbery box.</p>
         </div>
       `;
-      if (els.cartSubtotal) els.cartSubtotal.textContent = "PKR 0";
+      if (els.cartSubtotal) els.cartSubtotal.textContent = "Rs 0";
       if (els.checkoutBtn) els.checkoutBtn.disabled = true;
       if (els.clearCartBtn) els.clearCartBtn.disabled = true;
       return;
@@ -391,10 +384,17 @@
     const fragment = document.createDocumentFragment();
 
     state.cart.forEach((entry) => {
-      const dessert = getDessertById(entry.id);
-      if (!dessert) return;
+      // Items added on other pages carry their own name, price and photo (shared cart)
+      const known = getDessertById(entry.id);
+      const dessert = known || {
+        id: entry.id,
+        name: entry.name || "Crumbery bake",
+        image: window.CrumberyCart ? window.CrumberyCart.img(entry.image) : entry.image,
+        serving: "From our menu"
+      };
+      if (!known && entry.price == null) return;
 
-      const unitPrice = getPrice(dessert);
+      const unitPrice = known ? getPrice(known) : Number(entry.price);
       const lineTotal = unitPrice * entry.qty;
       subtotal += lineTotal;
 
@@ -487,7 +487,15 @@
     els.navToggle.setAttribute("aria-expanded", "false");
   }
 
+  // Card quantity stepper (js/card-stepper.js) changes the cart through these
+  window.CrumberyCardActions = {
+    add: (id) => addToCart(id),
+    change: (id, delta) => updateCartItemQty(id, delta),
+  };
+
   function bindEvents() {
+    if (els.sortSelect) els.sortSelect.addEventListener("change", renderDesserts);
+
     // Search
     if (els.searchInput) {
       els.searchInput.addEventListener("input", (event) => {
@@ -609,12 +617,12 @@
       els.checkoutBtn.addEventListener("click", () => {
         if (state.cart.length === 0) return;
         const totalItems = getTotalCartCount();
-        const totalAmount = els.cartSubtotal ? els.cartSubtotal.textContent : "PKR 0";
+        const totalAmount = els.cartSubtotal ? els.cartSubtotal.textContent : "Rs 0";
         state.cart = [];
         storage.saveCart(state.cart);
         updateCartBadge(true);
         if (els.cartDrawerSubtitle) els.cartDrawerSubtitle.textContent = "Order confirmed";
-        if (els.cartSubtotal) els.cartSubtotal.textContent = "PKR 0";
+        if (els.cartSubtotal) els.cartSubtotal.textContent = "Rs 0";
         els.checkoutBtn.disabled = true;
         if (els.clearCartBtn) els.clearCartBtn.disabled = true;
         if (els.cartItemsContainer) {
@@ -633,7 +641,7 @@
 
     // Sync cart and custom prices across open tabs/windows
     window.addEventListener("storage", (event) => {
-      if (event.key === "crumbery_traditional_sweets_cart_v1") {
+      if (event.key === (window.CrumberyCart ? window.CrumberyCart.KEY : "crumbery_traditional_sweets_cart_v1")) {
         state.cart = storage.getCart();
         updateCartBadge(false);
         renderCart();

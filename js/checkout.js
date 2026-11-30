@@ -7,20 +7,20 @@
 
 const PAYMENT_INSTRUCTIONS = {
   'Cash on Delivery': {
-    title: 'Cash on Delivery (Simulated)',
+    title: 'Cash on Delivery',
     text: 'Pay the final amount in cash to our delivery rider when your fresh Crumbery order arrives at your doorstep.'
   },
   Easypaisa: {
-    title: 'Easypaisa Mobile Wallet (Simulated Demo)',
-    text: 'Demo Instruction: Send the payable total to Crumbery Bakery Easypaisa Account (0300-0000000 — Demo Only). Do NOT transfer real money or enter real PINs.'
+    title: 'Easypaisa Mobile Wallet',
+    text: 'Once your order is placed we will text you our Easypaisa number. Send the total with your order number as the reference and we start baking as soon as it arrives.'
   },
   JazzCash: {
-    title: 'JazzCash Mobile Wallet (Simulated Demo)',
-    text: 'Demo Instruction: Transfer the payable total via JazzCash App to Till ID 000000 (Crumbery Demo). Do NOT transfer real money or enter real MPINs.'
+    title: 'JazzCash Mobile Wallet',
+    text: 'Once your order is placed we will text you our JazzCash till ID. Pay the total with your order number as the reference and we start baking as soon as it arrives.'
   },
   'Bank Transfer': {
-    title: 'Direct Bank Transfer / IBFT (Simulated Demo)',
-    text: 'Demo Instruction: Bank: Crumbery Demo Bank | Account Title: Crumbery Home Bakery | IBAN: PK00DEMO0000000000000000. Do NOT transfer real funds.'
+    title: 'Bank Transfer (IBFT)',
+    text: 'Once your order is placed we will email our bank details to you. Transfer the total with your order number as the reference and we confirm by text when it arrives.'
   }
 };
 
@@ -74,16 +74,10 @@ function renderCheckoutSummary() {
   const emptyNotice = document.getElementById('checkout-empty-notice');
   const checkoutGrid = document.getElementById('checkout-main-grid');
   const itemsList = document.getElementById('checkout-summary-items');
-  const subtotalEl = document.getElementById('checkout-subtotal');
-  const discountEl = document.getElementById('checkout-discount');
-  const promoRowEl = document.getElementById('checkout-promo-label');
-  const totalEl = document.getElementById('checkout-total');
 
   const cart = getCart();
   const appliedPromo = getAppliedPromo();
   const subtotalAmount = sub(cart);
-  const discountAmount = disc(subtotalAmount, appliedPromo);
-  const finalTotal = total(subtotalAmount, discountAmount);
 
   if (cart.length === 0 || subtotalAmount === 0) {
     if (emptyNotice) emptyNotice.hidden = false;
@@ -118,14 +112,56 @@ function renderCheckoutSummary() {
     itemsList.innerHTML = html;
   }
 
-  if (subtotalEl) subtotalEl.textContent = formatPrice(subtotalAmount);
-  if (discountEl) {
-    discountEl.textContent = discountAmount > 0 ? '- ' + formatPrice(discountAmount) : formatPrice(0);
+  renderBillRows('checkout', bill(cart, appliedPromo), appliedPromo);
+}
+
+/* ---------- Delivery or Pickup (shared with the estimator) ---------- */
+
+function isPickupSelected() {
+  const checked = document.querySelector('input[name="fulfillment"]:checked');
+  return Boolean(checked && checked.value === 'pickup');
+}
+
+function applyFulfillmentToForm() {
+  const pickup = isPickupSelected();
+  const deliveryOnly = document.querySelectorAll('.js-delivery-only');
+  for (let i = 0; i < deliveryOnly.length; i += 1) {
+    deliveryOnly[i].hidden = pickup;
   }
-  if (promoRowEl) {
-    promoRowEl.textContent = appliedPromo && discountAmount > 0 ? 'Discount (' + appliedPromo + ')' : 'Discount';
+}
+
+function initFulfillment() {
+  const pricing = window.CrumberyPricing;
+  const select = document.getElementById('delivery-sector');
+  const radios = document.querySelectorAll('input[name="fulfillment"]');
+  if (!pricing || !select) {
+    return;
   }
-  if (totalEl) totalEl.textContent = formatPrice(finalTotal);
+
+  const current = pricing.getFulfillment();
+  let options = '';
+  for (let i = 0; i < pricing.sectors.length; i += 1) {
+    const sector = pricing.sectors[i];
+    options += '<option value="' + sector.id + '">' + escapeHtml(sector.label) + '</option>';
+  }
+  select.innerHTML = options;
+  select.value = current.sectorId || 'f7';
+
+  for (let j = 0; j < radios.length; j += 1) {
+    radios[j].checked = radios[j].value === current.mode;
+    radios[j].addEventListener('change', function () {
+      pricing.setFulfillment(this.value, select.value);
+      applyFulfillmentToForm();
+      renderCheckoutSummary();
+    });
+  }
+  select.addEventListener('change', function () {
+    pricing.setFulfillment('delivery', select.value);
+    renderCheckoutSummary();
+  });
+
+  applyFulfillmentToForm();
+  renderCheckoutSummary();
 }
 
 function setFieldError(inputId, errorId, message) {
@@ -184,13 +220,15 @@ function validateCheckoutForm() {
     isValid = false;
   }
 
-  if (address.length < 8) {
+  const pickup = isPickupSelected();
+
+  if (!pickup && address.length < 8) {
     setFieldError('delivery-address', 'error-delivery-address', 'Please enter your complete delivery address.');
     firstInvalidInput = firstInvalidInput || document.getElementById('delivery-address');
     isValid = false;
   }
 
-  if (city.length < 2) {
+  if (!pickup && city.length < 2) {
     setFieldError('city', 'error-city', 'Please enter your city.');
     firstInvalidInput = firstInvalidInput || document.getElementById('city');
     isValid = false;
@@ -231,9 +269,8 @@ function handlePlaceOrder(event) {
   }
 
   const appliedPromo = getAppliedPromo();
-  const subtotalAmount = sub(cart);
-  const discountAmount = disc(subtotalAmount, appliedPromo);
-  const finalTotal = total(subtotalAmount, discountAmount);
+  const quote = bill(cart, appliedPromo);
+  const pickup = isPickupSelected();
 
   const orderedItems = [];
   for (let i = 0; i < cart.length; i += 1) {
@@ -256,19 +293,25 @@ function handlePlaceOrder(event) {
       fullName: document.getElementById('full-name').value.trim(),
       phone: document.getElementById('phone-number').value.trim(),
       email: document.getElementById('email-address').value.trim(),
-      address: document.getElementById('delivery-address').value.trim(),
-      city: document.getElementById('city').value.trim(),
-      instructions: document.getElementById('delivery-instructions').value.trim()
+      address: pickup ? '' : document.getElementById('delivery-address').value.trim(),
+      city: pickup ? '' : document.getElementById('city').value.trim(),
+      instructions: pickup ? '' : document.getElementById('delivery-instructions').value.trim()
     },
+    fulfillment: pickup ? 'Pickup' : 'Delivery',
+    area: quote.area,
     paymentMethod: document.querySelector('input[name="paymentMethod"]:checked').value,
     items: orderedItems,
     promoCode: appliedPromo,
-    subtotal: subtotalAmount,
-    discount: discountAmount,
-    totalAmount: finalTotal
+    subtotal: quote.subtotal,
+    tierName: quote.tierName,
+    tierDiscount: quote.tierDiscount,
+    discount: quote.promoDiscount,
+    deliveryFee: quote.delivery,
+    tax: quote.tax,
+    totalAmount: quote.total
   };
 
-  // Save simulated order history in localStorage
+  // Save order history in localStorage
   const pastOrders = readStorage(STORAGE_KEYS.ORDERS, []);
   pastOrders.push(orderData);
   writeStorage(STORAGE_KEYS.ORDERS, pastOrders);
@@ -301,20 +344,25 @@ function displayOrderConfirmation(order) {
     '<div class="card order-confirmation-card">' +
     '  <span class="order-number-pill">Order Confirmed: ' + escapeHtml(order.orderNumber) + '</span>' +
     '  <h2>Thank You for Ordering from Crumbery!</h2>' +
-    '  <p>Your simulated order has been placed and your shopping cart has been cleared.</p>' +
+    '  <p>Your order has been placed. We will text you to confirm the timing.</p>' +
     '  <div class="demo-note" style="margin-bottom: 1.25rem;">' +
     '    <p style="margin-bottom:0.35rem;"><strong>Customer:</strong> ' + escapeHtml(order.customer.fullName) + ' (' + escapeHtml(order.customer.phone) + ')</p>' +
     '    <p style="margin-bottom:0.35rem;"><strong>Email:</strong> ' + escapeHtml(order.customer.email) + '</p>' +
-    '    <p style="margin-bottom:0.35rem;"><strong>Delivery Address:</strong> ' + escapeHtml(order.customer.address) + ', ' + escapeHtml(order.customer.city) + '</p>' +
+    (order.fulfillment === 'Pickup'
+      ? '<p style="margin-bottom:0.35rem;"><strong>Pickup:</strong> Shop 12, F-7 Markaz (Jinnah Super), Islamabad</p>'
+      : '<p style="margin-bottom:0.35rem;"><strong>Delivery Address:</strong> ' + escapeHtml(order.customer.address) + ', ' + escapeHtml(order.customer.city) + ' (' + escapeHtml(order.area) + ')</p>') +
     (order.customer.instructions
       ? '<p style="margin-bottom:0.35rem;"><strong>Delivery Instructions:</strong> ' + escapeHtml(order.customer.instructions) + '</p>'
       : '') +
-    '    <p style="margin:0;"><strong>Payment Method:</strong> ' + escapeHtml(order.paymentMethod) + ' (Simulated Demo)</p>' +
+    '    <p style="margin:0;"><strong>Payment Method:</strong> ' + escapeHtml(order.paymentMethod) + '</p>' +
     '  </div>' +
     '  <h3>Ordered Products</h3>' +
     '  <ul class="checkout-summary-items">' + itemsRows + '</ul>' +
     '  <div class="summary-row"><span>Subtotal</span><strong>' + formatPrice(order.subtotal) + '</strong></div>' +
-    '  <div class="summary-row"><span>Discount' + (order.promoCode ? ' (' + escapeHtml(order.promoCode) + ')' : '') + '</span><strong>- ' + formatPrice(order.discount) + '</strong></div>' +
+    (order.tierDiscount ? '  <div class="summary-row"><span>Member discount (' + escapeHtml(order.tierName) + ')</span><strong>- ' + formatPrice(order.tierDiscount) + '</strong></div>' : '') +
+    (order.discount ? '  <div class="summary-row"><span>Promo code (' + escapeHtml(order.promoCode) + ')</span><strong>- ' + formatPrice(order.discount) + '</strong></div>' : '') +
+    '  <div class="summary-row"><span>Delivery</span><strong>' + (order.fulfillment === 'Pickup' ? 'Pickup' : order.deliveryFee ? formatPrice(order.deliveryFee) : 'Free') + '</strong></div>' +
+    '  <div class="summary-row"><span>Tax (5%)</span><strong>' + formatPrice(order.tax) + '</strong></div>' +
     '  <div class="summary-row summary-row--total"><span>Total Payable</span><span>' + formatPrice(order.totalAmount) + '</span></div>' +
     '  <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.75rem;">' +
     '    <a href="cart.html" class="btn btn--primary">Back to Cart</a>' +
@@ -344,6 +392,7 @@ function prefillFromLoggedInUser() {
 
 function initCheckoutPage() {
   renderCheckoutSummary();
+  initFulfillment();
   prefillFromLoggedInUser();
   renderPaymentInstructions();
 

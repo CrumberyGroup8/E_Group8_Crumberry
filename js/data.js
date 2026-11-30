@@ -15,7 +15,7 @@ window.CRUMBERY_DESSERTS = [
     category: "Syrup Classics",
     serving: "Box of 6 pcs",
     defaultPricePkr: 650,
-    image: "assets/images/gulab-jamun.jpg",
+    image: "../images/gulab-jamun.jpg",
     imageAlt: "Golden-brown Gulab Jamun soaked in rose-cardamom syrup topped with crushed pistachios"
   },
   {
@@ -29,7 +29,7 @@ window.CRUMBERY_DESSERTS = [
     category: "Syrup Classics",
     serving: "Box of 6 pcs",
     defaultPricePkr: 600,
-    image: "assets/images/rasgulla.jpg",
+    image: "../images/rasgulla.jpg",
     imageAlt: "Soft snowy-white Rasgulla dumplings served in light syrup with saffron strands"
   },
   {
@@ -43,7 +43,7 @@ window.CRUMBERY_DESSERTS = [
     category: "Artisanal Fudge",
     serving: "250g Gift Box",
     defaultPricePkr: 1150,
-    image: "assets/images/kaju-katli.jpg",
+    image: "../images/kaju-katli.jpg",
     imageAlt: "Diamond-shaped Kaju Katli cashew fudge slices adorned with silver leaf"
   },
   {
@@ -57,7 +57,7 @@ window.CRUMBERY_DESSERTS = [
     category: "Warm Classics",
     serving: "300g Bowl",
     defaultPricePkr: 720,
-    image: "assets/images/halwa.jpg",
+    image: "../images/halwa.jpg",
     imageAlt: "Rich golden Halwa garnished with slivered almonds, pistachios, and cashews"
   },
   {
@@ -71,7 +71,7 @@ window.CRUMBERY_DESSERTS = [
     category: "Royal Puddings",
     serving: "2 Royal Slices",
     defaultPricePkr: 850,
-    image: "assets/images/shahi-tukda.jpg",
+    image: "../images/shahi-tukda.jpg",
     imageAlt: "Shahi Tukda topped with thick saffron rabri cream, pistachios, and rose petals"
   },
   {
@@ -85,7 +85,7 @@ window.CRUMBERY_DESSERTS = [
     category: "Crispy Delights",
     serving: "250g Fresh Pack",
     defaultPricePkr: 520,
-    image: "assets/images/jalebi.jpg",
+    image: "../images/jalebi.jpg",
     imageAlt: "Crispy golden spiral Jalebi glistening in warm saffron syrup with pistachio flakes"
   },
   {
@@ -99,7 +99,7 @@ window.CRUMBERY_DESSERTS = [
     category: "Chilled & Creamy",
     serving: "250ml Clay Matka",
     defaultPricePkr: 580,
-    image: "assets/images/kheer.jpg",
+    image: "../images/kheer.jpg",
     imageAlt: "Creamy saffron Kheer rice pudding served in an earthy clay bowl with nuts"
   },
   {
@@ -113,21 +113,21 @@ window.CRUMBERY_DESSERTS = [
     category: "Chilled & Creamy",
     serving: "4 Chilled Patties",
     defaultPricePkr: 780,
-    image: "assets/images/rasmalai.jpg",
+    image: "../images/rasmalai.jpg",
     imageAlt: "Rasmalai patties resting in chilled saffron milk cream with crushed pistachios"
   },
   {
     id: "kulfi",
     name: "Kulfi",
     description:
-      "Dense, slow-reduced caramelized milk ice cream rolled in hand-crushed Iranian pistachios and saffron threads.",
+      "Dense, slow-reduced caramelised milk ice cream rolled in hand-crushed Iranian pistachios and saffron threads.",
     dietary: "Vegetarian",
     isVegetarian: true,
     glutenFree: true,
     category: "Chilled & Creamy",
     serving: "2 Malai Cones",
     defaultPricePkr: 490,
-    image: "assets/images/kulfi.jpg",
+    image: "../images/kulfi.jpg",
     imageAlt: "Traditional pistachio Malai Kulfi cones garnished with crushed pistachios"
   },
   {
@@ -141,7 +141,7 @@ window.CRUMBERY_DESSERTS = [
     category: "Chilled & Creamy",
     serving: "Tall Royal Glass",
     defaultPricePkr: 680,
-    image: "assets/images/falooda.jpg",
+    image: "../images/falooda.jpg",
     imageAlt: "Layered pink Rose Falooda dessert drink topped with kulfi and pistachios"
   }
 ];
@@ -160,7 +160,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "Asia",
     serving: "6 Pastry Squares",
     defaultPricePkr: 1250,
-    image: "assets/images/baklava.jpg",
+    image: "../images/baklava.jpg",
     imageAlt: "Golden layered Baklava pastry filled with crushed pistachios"
   },
   {
@@ -175,7 +175,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "Asia",
     serving: "Box of 4 pcs",
     defaultPricePkr: 950,
-    image: "assets/images/mochi.jpg",
+    image: "../images/mochi.jpg",
     imageAlt: "Soft traditional Japanese Mochi rice cakes"
   },
   {
@@ -190,7 +190,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "Asia",
     serving: "2 Thick Slices",
     defaultPricePkr: 1080,
-    image: "assets/images/matcha-roll-cake.jpg",
+    image: "../images/matcha-roll-cake.jpg",
     imageAlt: "Green tea Matcha Roll Cake swirled with light whipped cream"
   },
 
@@ -200,15 +200,15 @@ window.CRUMBERY_WORLD_DESSERTS = [
     name: "Malva Pudding",
     continent: "Africa",
     description:
-      "Warm South African caramelized sponge pudding infused with apricot jam and drenched in velvety butter-cream sauce.",
+      "Warm South African caramelised sponge pudding infused with apricot jam and drenched in velvety butter-cream sauce.",
     dietary: "Vegetarian",
     isVegetarian: true,
     glutenFree: false,
     category: "Africa",
     serving: "Warm Portion",
     defaultPricePkr: 890,
-    image: "assets/images/malva-pudding.jpg",
-    imageAlt: "Warm caramelized South African Malva Pudding served with cream sauce"
+    image: "../images/malva-pudding.jpg",
+    imageAlt: "Warm caramelised South African Malva Pudding served with cream sauce"
   },
 
   // Europe
@@ -224,7 +224,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "Europe",
     serving: "2 Warm Squares",
     defaultPricePkr: 920,
-    image: "assets/images/bougatsa.jpg",
+    image: "../images/bougatsa.jpg",
     imageAlt: "Flaky golden Greek Bougatsa pastry"
   },
   {
@@ -239,7 +239,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "Europe",
     serving: "220g Dessert Cup",
     defaultPricePkr: 1180,
-    image: "assets/images/tiramisu.jpg",
+    image: "../images/tiramisu.jpg",
     imageAlt: "Layered Italian Tiramisu dusted with cocoa powder"
   },
   {
@@ -247,15 +247,15 @@ window.CRUMBERY_WORLD_DESSERTS = [
     name: "Crème Brûlée",
     continent: "Europe",
     description:
-      "Rich French Madagascar vanilla bean custard topped with a freshly torched, glass-crisp caramelized sugar crust.",
+      "Rich French Madagascar vanilla bean custard topped with a freshly torched, glass-crisp caramelised sugar crust.",
     dietary: "Vegetarian",
     isVegetarian: true,
     glutenFree: true,
     category: "Europe",
     serving: "1 Ceramic Ramekin",
     defaultPricePkr: 980,
-    image: "assets/images/creme-brulee.jpg",
-    imageAlt: "French Crème Brûlée with a golden caramelized sugar crust"
+    image: "../images/creme-brulee.jpg",
+    imageAlt: "French Crème Brûlée with a golden caramelised sugar crust"
   },
 
   // North America
@@ -271,7 +271,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "North America",
     serving: "1 Generous Slice",
     defaultPricePkr: 1120,
-    image: "assets/images/new-york-cheesecake.jpg",
+    image: "../images/new-york-cheesecake.jpg",
     imageAlt: "Creamy New York Cheesecake slice on a dessert plate"
   },
   {
@@ -286,7 +286,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "North America",
     serving: "1 Tart Slice",
     defaultPricePkr: 990,
-    image: "assets/images/pecan-pie.jpg",
+    image: "../images/pecan-pie.jpg",
     imageAlt: "Golden baked Pecan Pie topped with whole toasted pecans"
   },
   {
@@ -301,7 +301,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "North America",
     serving: "Box of 4 Squares",
     defaultPricePkr: 880,
-    image: "assets/images/brownies.jpg",
+    image: "../images/brownies.jpg",
     imageAlt: "Rich fudgy dark chocolate Brownies"
   },
 
@@ -318,7 +318,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "South America",
     serving: "Box of 6 Truffles",
     defaultPricePkr: 840,
-    image: "assets/images/brigadeiro.jpg",
+    image: "../images/brigadeiro.jpg",
     imageAlt: "Chocolate Brigadeiro truffles coated in chocolate sprinkles"
   },
   {
@@ -333,7 +333,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "South America",
     serving: "1 Chilled Slice",
     defaultPricePkr: 960,
-    image: "assets/images/tres-leches-cake.jpg",
+    image: "../images/tres-leches-cake.jpg",
     imageAlt: "Moist Tres Leches Cake topped with whipped cream"
   },
   {
@@ -348,7 +348,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "South America",
     serving: "Box of 4 Cookies",
     defaultPricePkr: 920,
-    image: "assets/images/alfajores.jpg",
+    image: "../images/alfajores.jpg",
     imageAlt: "Dulce de leche filled Alfajores cookies"
   },
 
@@ -365,7 +365,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "Oceania",
     serving: "Personal Pavlova",
     defaultPricePkr: 1050,
-    image: "assets/images/pavlova.jpg",
+    image: "../images/pavlova.jpg",
     imageAlt: "Crisp meringue Pavlova topped with whipped cream and fresh fruit"
   },
   {
@@ -380,7 +380,7 @@ window.CRUMBERY_WORLD_DESSERTS = [
     category: "Oceania",
     serving: "Box of 4 Cubes",
     defaultPricePkr: 820,
-    image: "assets/images/lamington.jpg",
+    image: "../images/lamington.jpg",
     imageAlt: "Chocolate and coconut coated Lamington sponge squares"
   },
   {
@@ -388,14 +388,14 @@ window.CRUMBERY_WORLD_DESSERTS = [
     name: "Anzac Biscuits",
     continent: "Oceania",
     description:
-      "Golden-baked rolled oat and coconut cookies caramelized with rich golden syrup for a comforting, chewy crunch.",
+      "Golden-baked rolled oat and coconut cookies caramelised with rich golden syrup for a comforting, chewy crunch.",
     dietary: "Vegetarian",
     isVegetarian: true,
     glutenFree: false,
     category: "Oceania",
     serving: "Pack of 6 Biscuits",
     defaultPricePkr: 690,
-    image: "assets/images/anzac-biscuits.jpg",
+    image: "../images/anzac-biscuits.jpg",
     imageAlt: "Golden baked oat and coconut Anzac Biscuits"
   }
 ];
@@ -412,7 +412,7 @@ window.CRUMBERY_GLUTEN_FREE_DESSERTS = [
     category: "Gluten-Free Bakery",
     serving: "Box of 4 Squares",
     defaultPricePkr: 940,
-    image: "assets/images/gf-chocolate-brownies.jpg",
+    image: "../images/gf-chocolate-brownies.jpg",
     imageAlt: "Fudgy Gluten-Free Chocolate Brownies stacked neatly"
   },
   {
@@ -426,7 +426,7 @@ window.CRUMBERY_GLUTEN_FREE_DESSERTS = [
     category: "Gluten-Free Bakery",
     serving: "1 Generous Slice",
     defaultPricePkr: 1180,
-    image: "assets/images/gf-cheesecake.jpg",
+    image: "../images/gf-cheesecake.jpg",
     imageAlt: "Creamy Gluten-Free Cheesecake topped with fresh strawberries"
   },
   {
@@ -440,7 +440,7 @@ window.CRUMBERY_GLUTEN_FREE_DESSERTS = [
     category: "Gluten-Free Cookies",
     serving: "Box of 6 Cookies",
     defaultPricePkr: 790,
-    image: "assets/images/almond-flour-cookies.jpg",
+    image: "../images/almond-flour-cookies.jpg",
     imageAlt: "Crisp golden Almond Flour Cookies dusted lightly with sugar"
   },
   {
@@ -454,7 +454,7 @@ window.CRUMBERY_GLUTEN_FREE_DESSERTS = [
     category: "Gluten-Free Cakes",
     serving: "1 Rich Slice",
     defaultPricePkr: 1120,
-    image: "assets/images/gf-chocolate-cake.jpg",
+    image: "../images/gf-chocolate-cake.jpg",
     imageAlt: "Layered Gluten-Free Chocolate Cake coated in glossy fudge ganache"
   },
   {
@@ -468,7 +468,7 @@ window.CRUMBERY_GLUTEN_FREE_DESSERTS = [
     category: "Gluten-Free Cookies",
     serving: "Box of 6 Macaroons",
     defaultPricePkr: 760,
-    image: "assets/images/coconut-macaroons.jpg",
+    image: "../images/coconut-macaroons.jpg",
     imageAlt: "Golden toasted Coconut Macaroons baked to crisp edges"
   },
   {
@@ -482,7 +482,7 @@ window.CRUMBERY_GLUTEN_FREE_DESSERTS = [
     category: "Gluten-Free Tarts",
     serving: "1 Personal Tart",
     defaultPricePkr: 980,
-    image: "assets/images/gf-fruit-tart.jpg",
+    image: "../images/gf-fruit-tart.jpg",
     imageAlt: "Gluten-Free Fruit Tart topped with fresh glazed seasonal fruit"
   }
 ];

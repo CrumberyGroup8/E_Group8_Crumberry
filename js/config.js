@@ -107,9 +107,9 @@ export const REWARDS = {
     },
   ],
   redemptions: [
-    { id: 'free-croissant', title: 'Free Butter Croissant', category: 'Pastry Reward', cost: 150, image: 'assets/images/croissant-studio.jpg' },
-    { id: 'free-delivery', title: 'Free Islamabad Delivery', category: 'Delivery Perk', cost: 200, image: 'assets/images/free-delivery-studio.jpg' },
-    { id: 'free-cake', title: 'Free 1 kg Custom Cake', category: 'Cake Reward', cost: 2500, image: 'assets/images/custom-cake-studio.jpg' },
+    { id: 'free-croissant', title: 'Free Butter Croissant', category: 'Pastry Reward', cost: 150, image: '../images/croissant-studio.jpg' },
+    { id: 'free-delivery', title: 'Free Islamabad Delivery', category: 'Delivery Perk', cost: 200, image: '../images/free-delivery-studio.jpg' },
+    { id: 'free-cake', title: 'Free 1 kg Custom Cake', category: 'Cake Reward', cost: 2500, image: '../images/custom-cake-studio.jpg' },
   ],
   pointsExpireMonths: 12,
 };

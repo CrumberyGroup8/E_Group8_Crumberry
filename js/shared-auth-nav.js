@@ -16,7 +16,7 @@ const STORAGE_KEYS = {
  * Format a numeric amount cleanly in Pakistani Rupees (Rs.).
  */
 function formatPrice(amount) {
-  return 'Rs. ' + Number(amount).toLocaleString('en-PK');
+  return 'Rs ' + Number(amount).toLocaleString('en-PK');
 }
 
 /**
@@ -132,6 +132,9 @@ function escapeHtml(text) {
 }
 
 function updateHeaderUI() {
+  // Lets the header Account link (js/site-nav.js) switch between "Sign in" and "Account"
+  window.dispatchEvent(new Event('crumbery:user'));
+
   const cartCountBadge = document.getElementById('header-cart-count');
   if (cartCountBadge) {
     cartCountBadge.textContent = String(getTotalCartQuantity());

@@ -4,24 +4,28 @@
  */
 
 import { getMember } from './store.js';
+import './site-footer.js';
+import './sticky-header.js';
+import './reveal.js'; // scroll reveal, shared with every other page
 
+// Same links, in the same order, as every other page's header (see css/theme.css).
+// Only pages inside pages/ (studio, rewards, estimate) use this header, so links are relative to pages/.
 const NAV_LEFT = [
+  { label: 'Home', href: '../index.html' },
+  { label: 'Menu', href: 'menu.html' },
+  { label: 'Desserts', href: 'traditional-sweets.html' },
   { label: 'Cake Studio', href: 'studio.html' },
-  { label: 'Rewards', href: 'rewards.html' },
 ];
 
 const NAV_RIGHT = [
+  { label: 'Rewards', href: 'rewards.html' },
   { label: 'Delivery', href: 'estimate.html' },
+  { label: 'About', href: 'about.html' },
 ];
 
-const MOBILE_NAV_LINKS = [
-  { label: 'Home', href: 'index.html' },
-  { label: 'Menu', href: 'estimate.html#menu' },
-  { label: 'Custom Order', href: 'studio.html#cakeStudioSection' },
-  { label: 'Rewards', href: 'rewards.html' },
-  { label: 'Delivery Info', href: 'estimate.html' },
-  { label: 'Contact', href: '#contact' },
-];
+const ACCOUNT_LINK = { label: 'Sign in', href: 'account.html' };
+
+const MOBILE_NAV_LINKS = [...NAV_LEFT, ...NAV_RIGHT, ACCOUNT_LINK, { label: 'Cart', href: 'cart.html' }];
 
 function getCurrentPage() {
   const path = window.location.pathname.split('/').pop();
@@ -39,28 +43,27 @@ function renderHeader(targetEl) {
 
   targetEl.innerHTML = `
     <nav class="site-nav" aria-label="Main navigation">
-      <div class="d-none d-md-block">
-        <ul class="site-nav__group site-nav__group--left">
-          ${NAV_LEFT.map(linkHtml).join('')}
-        </ul>
-      </div>
-
-      <div class="d-md-none">
+      <div class="d-lg-none">
         <button class="nav-hamburger" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavOffcanvas" aria-controls="mobileNavOffcanvas" aria-label="Open menu">
           Menu
         </button>
       </div>
 
-      <a href="index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
+      <a href="../index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
 
-      <div class="d-none d-md-flex align-items-center justify-content-start gap-3">
-        <ul class="site-nav__group site-nav__group--right">
-          ${NAV_RIGHT.map(linkHtml).join('')}
-        </ul>
+      <div class="d-none d-lg-flex site-nav__utils">
+        <a class="site-nav__account site-nav__account--icon" href="${ACCOUNT_LINK.href}" aria-label="Sign in" title="Sign in or create an account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></a>
       </div>
 
-      <div class="d-md-none text-end">
-        <a href="estimate.html" class="site-nav__link">Delivery</a>
+      <div class="d-lg-none text-end">
+        <a class="site-nav__cart" href="cart.html">Cart</a>
+      </div>
+
+      <div class="d-none d-lg-block site-nav__links">
+        <ul class="site-nav__group site-nav__group--main">
+          ${[...NAV_LEFT, ...NAV_RIGHT].map(linkHtml).join('')}
+          <li class="site-nav__cart-item"><a class="site-nav__cart" href="cart.html">Cart</a></li>
+        </ul>
       </div>
     </nav>
 
@@ -77,127 +80,23 @@ function renderHeader(targetEl) {
         <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
           ${MOBILE_NAV_LINKS.map((item) => `
             <li>
-              <a class="site-nav__link fs-6 d-block py-2" href="${item.href}" ${current === item.href ? 'aria-current="page"' : ''}>
+              <a class="site-nav__link fs-6 d-block py-2${item === ACCOUNT_LINK ? ' site-nav__account' : ''}" href="${item.href}" ${current === item.href ? 'aria-current="page"' : ''}>
                 ${item.label}
               </a>
             </li>
           `).join('')}
         </ul>
         <div class="mt-auto pt-3 border-top small opacity-75">
-          <div>Contact: <strong>0342-87498125</strong></div>
-          <div>crumbery@gmail.com</div>
+          <div>Contact: <strong>+92 51 265 4321</strong></div>
+          <div>hello@crumbery.pk</div>
         </div>
       </div>
     </div>
   `;
 }
 
-function renderFooter(targetEl) {
-  targetEl.innerHTML = `
-    <footer class="site-footer">
-      <div class="container">
-        <div class="text-center mb-5">
-          <span class="sticker sticker--sm mb-3">fresh from our oven</span>
-          <h2 class="display-headline display-headline--sub text-cream mb-3">Subscribe for seasonal drops</h2>
-          <form class="footer-newsletter" id="footerNewsletterForm" novalidate>
-            <label for="newsletterEmail" class="visually-hidden">Email address</label>
-            <input id="newsletterEmail" type="email" placeholder="you@example.com" required>
-            <button type="submit" class="pill-btn pill-btn--sm pill-btn--terracotta">
-              Join <span class="pill-btn__arrow" aria-hidden="true">&rarr;</span>
-            </button>
-          </form>
-          <p class="small mt-2 mb-0 text-cream opacity-75" id="newsletterFeedback" aria-live="polite"></p>
-        </div>
-
-        <div class="row g-4 align-items-start border-top border-light border-opacity-25 pt-4">
-          <div class="col-12 col-md-4">
-            <span class="wordmark fs-2 d-block mb-2">crumbery</span>
-            <p class="small opacity-75 mb-0">
-              Homemade cakes, artisan loaves, and flaky pastries baked daily in Islamabad.
-            </p>
-          </div>
-          <div class="col-6 col-md-4">
-            <h3 class="h6 text-uppercase fw-bold opacity-75 mb-3">Pages</h3>
-            <ul class="list-unstyled d-flex flex-column gap-2 small">
-              <li><a href="studio.html" class="text-decoration-none">Cake Studio</a></li>
-              <li><a href="rewards.html" class="text-decoration-none">Sweet Rewards</a></li>
-              <li><a href="estimate.html" class="text-decoration-none">Delivery</a></li>
-            </ul>
-          </div>
-          <div class="col-6 col-md-4" id="contact">
-            <h3 class="h6 text-uppercase fw-bold opacity-75 mb-3">Islamabad Bakery</h3>
-            <p class="small opacity-75 mb-2">
-              Jinnah Super, F-7 Markaz, Islamabad<br>
-              +92 51 555 0148 &bull; 9:00 AM – 11:00 PM
-            </p>
-            <div class="d-flex gap-2 mt-3">
-              <a href="#top" class="social-circle" aria-label="Instagram">IG</a>
-              <a href="#top" class="social-circle" aria-label="Facebook">FB</a>
-              <a href="#top" class="social-circle" aria-label="WhatsApp">WA</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 small opacity-75 mt-4 pt-3 border-top border-light border-opacity-10">
-          <span>&copy; ${new Date().getFullYear()} Crumbery Bakery Islamabad. All prices in PKR.</span>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="studio.html#storyHeading" class="text-cream text-decoration-none">About Us</a>
-            <a href="#contact" class="text-cream text-decoration-none">Contact</a>
-            <span>crumbery@gmail.com</span>
-            <span>0342-87498125</span>
-          </div>
-        </div>
-      </div>
-    </footer>
-  `;
-
-  const form = targetEl.querySelector('#footerNewsletterForm');
-  const input = targetEl.querySelector('#newsletterEmail');
-  const feedback = targetEl.querySelector('#newsletterFeedback');
-
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      feedback.textContent = 'Please enter a valid email address.';
-      return;
-    }
-    feedback.textContent = `Thanks! ${email} is subscribed for Islamabad bake drops.`;
-    input.value = '';
-  });
-}
-
-function initScrollReveal() {
-  const targets = document.querySelectorAll('.reveal-on-scroll');
-  if (!targets.length) return;
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-
-  document.documentElement.classList.add('js-reveal');
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-  );
-
-  targets.forEach((el) => observer.observe(el));
-
-  // Safety fallback so nothing ever stays hidden if scroll triggers don't fire
-  setTimeout(() => {
-    targets.forEach((el) => el.classList.add('is-visible'));
-  }, 1800);
-}
+// The footer is shared with every other page: js/site-footer.js renders it
+// into #siteFooterSlot (imported above).
 
 function updateMobileGreeting(member) {
   const m = member || getMember();
@@ -207,13 +106,70 @@ function updateMobileGreeting(member) {
   if (pointsEl) pointsEl.textContent = `${m.balance} pts`;
 }
 
+// Header Account link: "Sign in" until someone signs in on pages/account.html, then "Account"
+function initHeaderAccount() {
+  const links = document.querySelectorAll('.site-nav__account');
+  const sync = () => {
+    let user = null;
+    try {
+      user = JSON.parse(localStorage.getItem('crumbery_current_user') || 'null');
+    } catch (error) {
+      user = null;
+    }
+    const signedIn = Boolean(user && user.name);
+    links.forEach((link) => {
+      const label = signedIn ? 'Account' : 'Sign in';
+      link.title = signedIn ? `Signed in as ${user.name}` : 'Sign in or create an account';
+      // The desktop header shows a person icon; the mobile menu shows the word
+      if (link.classList.contains('site-nav__account--icon')) link.setAttribute('aria-label', label);
+      else link.textContent = label;
+    });
+  };
+  sync();
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'crumbery_current_user') sync();
+  });
+}
+
+// Header Cart count from the site-wide cart (same key as js/shared-cart.js)
+function initHeaderCartCount() {
+  const links = document.querySelectorAll('.site-nav__cart');
+  if (!links.length) return;
+  const spans = Array.from(links).map((link) => {
+    const span = document.createElement('span');
+    span.className = 'site-nav__cart-count';
+    span.setAttribute('aria-label', 'items in cart');
+    link.appendChild(span);
+    return span;
+  });
+  const sync = () => {
+    let n = 0;
+    try {
+      const items = JSON.parse(localStorage.getItem('crumbery_cart') || '[]');
+      if (Array.isArray(items)) n = items.reduce((sum, item) => sum + (Number(item.qty ?? item.quantity) || 0), 0);
+    } catch (error) {
+      n = 0;
+    }
+    spans.forEach((span) => {
+      span.textContent = String(n);
+      span.hidden = n === 0;
+    });
+  };
+  sync();
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'crumbery_cart') sync();
+  });
+}
+
 export function initLayout() {
   const headerSlot = document.getElementById('siteHeaderSlot');
   const footerSlot = document.getElementById('siteFooterSlot');
 
   if (headerSlot) renderHeader(headerSlot);
-  if (footerSlot) renderFooter(footerSlot);
-  initScrollReveal();
+  window.CrumberyStickyHeader?.init();
+  if (footerSlot && window.CrumberyFooter) window.CrumberyFooter.render(footerSlot);
+  initHeaderCartCount();
+  initHeaderAccount();
 
   window.addEventListener('crumbery:member-changed', (e) => updateMobileGreeting(e.detail));
   window.addEventListener('storage', (e) => {

@@ -103,8 +103,10 @@ a {
 }
 
 @media (min-width: 768px) {
+  /* No side padding: the header and banner span the same width as the
+     page content below them */
   .striped-frame {
-    padding: 1.25rem 2rem 2rem;
+    padding: 1.25rem 0 2rem;
   }
 }
 
@@ -193,6 +195,35 @@ a {
   color: #C8523B;
 }
 
+/* Cart button at the end of the header (same in css/theme.css for the other pages) */
+.site-nav__cart {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--cream);
+  background-color: var(--choco);
+  border: 2px solid var(--choco);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.95rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-nav__cart:hover,
+.site-nav__cart[aria-current="page"] {
+  color: var(--cream);
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.site-nav__cart:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
 .site-nav__auth {
   display: inline-flex;
   align-items: center;
@@ -219,10 +250,11 @@ a {
   color: var(--choco);
 }
 
+/* The header sits on cream, so the menu button is choco (matches theme.css menu buttons) */
 .nav-hamburger {
-  background: rgba(252, 235, 216, 0.12);
-  border: 1px solid rgba(252, 235, 216, 0.25);
-  color: var(--cream);
+  background: transparent;
+  border: 1.5px solid var(--choco);
+  color: var(--choco);
   border-radius: var(--radius-pill);
   padding: 0.4rem 0.8rem;
   font-size: 0.8rem;
@@ -232,7 +264,7 @@ a {
 }
 
 /* Phones: tighten the nav so menu · logo · link fit without touching the frame edge */
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
   .site-nav {
     gap: 0.35rem;
   }
@@ -257,6 +289,16 @@ a {
 
 .offcanvas-crumbery .btn-close {
   filter: invert(1) sepia(1) saturate(0.2) hue-rotate(340deg) brightness(1.1);
+}
+
+/* Links in the drawer sit on choco, so they are cream (matches theme.css .cb-drawer) */
+.offcanvas-crumbery .site-nav__link {
+  color: var(--cream);
+}
+
+.offcanvas-crumbery .site-nav__link:hover {
+  color: var(--butter);
+  background-color: rgba(252, 235, 216, 0.1);
 }
 
 /* ---------- Stickers & Handwritten Pills ---------- */
@@ -635,70 +677,7 @@ a {
   font-size: 0.94rem;
 }
 
-/* ---------- 12. Footer ---------- */
-
-.site-footer {
-  background-color: var(--choco);
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--choco) 0,
-    var(--choco) 24px,
-    var(--choco-stripe) 24px,
-    var(--choco-stripe) 48px
-  );
-  color: var(--cream);
-  border-radius: var(--radius-section) var(--radius-section) 0 0;
-  padding: 3rem 1.5rem 2rem;
-  margin-top: 4rem;
-}
-
-.footer-newsletter {
-  display: flex;
-  gap: 0.5rem;
-  background-color: rgba(252, 235, 216, 0.12);
-  border: 1px solid rgba(252, 235, 216, 0.25);
-  border-radius: var(--radius-pill);
-  padding: 0.3rem 0.35rem 0.3rem 1rem;
-  max-width: 420px;
-  margin: 0 auto;
-}
-
-.footer-newsletter input {
-  flex: 1;
-  min-width: 0;
-  background: transparent;
-  border: 0;
-  color: var(--cream);
-  font-size: 0.92rem;
-}
-
-.footer-newsletter input::placeholder {
-  color: rgba(252, 235, 216, 0.65);
-}
-
-.footer-newsletter input:focus {
-  outline: none;
-}
-
-.social-circle {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background-color: var(--cream);
-  color: var(--choco);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.social-circle:hover {
-  transform: translateY(-2px);
-  background-color: var(--butter);
-  color: var(--choco);
-}
+/* ---------- 12. Footer: css/footer.css (shared by every page) ---------- */
 
 /* ---------- 13. Faint Line-Art Bakery Doodles ---------- */
 
@@ -898,16 +877,37 @@ html {
 }
 
 /* Scroll-Driven Reveal Motion (Progressive Enhancement) */
-html.js-reveal .reveal-on-scroll {
+/* Scroll reveal (js/reveal.js): a block rises and fades in as it scrolls into
+   view, then the cards / items grouped inside it follow one after another.
+   Uses `translate`/`scale` (not `transform`) so it never fights hover effects,
+   and every rule stops applying once the block is marked .reveal-done. */
+html.js-reveal .reveal-on-scroll:not(.reveal-done) {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s var(--ease-snappy), transform 0.6s var(--ease-snappy);
-  will-change: opacity, transform;
+  translate: 0 40px;
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-html.js-reveal .reveal-on-scroll.is-visible {
+html.js-reveal .reveal-on-scroll.is-visible:not(.reveal-done) {
   opacity: 1;
-  transform: translateY(0);
+  translate: 0 0;
+}
+
+html.js-reveal .reveal-on-scroll:not(.reveal-done) .reveal-group > * {
+  opacity: 0;
+  translate: 0 28px;
+  scale: 0.96;
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    scale 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+html.js-reveal .reveal-on-scroll.is-visible:not(.reveal-done) .reveal-group > * {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -996,24 +996,6 @@ body::before {
   background-size: 28px 12px, 28px 18px;
 }
 
-.site-footer {
-  position: relative;
-  margin-top: 2.5rem;
-}
-
-.site-footer::before {
-  content: '';
-  position: absolute;
-  top: -17px;
-  left: 0;
-  right: 0;
-  height: 18px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='18' viewBox='0 0 28 18'%3E%3Cpath d='M0 18 L0 8 Q14 0 28 8 L28 18 Z' fill='%232D1810'/%3E%3C/svg%3E");
-  background-repeat: repeat-x;
-  background-size: 28px 18px;
-  pointer-events: none;
-}
-
 .hero-stickers {
   display: flex;
   flex-wrap: wrap;
@@ -1040,4 +1022,185 @@ body::before {
   background: var(--butter);
   color: var(--choco);
   transform: rotate(2deg);
+}
+
+/* ==========================================================================
+   Page banners: every page opens on a rounded panel with the rewards-banner
+   stripe texture. Each header section has its own palette colour, and
+   neighbours in the header never share one:
+     Home photo · Menu butter · Desserts plum · Cake Studio tan ·
+     Rewards terracotta · Delivery choco · About butter · Cart tan
+   (css/theme.css colours the teammate pages).
+   ========================================================================== */
+header.striped-frame .wavy-panel,
+.hero-panel {
+  /* Same 1.5rem gap under the header on every page (css/theme.css and
+     the rewards banner use it too) */
+  margin-top: 1.5rem !important;
+  background-color: var(--tan);
+  background-image: repeating-linear-gradient(135deg, transparent 0 18px, rgba(59, 35, 20, 0.035) 18px 36px);
+  border-radius: var(--radius-section);
+}
+
+header.striped-frame .wavy-panel {
+  padding: 2.5rem 1.25rem 2.75rem;
+}
+
+/* Delivery (estimator): chocolate stripes, like the footer, with cream text */
+header.striped-frame .wavy-panel {
+  background-color: var(--choco);
+  background-image: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.04) 18px 36px);
+  color: var(--cream);
+}
+
+header.striped-frame .wavy-panel .display-headline {
+  color: var(--cream);
+}
+
+header.striped-frame .wavy-panel .display-headline .text-terracotta {
+  color: var(--butter) !important;
+}
+
+header.striped-frame .wavy-panel p {
+  color: rgba(252, 235, 216, 0.85);
+}
+
+.hero-panel {
+  padding-bottom: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-panel {
+    padding: 3rem 3rem 2.5rem;
+  }
+}
+
+.site-nav__cart-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.35rem;
+  padding: 0 0.3rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--butter);
+  color: var(--choco);
+  font-size: 0.68rem;
+  line-height: 1;
+}
+
+.site-nav__cart-count[hidden] {
+  display: none;
+}
+
+/* Two-row header (desktop): wordmark centred on top with the account icon and
+   Cart in the top-right corner; every page link in one centred row underneath.
+   Phones keep the one-row Menu · wordmark · Cart header. */
+@media (min-width: 992px) {
+  .site-nav {
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: auto auto;
+    row-gap: 0.35rem;
+  }
+
+  .site-nav__brand {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .site-nav .site-nav__utils {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .site-nav__links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-top: 0.55rem;
+    border-top: 1.5px dashed rgba(59, 35, 20, 0.18);
+  }
+
+  .site-nav .site-nav__group--main {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.1rem;
+  }
+}
+
+/* Account: a round person icon beside the Cart pill */
+.site-nav__account--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  border: 2px solid var(--choco);
+  color: var(--choco);
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-nav__account--icon:hover,
+.site-nav__account--icon[aria-current] {
+  color: var(--cream);
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.site-nav__account--icon:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+/* Roomier two-row header: the wordmark no longer touches the divider */
+@media (min-width: 992px) {
+  .site-nav {
+    row-gap: 0.85rem;
+  }
+
+  .site-nav__links {
+    padding-top: 0.85rem;
+  }
+
+  /* Cart closes the link row, a little apart from the page links */
+  .site-nav .site-nav__cart-item {
+    margin-left: 0.6rem;
+  }
+}
+
+/* Smart sticky header (js/sticky-header.js): pinned to the top once the page
+   scrolls past it, hidden while scrolling down, back as soon as you scroll up. */
+.site-nav.is-pinned {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  margin: 0;
+  max-width: none;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+  background-color: var(--bg-page, var(--cream));
+  box-shadow: 0 6px 18px rgba(59, 35, 20, 0.12);
+  transform: translateY(0);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.site-nav.is-pinned.is-hidden {
+  transform: translateY(-110%);
+}
+
+.site-nav.is-pinned.no-transition {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav.is-pinned {
+    transition: none;
+  }
 }

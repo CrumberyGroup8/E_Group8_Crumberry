@@ -5,59 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Checkout &amp; Payment | Crumbery Home Bakery</title>
   <link rel="stylesheet" href="../css/shared.css" />
+  <!-- Crumbery shared theme: fonts, tokens, then the bridge (keep these last) -->
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=DM+Sans:wght@400;500;700&family=Gluten:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/footer.css">
 </head>
 <body>
   <a class="skip-link" href="#checkout-page-root">Skip to main content</a>
 
-  <div class="top-strip">
-    Simulated Checkout Demonstration — No real payments or credentials are processed.
-  </div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="cart.html" class="brand">
-        <span class="brand-badge" aria-hidden="true">C</span>
-        <span>
-          <span class="brand-name">Crumbery</span>
-          <span class="brand-tagline">Home Bakery</span>
-        </span>
-      </a>
-
-      <button
-        type="button"
-        class="mobile-nav-toggle"
-        id="mobile-nav-toggle"
-        aria-expanded="false"
-        aria-controls="main-nav"
-      >
-        Menu
-      </button>
-
-      <nav aria-label="Main navigation">
-        <ul class="main-nav" id="main-nav">
-          <li><a href="cart.html">Cart</a></li>
-          <li><a href="checkout.html" class="is-active" aria-current="page">Checkout</a></li>
-          <li><a href="account.html">Account</a></li>
-        </ul>
+  <!-- Shared Crumbery header: same markup as js/layout.js renders on studio/rewards/estimate -->
+  <div class="cb-header-wrap">
+    <header class="cb-header">
+      <nav class="site-nav" aria-label="Main navigation">
+        <div class="cb-only-mobile"><button class="nav-hamburger" type="button" data-cb-drawer-open aria-controls="cbDrawer" aria-expanded="false">Menu</button></div>
+        <a href="../index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
+        <div class="cb-only-desktop site-nav__utils"><a class="site-nav__account site-nav__account--icon" href="account.html" aria-label="Sign in" title="Sign in or create an account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></a></div>
+        <div class="cb-only-mobile cb-text-end"><a class="site-nav__cart" href="cart.html">Cart</a></div>
+        <div class="cb-only-desktop site-nav__links"><ul class="site-nav__group site-nav__group--main"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="rewards.html">Rewards</a></li><li><a class="site-nav__link" href="estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li class="site-nav__cart-item"><a class="site-nav__cart" href="cart.html">Cart</a></li></ul></div>
       </nav>
-
-      <div class="header-actions">
-        <div class="header-user-area" id="header-user-area"></div>
-        <a href="cart.html" class="nav-cart-pill" aria-label="View shopping cart">
-          Cart <span class="cart-count-badge" id="header-cart-count">0</span>
-        </a>
+    </header>
+  </div>
+  <div class="cb-drawer" id="cbDrawer" role="dialog" aria-modal="true" aria-labelledby="cbDrawerTitle" hidden>
+    <div class="cb-drawer__backdrop" data-cb-drawer-close></div>
+    <div class="cb-drawer__panel">
+      <div class="cb-drawer__head">
+        <span class="wordmark" id="cbDrawerTitle">crumbery</span>
+        <button type="button" class="cb-drawer__close" data-cb-drawer-close aria-label="Close navigation">&times;</button>
+      </div>
+      <ul class="cb-drawer__links"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="rewards.html">Rewards</a></li><li><a class="site-nav__link" href="estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li><a class="site-nav__link site-nav__account" href="account.html">Sign in</a></li><li><a class="site-nav__link" href="cart.html">Cart</a></li></ul>
+      <div class="cb-drawer__foot">
+        <div>Contact: <strong>+92 51 265 4321</strong></div>
+        <div>hello@crumbery.pk</div>
       </div>
     </div>
-  </header>
+  </div>
 
   <main id="checkout-page-root" class="container">
     <section class="page-hero-banner" aria-labelledby="checkout-page-title">
       <div>
         <h1 id="checkout-page-title">Checkout &amp; Payment</h1>
-        <p>Enter your delivery details, select one simulated payment method, and place your bakery order.</p>
+        <p>Choose delivery or pickup, enter your details, pick how to pay and place your order.</p>
       </div>
-      <img class="page-hero-thumb" src="../assets/artisan-cakes.jpg" alt="Crumbery Basque cheesecake and lemon olive oil cake" />
+      <img class="page-hero-thumb" src="../images/artisan-cakes.jpg" alt="Crumbery Basque cheesecake and lemon olive oil cake" />
     </section>
+    <div class="cb-pagebar">
+      <div class="cb-pagebar__inner">
+        <p class="cb-pagebar__note">Same-day orders by <strong>2:00 PM</strong> · Delivery 9 AM – 9 PM within 25 km</p>
+        <nav class="cb-pagebar__sections" aria-label="Section pages"><a href="cart.html">Cart</a><a href="checkout.html" aria-current="page">Checkout</a></nav>
+        <div class="cb-pagebar__actions">
+          <a href="cart.html" class="nav-cart-pill" aria-label="View shopping cart">
+            Cart <span class="cart-count-badge" id="header-cart-count">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
 
     <!-- Empty Cart Guard -->
     <section id="checkout-empty-notice" class="empty-state-box" hidden>
@@ -76,6 +78,20 @@
 
         <form id="checkout-form" novalidate style="margin-top: 1rem;">
           <div class="form-grid">
+            <div class="form-group form-group--full">
+              <span class="cb-field-label" id="fulfillment-label">Delivery or Pickup *</span>
+              <div class="cb-mode-toggle" role="radiogroup" aria-labelledby="fulfillment-label">
+                <label><input type="radio" name="fulfillment" value="delivery" checked /><span>Delivery from F-7</span></label>
+                <label><input type="radio" name="fulfillment" value="pickup" /><span>Bakery Pickup (Free)</span></label>
+              </div>
+            </div>
+
+            <div class="form-group form-group--full js-delivery-only">
+              <label for="delivery-sector">Delivery Area *</label>
+              <select id="delivery-sector" name="deliverySector"></select>
+              <span class="field-hint">Delivery Rs 150–700 by distance, within 25 km of F-7 Markaz.</span>
+            </div>
+
             <div class="form-group">
               <label for="full-name">Full Name *</label>
               <input type="text" id="full-name" name="fullName" placeholder="e.g. Ayesha Khan" required />
@@ -94,25 +110,25 @@
               <span class="field-error" id="error-email-address"></span>
             </div>
 
-            <div class="form-group form-group--full">
+            <div class="form-group form-group--full js-delivery-only">
               <label for="delivery-address">Complete Delivery Address *</label>
               <textarea
                 id="delivery-address"
                 name="deliveryAddress"
                 rows="2"
-                placeholder="House / Street / Sector / Neighborhood"
+                placeholder="House / Street / Sector / Neighbourhood"
                 required
               ></textarea>
               <span class="field-error" id="error-delivery-address"></span>
             </div>
 
-            <div class="form-group">
+            <div class="form-group js-delivery-only">
               <label for="city">City *</label>
               <input type="text" id="city" name="city" placeholder="e.g. Islamabad" required />
               <span class="field-error" id="error-city"></span>
             </div>
 
-            <div class="form-group">
+            <div class="form-group js-delivery-only">
               <label for="delivery-instructions">Additional Delivery Instructions (Optional)</label>
               <input
                 type="text"
@@ -124,7 +140,7 @@
 
             <fieldset class="form-group form-group--full" style="border: 0; padding: 0; margin: 0.5rem 0 0;">
               <legend style="font-weight: 700; color: var(--ink-brown); margin-bottom: 0.25rem;">
-                Select One Payment Method (Simulated Demo) *
+                Payment Method *
               </legend>
 
               <div class="payment-methods-list">
@@ -135,17 +151,17 @@
 
                 <label class="payment-option">
                   <input type="radio" name="paymentMethod" value="Easypaisa" />
-                  <span><strong>Easypaisa</strong> — Simulated mobile wallet transfer</span>
+                  <span><strong>Easypaisa</strong> — Pay from your mobile wallet</span>
                 </label>
 
                 <label class="payment-option">
                   <input type="radio" name="paymentMethod" value="JazzCash" />
-                  <span><strong>JazzCash</strong> — Simulated mobile wallet transfer</span>
+                  <span><strong>JazzCash</strong> — Pay from your mobile wallet</span>
                 </label>
 
                 <label class="payment-option">
                   <input type="radio" name="paymentMethod" value="Bank Transfer" />
-                  <span><strong>Bank Transfer</strong> — Simulated bank IBFT instructions</span>
+                  <span><strong>Bank Transfer</strong> — Transfer from any Pakistani bank</span>
                 </label>
               </div>
               <span class="field-error" id="error-payment-method"></span>
@@ -169,17 +185,32 @@
 
         <div class="summary-row">
           <span>Subtotal</span>
-          <strong id="checkout-subtotal">Rs. 0</strong>
+          <strong id="checkout-subtotal">Rs 0</strong>
         </div>
 
         <div class="summary-row">
-          <span id="checkout-promo-label">Discount</span>
-          <strong id="checkout-discount">Rs. 0</strong>
+          <span id="checkout-tier-label">Member discount</span>
+          <strong id="checkout-tier-discount">- Rs 0</strong>
+        </div>
+
+        <div class="summary-row">
+          <span id="checkout-promo-label">Promo code</span>
+          <strong id="checkout-discount">- Rs 0</strong>
+        </div>
+
+        <div class="summary-row">
+          <span id="checkout-delivery-label">Delivery</span>
+          <strong id="checkout-delivery">Rs 0</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Tax (5%)</span>
+          <strong id="checkout-tax">Rs 0</strong>
         </div>
 
         <div class="summary-row summary-row--total">
-          <span>Final Payable</span>
-          <span id="checkout-total">Rs. 0</span>
+          <span>Total Payable</span>
+          <span id="checkout-total">Rs 0</span>
         </div>
 
         <p style="font-size: 0.85rem; margin-top: 1rem;">
@@ -192,36 +223,17 @@
     <section id="order-confirmation-section" aria-live="polite" hidden></section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h2>Crumbery Home Bakery</h2>
-          <p>Small-batch sourdough, warm morning pastries, cookies, and celebration cakes baked fresh from our home kitchen.</p>
-        </div>
-        <div>
-          <h3>Customer Pages</h3>
-          <ul class="footer-links">
-            <li><a href="cart.html">Shopping Cart</a></li>
-            <li><a href="checkout.html">Checkout &amp; Payment</a></li>
-            <li><a href="account.html">Customer Account</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>University Demo Info</h3>
-          <p>Member 5 Module: Cart, Checkout/Payment &amp; Account. Built with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 Crumbery Home Bakery. University Web Development Project.</span>
-        <span>Browser localStorage demo — simulated payments only.</span>
-      </div>
-    </div>
-  </footer>
+  <div id="siteFooterSlot"></div>
 
+  <script src="../js/shared-cart.js"></script>
   <script src="../js/products-data.js"></script>
   <script src="../js/shared-auth-nav.js"></script>
-  <script src="../js/cart.js"></script>
+  <script src="../js/crumbery-cart.js"></script>
   <script src="../js/checkout.js"></script>
+  <script type="module" src="../js/pricing.js"></script>
+  <script src="../js/site-footer.js"></script>
+  <script src="../js/site-nav.js"></script>
+  <script src="../js/sticky-header.js"></script>
+  <script src="../js/reveal.js"></script>
 </body>
 </html>

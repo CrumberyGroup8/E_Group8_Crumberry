@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crumbery — Cake Studio &amp; Homemade Bakery in Islamabad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=DM+Sans:wght@400;500;700&family=Gluten:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/pages/studio.css">
+  <link rel="stylesheet" href="../css/pages/hero.css">
+</head>
+<body id="top">
+  <a class="sr-only-focusable" href="#mainContent">Skip to main content</a>
+
+  <div class="container-xl pt-3">
+    <header class="striped-frame position-relative">
+      <div id="siteHeaderSlot"></div>
+
+      <!-- ===== HERO (two-col on desktop, stacked on mobile) ===== -->
+      <section class="hero-panel" aria-label="Hero">
+        <!-- Left: text content -->
+        <div class="hero-panel__text">
+          <!-- Faint rolling-pin doodle -->
+          <svg class="doodle-line mb-2" width="54" height="24" viewBox="0 0 64 24" fill="none" aria-hidden="true">
+            <rect x="14" y="6" width="36" height="12" rx="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M4 12h10M50 12h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="4" cy="12" r="2.2" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="60" cy="12" r="2.2" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+
+          <div class="position-relative d-inline-block">
+            <h1 class="display-headline display-headline--hero mb-3">
+              <span class="text-terracotta">Design Your</span><br>Dream Cake
+            </h1>
+            <span class="sticker position-absolute top-0 end-0 translate-middle-y d-none d-sm-inline-block">
+              homemade bakery
+            </span>
+          </div>
+
+          <p class="hero-panel__sub mb-4">
+            Crafted fresh in F-7 Markaz, Islamabad. Spin your cake in 3D, peek between sponge layers, slice it open, and get an instant PKR estimate.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#cakeStudioSection" class="pill-btn">
+              Start Designing <span class="pill-btn__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="estimate.html" class="pill-btn pill-btn--outline">
+              Delivery Estimator <span class="pill-btn__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: hero 3D cake (lazy-mounted by hero-cake.js) -->
+        <div class="hero-panel__cake-col">
+          <a href="#cakeStudioSection" class="hero-cake-link" aria-label="Go to Cake Studio">
+            <div class="hero-cake-stage" id="heroCakeStage" aria-hidden="true"></div>
+          </a>
+          <p class="hero-cake-hint" aria-hidden="true">Drag to spin · Click to design</p>
+        </div>
+      </section>
+
+      <!-- ===== SCALLOPED BOTTOM EDGE ===== -->
+      <div class="hero-piped-edge" aria-hidden="true"></div>
+    </header>
+  </div>
+
+  <main id="mainContent" class="container-xl py-5">
+    <!-- ==================== CAKE STUDIO ==================== -->
+    <!-- 3-Item Scallop Bubble Highlights -->
+    <section class="mt-5 reveal-on-scroll" aria-label="Bakery highlights">
+      <div class="bubble-cluster">
+        <div class="scallop-bubble scallop-bubble--terracotta">
+          <span class="scallop-bubble__badge">01</span>
+          <h2 class="scallop-bubble__title">3D Custom Studio</h2>
+          <p class="scallop-bubble__desc">Spin, slice &amp; layer your dream cake with instant PKR pricing.</p>
+        </div>
+        <div class="scallop-bubble scallop-bubble--plum">
+          <span class="scallop-bubble__badge">02</span>
+          <h2 class="scallop-bubble__title">F-7 Markaz Oven</h2>
+          <p class="scallop-bubble__desc">Small-batch sourdough, French butter pastries &amp; celebration cakes.</p>
+        </div>
+        <div class="scallop-bubble scallop-bubble--butter">
+          <span class="scallop-bubble__badge">03</span>
+          <h2 class="scallop-bubble__title">Sweet Rewards Club</h2>
+          <p class="scallop-bubble__desc">Earn points on every order for free croissants &amp; Islamabad delivery.</p>
+        </div>
+      </div>
+    </section>
+
+    <span id="studio"></span>
+    <section id="cakeStudioSection" class="reveal-on-scroll" aria-labelledby="studioHeading">
+      <div class="text-center mb-4">
+        <span class="sticker sticker--terracotta sticker--sm mb-2">3d cake studio</span>
+        <h2 id="studioHeading" class="display-headline display-headline--section">
+          Build Every <span class="text-terracotta">Layer &amp; Crumb</span>
+        </h2>
+        <p class="mx-auto mb-0 studio-intro" id="studioIntroNotice">Build your cake below and watch it change as you choose. All custom cakes (1, 2 or 3 tiers) need <strong>3 days' notice</strong> (5 days for gluten-free or sugar-free).</p>
+      </div>
+
+      <div class="row g-4 g-lg-5">
+        <!-- Left: the 3D cake -->
+        <div class="col-lg-6">
+          <div class="stage">
+            <div class="c3d" id="cake3d" tabindex="0" role="application"
+                 aria-label="Interactive 3D cake. Drag or use left and right arrows to turn it, up and down arrows to open the layers."></div>
+            <p class="stage__caption" id="cakeCaption"></p>
+            <p class="stage__hint">Drag to turn · Scroll over the cake to open its layers · Tap a layer to look inside</p>
+            <div class="stage__tools">
+              <button type="button" class="chip" id="tOpen" aria-pressed="false">Open layers</button>
+              <button type="button" class="chip" id="tCut" aria-pressed="false">Cut a slice</button>
+              <button type="button" class="chip" id="tReset">Reset view</button>
+            </div>
+            <label class="stage__label" for="tExplode">Separate the layers</label>
+            <input type="range" id="tExplode" class="stage__range" min="0" max="100" value="0">
+            <div class="layer-info" id="layerInfo" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Right: build steps -->
+        <div class="col-lg-6">
+          <div class="d-flex justify-content-between align-items-center gap-3">
+            <span class="sticker sticker--sm">build your cake</span>
+            <button class="surprise-btn" id="surprise" type="button">✻ Surprise me</button>
+          </div>
+
+          <h3 class="opt-title"><span class="opt-num">1</span>Shape</h3>
+          <div class="chip-row" id="optShape"></div>
+
+          <h3 class="opt-title"><span class="opt-num">2</span>Size</h3>
+          <div class="chip-row" id="optSize"></div>
+
+          <h3 class="opt-title"><span class="opt-num">3</span>Layers</h3>
+          <div class="chip-row" id="optLayers"></div>
+
+          <h3 class="opt-title"><label for="optSponge"><span class="opt-num">4</span>Sponge flavour</label></h3>
+          <select class="form-select crumb-select" id="optSponge"></select>
+          <p class="opt-help">Want different sponges? Tap a layer on the cake to change just that one.</p>
+
+          <h3 class="opt-title"><span class="opt-num">5</span>Filling</h3>
+          <div class="chip-row" id="optFilling"></div>
+
+          <h3 class="opt-title"><span class="opt-num">6</span>Finish</h3>
+          <div class="chip-row" id="optFinish"></div>
+
+          <h3 class="opt-title"><span class="opt-num">7</span>Frosting colour: <em class="opt-em" id="frostName"></em></h3>
+          <div class="swatch-row" id="optFrostRow">
+            <div class="swatch-row" id="optFrost"></div>
+            <label class="swatch-custom">
+              Custom
+              <input type="color" id="optFrostCustom" value="#FBEBD6" aria-label="Pick a custom frosting colour">
+            </label>
+          </div>
+
+          <h3 class="opt-title"><span class="opt-num">8</span>Toppings <small class="opt-small">(pick any)</small></h3>
+          <div class="chip-row" id="optTop"></div>
+
+          <h3 class="opt-title"><label for="optMsg"><span class="opt-num">9</span>Message on the cake</label></h3>
+          <div class="msg-wrap">
+            <input class="form-control crumb-input" id="optMsg" maxlength="24" placeholder="Happy birthday, Zara" aria-describedby="msgCount">
+            <span class="msg-wrap__count" id="msgCount">0/24</span>
+          </div>
+
+          <h3 class="opt-title"><span class="opt-num">10</span>Dietary <small class="opt-small">(optional)</small></h3>
+          <div class="chip-row" id="optDiet"></div>
+
+          <h3 class="opt-title"><label for="optDate"><span class="opt-num">11</span>Preferred Date <small class="opt-small">(3–5 days' notice)</small></label></h3>
+          <div id="dateChips" class="date-chips mb-2" role="group" aria-label="Preferred date"></div>
+          <input type="date" class="form-control crumb-input mt-2 d-none" id="optDate">
+          <p id="dateWarning" class="small fw-bold text-terracotta mt-2 mb-0 d-none" role="alert"></p>
+
+          <h3 class="opt-title"><label for="refDesignInput"><span class="opt-num">12</span>Reference design <small class="opt-small">(optional)</small></label></h3>
+          <div class="ref-upload">
+            <input type="file" id="refDesignInput" accept="image/*" class="d-none">
+            <button type="button" class="pill-btn pill-btn--sm pill-btn--ghost" id="refDesignBtn">Upload image</button>
+            <div id="refDesignPreview" class="ref-upload__preview d-none">
+              <img id="refDesignThumb" src="" alt="Reference cake design preview">
+              <button type="button" class="ref-upload__remove" id="refDesignRemove" aria-label="Remove reference image">&times;</button>
+            </div>
+            <p id="refDesignError" class="small fw-bold text-terracotta mt-2 mb-0 d-none" role="alert"></p>
+          </div>
+
+          <h3 class="opt-title"><label for="optNotes"><span class="opt-num">13</span>Anything else?</label></h3>
+          <textarea class="form-control crumb-input" id="optNotes" rows="3" placeholder="Theme, allergies, the colour of the party napkins…"></textarea>
+
+          <div class="price-panel mt-4" id="studioPricePanel" aria-live="polite">
+            <div class="price-panel__top">
+              <div>
+                <p class="price-panel__eyebrow">Your cake</p>
+                <div class="price-panel__price" id="cakePrice">Rs 0</div>
+                <div class="price-panel__meta"><span id="cakeLead"></span> · <span id="cakePoints"></span></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="pill-btn pill-btn--sm pill-btn--ghost" id="saveDesignBtn">Save design</button>
+                <button type="button" class="pill-btn pill-btn--sm pill-btn--terracotta" id="addToEstimateBtn">
+                  Add to estimate <span class="pill-btn__arrow" aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </div>
+            <details class="price-panel__details">
+              <summary>Price breakdown</summary>
+              <ul class="price-lines" id="priceLines"></ul>
+            </details>
+          </div>
+          <p id="afterAdd" class="studio-feedback d-none">Added. <a href="estimate.html">Open the estimator</a> to see delivery time and total, or keep designing.</p>
+          <p id="studioFeedback" class="studio-feedback d-none" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Designs Strip -->
+    <section class="mt-5" aria-labelledby="savedDesignsHeading">
+      <div class="mb-3">
+        <h2 id="savedDesignsHeading" class="display-headline display-headline--sub mb-0">My Saved Designs</h2>
+      </div>
+      <div class="saved-designs-strip" id="savedDesignsStrip"></div>
+    </section>
+
+    <!-- ==================== STORY SECTION (Reference Match) ==================== -->
+    <section class="story-section editorial-band editorial-band--terracotta mt-5 reveal-on-scroll" aria-labelledby="storyHeading">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-5">
+          <img src="../images/croissant.jpg" alt="Fresh butter croissants dusted with sugar in the Crumbery kitchen" class="rounded-4 w-100 object-fit-cover" style="max-height: 360px;" loading="lazy">
+        </div>
+        <div class="col-12 col-lg-7">
+          <span class="sticker sticker--sm mb-3">our islamabad kitchen</span>
+          <h2 id="storyHeading" class="display-headline display-headline--section text-cream mb-3">
+            We believe baking is about bringing people together with every slice we make.
+          </h2>
+          <p class="opacity-90 mb-4" style="max-width: 540px;">
+            From single-origin cocoa ganache to slow-fermented sourdough, everything at Crumbery is mixed, whipped, and baked in small batches right in F-7 Markaz.
+          </p>
+          <a href="rewards.html" class="pill-btn" style="background: var(--cream); color: var(--choco); border-color: var(--cream);">
+            Join Sweet Rewards <span class="pill-btn__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROMO CARDS ==================== -->
+    <section class="row g-4 mt-4 reveal-on-scroll" aria-label="Featured promotions">
+      <div class="col-12 col-md-6">
+        <div class="promo-card promo-card--butter h-100 d-flex flex-column justify-content-between">
+          <div>
+            <span class="sticker sticker--terracotta sticker--sm mb-2">member perk</span>
+            <h3 class="display-headline display-headline--sub mb-2">Up to 20% Off Every Bake</h3>
+            <p class="mb-3">Climb from Crumb to Crust to unlock priority slots and free Islamabad delivery.</p>
+          </div>
+          <div>
+            <a href="rewards.html" class="pill-btn pill-btn--sm">
+              Explore Tiers <span class="pill-btn__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="promo-card promo-card--plum h-100 d-flex flex-column justify-content-between">
+          <div>
+            <span class="sticker sticker--sm mb-2">instant quote</span>
+            <h3 class="display-headline display-headline--sub text-cream mb-2">Know Your Bill &amp; ETA</h3>
+            <p class="opacity-90 mb-3">Pick your Islamabad sector, see peak-hour travel times, and calculate your exact PKR total.</p>
+          </div>
+          <div>
+            <a href="estimate.html" class="pill-btn pill-btn--sm" style="background: var(--butter); color: var(--choco); border-color: var(--butter);">
+              Open Estimator <span class="pill-btn__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MARQUEE SHOWCASE ==================== -->
+    <section class="marquee-showcase my-5 reveal-on-scroll" aria-hidden="true">
+      <div class="marquee-band">
+        <div class="marquee-band__track">
+          <span class="marquee-band__text">FRESHLY BAKED IN ISLAMABAD &bull;</span>
+          <span class="marquee-band__text">FRESHLY BAKED IN ISLAMABAD &bull;</span>
+        </div>
+      </div>
+      <img src="../images/sourdough-boule.jpg" alt="" class="marquee-showcase__img" loading="lazy">
+    </section>
+
+    <!-- ==================== TESTIMONIAL & FAQ ==================== -->
+    <section class="row g-4 align-items-start mt-2">
+      <div class="col-12 col-lg-5">
+        <div class="testimonial-card">
+          <span class="sticker sticker--terracotta sticker--sm mb-2">customer love</span>
+          <div class="testimonial-card__stars mb-2" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote class="mb-3 fw-medium">
+            “The Lotus Biscoff drip cake looked identical to our 3D preview and arrived right on time in F-8. Easily the softest sponge in Islamabad.”
+          </blockquote>
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="fw-bold small">Ayesha K. &mdash; F-8/3, Islamabad</span>
+            <div class="testimonial-dots" aria-hidden="true">
+              <span class="testimonial-dot is-active"></span>
+              <span class="testimonial-dot"></span>
+              <span class="testimonial-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-7">
+        <span class="sticker sticker--sm mb-2">faq</span>
+        <h2 class="display-headline display-headline--sub mb-3">Frequently Asked Questions</h2>
+        <div class="accordion faq-accordion" id="studioFaq">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#studioFaq1">
+                How far in advance should I book a custom cake?
+              </button>
+            </h3>
+            <div id="studioFaq1" class="accordion-collapse collapse show" data-bs-parent="#studioFaq">
+              <div class="accordion-body" id="studioFaqNotice">
+                All custom cakes (1, 2 or 3 tiers) need 3 days' notice; gluten-free or sugar-free cakes require 5 days' notice.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#studioFaq2">
+                Do you deliver across Islamabad and Rawalpindi?
+              </button>
+            </h3>
+            <div id="studioFaq2" class="accordion-collapse collapse" data-bs-parent="#studioFaq">
+              <div class="accordion-body">
+                Yes! We deliver up to 25 km from F-7 Markaz, including Bahria Town, Gulberg Greens and Saddar.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile fixed bottom price bar (< 992px) -->
+  <div id="mobilePriceBar" class="mobile-price-bar d-lg-none" aria-live="polite">
+    <div>
+      <span class="mobile-price-bar__label">Your cake</span>
+      <span class="mobile-price-bar__price" id="mobileCakePrice">Rs 0</span>
+    </div>
+    <button type="button" class="pill-btn pill-btn--sm pill-btn--terracotta" id="mobileOrderBtn">Order</button>
+  </div>
+
+  <!-- Order Placed Modal -->
+  <div class="modal fade" id="orderConfirmModal" tabindex="-1" aria-labelledby="orderConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content order-modal">
+        <div class="modal-body text-center p-4">
+          <div class="order-tick-circle mx-auto mb-3" aria-hidden="true">
+            <svg class="order-tick-svg" width="44" height="44" viewBox="0 0 44 44" fill="none">
+              <path class="order-tick-svg__check" d="M11 23 L19 31 L33 14" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 id="orderConfirmModalLabel" class="display-headline display-headline--sub mb-2">Order placed!</h3>
+          <p class="fw-bold mb-1" id="confirmOrderSummary">#1043 · Rs 0</p>
+          <p class="small text-terracotta fw-bold mb-3 d-none" id="confirmRefNote">Reference image attached</p>
+          <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+            <a href="estimate.html" class="pill-btn pill-btn--sm pill-btn--terracotta">Open delivery estimate</a>
+            <button type="button" class="pill-btn pill-btn--sm pill-btn--ghost" data-bs-dismiss="modal">Design another cake</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooterSlot"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../js/layout.js"></script>
+  <script type="module" src="../js/studio.js"></script>
+  <script type="module">
+    // Lazy-load hero cake after first paint so headline/buttons appear first
+    requestAnimationFrame(() => setTimeout(() => import('../js/hero-cake.js'), 0));
+  </script>
+  <script type="module">
+    import { ORDER_RULES, CAKE } from '../js/config.js';
+    import { cakePrice } from '../js/cake/pricing.js';
+
+    // "From Rs X": price the cheapest possible cake using the real Studio options
+    const fromEl = document.getElementById('heroFromPrice');
+    if (fromEl) {
+      const cheapest = (list) => list.reduce((a, b) => (b.price < a.price ? b : a));
+      const baseSponge = cheapest(CAKE.sponges).id;
+      const baseState = {
+        shape: cheapest(CAKE.shapes).id,
+        size: cheapest(CAKE.sizes).id,
+        layers: Math.min(...CAKE.layers),
+        sponges: [baseSponge, baseSponge, baseSponge, baseSponge],
+        filling: cheapest(CAKE.fillings).id,
+        finish: cheapest(CAKE.finishes).id,
+        frosting: CAKE.frostings[0].color,
+        toppings: [],
+        msg: '',
+        dietary: [],
+      };
+      const { total } = cakePrice(baseState);
+      fromEl.textContent = `From Rs ${total.toLocaleString('en-PK')}`;
+    }
+    const egglessEl = document.getElementById('heroEgglessSticker');
+    if (egglessEl && CAKE.dietary.some((d) => d.id === 'eggless')) {
+      egglessEl.classList.remove('d-none');
+    }
+
+    const introNotice = document.getElementById('studioIntroNotice');
+    if (introNotice) {
+      introNotice.textContent = `Build your cake below and watch it change as you choose. ${ORDER_RULES.customCakeLabel}; ${ORDER_RULES.specialDietLabel.toLowerCase()}.`;
+    }
+    const faqNotice = document.getElementById('studioFaqNotice');
+    if (faqNotice) {
+      faqNotice.textContent = `${ORDER_RULES.customCakeLabel}; ${ORDER_RULES.specialDietLabel.toLowerCase()}.`;
+    }
+
+    (function () {
+      const dateInput = document.getElementById('optDate');
+      const dateChipsEl = document.getElementById('dateChips');
+      const warnEl = document.getElementById('dateWarning');
+      const addBtn = document.getElementById('addToEstimateBtn');
+      const modalEl = document.getElementById('orderConfirmModal');
+      const summaryEl = document.getElementById('confirmOrderSummary');
+      const refNoteEl = document.getElementById('confirmRefNote');
+      if (!dateInput || !warnEl || !addBtn) return;
+
+      const getRequiredDays = () => {
+        // Check every selected diet option, not just the first (e.g. Eggless + Sugar-free)
+        const dietActive = document.querySelectorAll('#optDiet .is-selected, #optDiet [aria-pressed="true"]');
+        const dietText = [...dietActive].map((el) => el.textContent).join(' ').toLowerCase();
+        if (dietText.includes('gluten') || dietText.includes('sugar')) return ORDER_RULES.specialDietNoticeDays;
+        return ORDER_RULES.customCakeNoticeDays;
+      };
+
+      const renderDateChips = () => {
+        if (!dateChipsEl) return;
+        const reqDays = getRequiredDays();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const minDate = new Date(today);
+        minDate.setDate(minDate.getDate() + reqDays);
+
+        const chips = [];
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(today);
+          d.setDate(d.getDate() + i);
+          // Local date, not toISOString(): UTC would shift the day back in Pakistan (UTC+5).
+          const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const label = d.toLocaleDateString('en-PK', { weekday: 'short', day: 'numeric' });
+          const disabled = d < minDate;
+          const active = !disabled && dateInput.value === iso;
+          chips.push(`<button type="button" class="date-chip${active ? ' is-selected' : ''}${disabled ? ' is-disabled' : ''}" data-date="${iso}" ${disabled ? 'disabled aria-disabled="true"' : ''}>${label}</button>`);
+        }
+        chips.push(`<button type="button" class="date-chip date-chip--more" id="moreDatesBtn">More dates</button>`);
+        dateChipsEl.innerHTML = chips.join('');
+
+        dateChipsEl.querySelectorAll('.date-chip[data-date]:not(:disabled)').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            dateInput.value = btn.dataset.date;
+            dateInput.classList.add('d-none');
+            renderDateChips();
+            validateDate();
+          });
+        });
+        document.getElementById('moreDatesBtn')?.addEventListener('click', () => {
+          dateInput.classList.remove('d-none');
+          if (typeof dateInput.showPicker === 'function') {
+            try { dateInput.showPicker(); } catch { dateInput.focus(); }
+          } else {
+            dateInput.focus();
+          }
+        });
+      };
+
+      const validateDate = () => {
+        if (!dateInput.value) {
+          warnEl.classList.add('d-none');
+          addBtn.disabled = false;
+          return true;
+        }
+        const reqDays = getRequiredDays();
+        const minDate = new Date();
+        minDate.setHours(0, 0, 0, 0);
+        minDate.setDate(minDate.getDate() + reqDays);
+        const picked = new Date(dateInput.value + 'T00:00:00');
+        if (picked < minDate) {
+          const minStr = minDate.toLocaleDateString('en-PK', { month: 'short', day: 'numeric', year: 'numeric' });
+          warnEl.textContent = reqDays === ORDER_RULES.specialDietNoticeDays
+            ? `${ORDER_RULES.specialDietLabel} — pick ${minStr} or later.`
+            : `${ORDER_RULES.customCakeLabel} — pick ${minStr} or later.`;
+          warnEl.classList.remove('d-none');
+          addBtn.disabled = true;
+          return false;
+        }
+        warnEl.classList.add('d-none');
+        addBtn.disabled = false;
+        return true;
+      };
+
+      renderDateChips();
+      dateInput.addEventListener('change', () => { renderDateChips(); validateDate(); });
+      document.getElementById('optLayers')?.addEventListener('click', () => setTimeout(() => { renderDateChips(); validateDate(); }, 50));
+      document.getElementById('optDiet')?.addEventListener('click', () => setTimeout(() => { renderDateChips(); validateDate(); }, 50));
+
+      // Reference design upload (in-memory only, max 5MB, images only)
+      let refImageUrl = null;
+      const refInput = document.getElementById('refDesignInput');
+      const refBtn = document.getElementById('refDesignBtn');
+      const refPreview = document.getElementById('refDesignPreview');
+      const refThumb = document.getElementById('refDesignThumb');
+      const refRemove = document.getElementById('refDesignRemove');
+      const refError = document.getElementById('refDesignError');
+
+      refBtn?.addEventListener('click', () => refInput?.click());
+      refInput?.addEventListener('change', () => {
+        const file = refInput.files?.[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+          if (refError) { refError.textContent = 'Please choose an image file (JPG, PNG, WebP).'; refError.classList.remove('d-none'); }
+          refInput.value = '';
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+          if (refError) { refError.textContent = 'Image is larger than 5 MB. Please pick a smaller photo.'; refError.classList.remove('d-none'); }
+          refInput.value = '';
+          return;
+        }
+        refError?.classList.add('d-none');
+        if (refImageUrl) URL.revokeObjectURL(refImageUrl);
+        refImageUrl = URL.createObjectURL(file);
+        if (refThumb) refThumb.src = refImageUrl;
+        refPreview?.classList.remove('d-none');
+      });
+      refRemove?.addEventListener('click', () => {
+        if (refImageUrl) URL.revokeObjectURL(refImageUrl);
+        refImageUrl = null;
+        if (refInput) refInput.value = '';
+        if (refThumb) refThumb.src = '';
+        refPreview?.classList.add('d-none');
+        refError?.classList.add('d-none');
+      });
+
+      // Mobile fixed bottom price bar (< 992px)
+      const mobileBar = document.getElementById('mobilePriceBar');
+      const mobilePrice = document.getElementById('mobileCakePrice');
+      const mobileOrderBtn = document.getElementById('mobileOrderBtn');
+      const realPrice = document.getElementById('cakePrice');
+      const realPanel = document.getElementById('studioPricePanel');
+      if (realPrice && mobilePrice) {
+        mobilePrice.textContent = realPrice.textContent;
+        new MutationObserver(() => {
+          mobilePrice.textContent = realPrice.textContent;
+        }).observe(realPrice, { childList: true, characterData: true, subtree: true });
+      }
+      mobileOrderBtn?.addEventListener('click', () => addBtn.click());
+      if (realPanel && mobileBar && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          const visible = entries[0]?.isIntersecting;
+          mobileBar.classList.toggle('is-hidden', Boolean(visible));
+        }, { threshold: 0.1 }).observe(realPanel);
+      }
+
+      addBtn.addEventListener('click', () => {
+        if (!validateDate()) return;
+        const orderId = '#' + (1043 + Math.floor(Math.random() * 90));
+        const priceText = document.getElementById('cakePrice')?.textContent || 'Rs 0';
+        const layersText = document.querySelector('#optLayers .is-selected, #optLayers [aria-pressed="true"]')?.textContent?.trim() || '1';
+        const dateText = dateInput.value
+          ? new Date(dateInput.value + 'T00:00:00').toLocaleDateString('en-PK', { weekday: 'short', day: 'numeric', month: 'short' })
+          : 'Earliest available';
+        const layerCount = parseInt(layersText, 10) || 1;
+        if (summaryEl) summaryEl.textContent = `${orderId} · ${dateText} · ${layerCount} layer${layerCount === 1 ? '' : 's'} · ${priceText}`;
+        if (refNoteEl) refNoteEl.classList.toggle('d-none', !refImageUrl);
+        if (modalEl && window.bootstrap?.Modal) {
+          window.bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

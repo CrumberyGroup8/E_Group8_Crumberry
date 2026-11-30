@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Crumbery site footer, the same on every page (js/site-footer.js).
+   The design from rewards.html: chocolate stripes with a piped top edge,
+   newsletter sign-up, three columns and a bottom bar. Self-contained, so it
+   looks the same with or without Bootstrap. Uses the tokens in tokens.css.
+   ========================================================================== */
+.cb-footer {
+  position: relative;
+  margin-top: 2.5rem;
+  padding: 3rem 1.5rem 2rem;
+  background-color: var(--choco);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--choco) 0,
+    var(--choco) 24px,
+    var(--choco-stripe) 24px,
+    var(--choco-stripe) 48px
+  );
+  /* Square corners: the piped edge below is the top, and rounded corners
+     would leave cream gaps under its ends */
+  border-radius: 0;
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* Piped icing edge along the top */
+.cb-footer::before {
+  content: '';
+  position: absolute;
+  top: -17px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='18' viewBox='0 0 28 18'%3E%3Cpath d='M0 18 L0 8 Q14 0 28 8 L28 18 Z' fill='%232D1810'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 28px 18px;
+  pointer-events: none;
+}
+
+.cb-footer *,
+.cb-footer *::before,
+.cb-footer *::after {
+  box-sizing: border-box;
+}
+
+/* Same column as the rest of the page (container-xl) */
+.cb-footer__inner {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 0.75rem;
+}
+
+@media (min-width: 1200px) {
+  .cb-footer__inner { max-width: 1140px; }
+}
+
+@media (min-width: 1400px) {
+  .cb-footer__inner { max-width: 1320px; }
+}
+
+.cb-footer a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.cb-footer a:hover {
+  color: var(--butter);
+}
+
+/* Page stylesheets set their own p/h/li styles; the footer ignores them */
+.cb-footer p,
+.cb-footer ul,
+.cb-footer li,
+.cb-footer h2,
+.cb-footer h3 {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  line-height: 1.5;
+  max-width: none;
+}
+
+.cb-footer h3 {
+  line-height: 1.2;
+}
+
+/* Sign-up */
+.cb-footer__signup {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.cb-footer__sticker {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.24rem 0.65rem;
+  border: 1px solid rgba(252, 235, 216, 0.25);
+  border-radius: var(--radius-pill);
+  background-color: var(--plum);
+  color: var(--butter);
+  font-family: var(--font-sticker);
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1.05;
+  transform: rotate(-7deg);
+  box-shadow: 0 4px 10px rgba(59, 35, 20, 0.12);
+  user-select: none;
+}
+
+.cb-footer .cb-footer__title {
+  margin-bottom: 1rem !important;
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 75, 'opsz' 72;
+  font-weight: 800;
+  font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.cb-footer__newsletter {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0.3rem 0.35rem 0.3rem 1rem;
+  background-color: rgba(252, 235, 216, 0.12);
+  border: 1px solid rgba(252, 235, 216, 0.25);
+  border-radius: var(--radius-pill);
+}
+
+.cb-footer__newsletter input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--cream);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.cb-footer__newsletter input::placeholder {
+  color: rgba(252, 235, 216, 0.65);
+}
+
+.cb-footer__newsletter input:focus {
+  outline: none;
+}
+
+.cb-footer__newsletter:focus-within {
+  border-color: rgba(252, 235, 216, 0.55);
+}
+
+.cb-footer__join {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem;
+  border: 2px solid var(--terracotta);
+  border-radius: var(--radius-pill);
+  background-color: var(--terracotta);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-snappy, ease), background-color 0.2s ease;
+}
+
+.cb-footer__join:hover,
+.cb-footer__join:focus-visible {
+  transform: translateY(-2px);
+  background-color: var(--plum);
+  border-color: var(--plum);
+}
+
+.cb-footer__arrow {
+  display: inline-block;
+  transition: transform 0.2s var(--ease-snappy, ease);
+}
+
+.cb-footer__join:hover .cb-footer__arrow {
+  transform: translateX(4px);
+}
+
+.cb-footer__feedback {
+  min-height: 1.3em;
+  margin-top: 0.5rem !important;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.cb-footer__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Three columns */
+.cb-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(252, 235, 216, 0.25);
+}
+
+.cb-footer__wordmark {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-logo);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: lowercase;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+}
+
+.cb-footer__muted {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.cb-footer__heading {
+  margin-bottom: 1rem !important;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: normal;
+  color: var(--cream);
+  opacity: 0.75;
+}
+
+.cb-footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.cb-footer__social {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.cb-footer .cb-footer__circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--cream);
+  color: var(--choco);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.cb-footer .cb-footer__circle:hover {
+  transform: translateY(-2px);
+  background-color: var(--butter);
+  color: var(--choco);
+}
+
+/* Bottom bar */
+.cb-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(252, 235, 216, 0.1);
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.cb-footer__bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (max-width: 767.98px) {
+  .cb-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cb-footer__grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}

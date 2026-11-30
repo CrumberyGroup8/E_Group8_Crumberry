@@ -43,7 +43,7 @@ const BAKERY_PRODUCTS = [
     image: "../images/chocolate-cake.jpg",
     alt: "Homemade dark Chocolate Cake frosted with glossy ganache",
     description: "Moist homemade cocoa sponge finished with silky dark chocolate fudge ganache.",
-    showOnMenu: false,
+    showOnMenu: true,
     showOnCakes: true,
     showOnBreads: false
   },
@@ -203,15 +203,61 @@ const BAKERY_PRODUCTS = [
   },
   {
     id: "croissant",
-    name: "Croissant",
-    category: "treats",
+    name: "Cultured Butter Croissant",
+    category: "pastries",
     categoryLabel: "Pastry",
-    price: 300,
+    price: 450,
     allergens: ["Wheat", "Milk", "Eggs"],
-    image: "../images/croissant.jpg",
-    alt: "Flaky golden-brown freshly baked butter Croissant",
-    description: "Flaky, layered French-style pastry baked with pure cultured butter.",
-    showOnMenu: true,
+    image: "../images/cultured-butter-croissant.jpg",
+    alt: "Flaky golden-brown cultured butter croissant on a cream ceramic plate",
+    description: "Three-day cold-fermented dough laminated with cultured butter for shattering layers.",
+    showOnMenu: false,
+    showOnPastries: true,
+    showOnCakes: false,
+    showOnBreads: false
+  },
+  {
+    id: "cardamom-knot",
+    name: "Swedish Cardamom Knot",
+    category: "pastries",
+    categoryLabel: "Pastry",
+    price: 480,
+    allergens: ["Wheat", "Milk", "Eggs"],
+    image: "../images/cardamom-knot.jpg",
+    alt: "Braided Swedish cardamom knot buns glazed with syrup and pearl sugar on stoneware",
+    description: "Soft brioche braided around brown butter and freshly crushed green cardamom, finished with pearl sugar.",
+    showOnMenu: false,
+    showOnPastries: true,
+    showOnCakes: false,
+    showOnBreads: false
+  },
+  {
+    id: "honey-fig-galette",
+    name: "Honey Fig & Almond Galette",
+    category: "pastries",
+    categoryLabel: "Pastry",
+    price: 650,
+    allergens: ["Wheat", "Milk", "Eggs", "Tree Nuts"],
+    image: "../images/honey-fig-galette.jpg",
+    alt: "Rustic honey fig and toasted almond frangipane galette tart with caramelised flaky crust",
+    description: "Free-form spelt pastry with roasted almond frangipane, sliced figs, thyme and raw honey. Limited daily bake.",
+    showOnMenu: false,
+    showOnPastries: true,
+    showOnCakes: false,
+    showOnBreads: false
+  },
+  {
+    id: "kouign-amann",
+    name: "Salted Brown-Butter Kouign-Amann",
+    category: "pastries",
+    categoryLabel: "Pastry",
+    price: 550,
+    allergens: ["Wheat", "Milk"],
+    image: "../images/kouign-amann.jpg",
+    alt: "Caramelised brown-butter kouign-amann pastry with crisp amber sugar crust",
+    description: "Breton laminated pastry folded with flaky sea salt and cane sugar, baked until the base crackles like toffee.",
+    showOnMenu: false,
+    showOnPastries: true,
     showOnCakes: false,
     showOnBreads: false
   }
@@ -258,3 +304,6 @@ const INITIAL_REVIEWS = [
 function formatPrice(amount) {
   return "Rs " + Number(amount).toLocaleString("en-PK");
 }
+
+// Also expose the catalog on window so ES modules (js/data/menu.js) can read it.
+window.BAKERY_PRODUCTS = BAKERY_PRODUCTS;

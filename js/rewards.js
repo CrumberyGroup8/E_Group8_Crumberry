@@ -28,6 +28,9 @@ const formatDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'nu
 
 function renderHero(member, tier) {
   $('#heroTierBadge').textContent = tier.name;
+  // Same tier rate the estimator, cart and checkout take off the order
+  const discountEl = $('#bannerDiscount');
+  if (discountEl) discountEl.textContent = `${Math.round(tier.discountRate * 100)}%`;
   $('#heroMemberGreeting').textContent = member.name;
   $('#heroLifetime').textContent = `Lifetime: ${fmt(member.lifetime)} pts`;
 
