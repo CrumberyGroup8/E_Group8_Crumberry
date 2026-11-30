@@ -5,7 +5,7 @@
  * pages already used). Each entry describes itself so any page can show it,
  * even if the product comes from another page's catalogue:
  *   { id, name, price, image, qty }
- * `image` is stored relative to the site root (e.g. "assets/images/croissant.jpg");
+ * `image` is stored relative to the site root (e.g. "images/croissant.jpg");
  * use CrumberyCart.img() to get the right path for the current page.
  *
  * Every write fires a "crumbery:cart" event on window so headers and drawers
@@ -15,7 +15,7 @@ window.CrumberyCart = (function () {
   const KEY = 'crumbery_cart';
   const inPages = /\/pages\//.test(window.location.pathname);
 
-  // Photos moved from images/ and assets/ into assets/images/; carts saved
+  // Photos now live in images/ (earlier: assets/images/, assets/, images/); carts saved
   // before the move still hold the old paths, so they are mapped here.
   const RENAMED = {
     'imagescardamom-knot.jpg.jpg': 'cardamom-knot.jpg',
@@ -27,8 +27,8 @@ window.CrumberyCart = (function () {
 
   function rootPath(path) {
     const root = String(path || '').replace(/^(\.\.\/)+/, '').replace(/^\.\//, '');
-    const old = root.match(/^(?:images|assets)\/([^/]+)$/);
-    if (old) return 'assets/images/' + (RENAMED[old[1]] || old[1]);
+    const old = root.match(/^(?:assets\/images|images|assets)\/([^/]+)$/);
+    if (old) return 'images/' + (RENAMED[old[1]] || old[1]);
     return root;
   }
 

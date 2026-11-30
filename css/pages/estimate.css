@@ -76,6 +76,45 @@
   border: 1.5px solid rgba(59, 35, 20, 0.1);
 }
 
+/* Category filter: every category on one line. Smaller badges and labels;
+   on narrow phones the row scrolls sideways instead of wrapping. */
+.est-filter-strip {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding: 0.6rem 0.75rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.est-filter-strip .flower-badge-btn {
+  flex: 1 0 auto;
+  min-width: 0;
+  gap: 0.3rem;
+  padding: 0.2rem 0.15rem;
+}
+
+.est-filter-strip .flower-badge--sm {
+  width: 42px;
+  height: 42px;
+}
+
+.est-filter-strip .flower-badge--sm svg {
+  width: 18px;
+  height: 18px;
+}
+
+.est-filter-strip .flower-badge--sm.small {
+  font-size: 0.68rem;
+}
+
+.est-filter-strip .flower-badge-btn__label {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
 /* Search & Sort Inputs */
 .est-search-wrap {
   position: relative;
@@ -544,6 +583,58 @@
   margin: 0 0 0.75rem;
   padding-bottom: 0.45rem;
   border-bottom: 1.5px dashed rgba(59, 35, 20, 0.18);
+}
+
+/* Collapsible category groups (<details>/<summary>) */
+.cafe-menu__group--collapsible > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  border-radius: 10px;
+}
+
+.cafe-menu__group--collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+.cafe-menu__group--collapsible > summary:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+.cafe-menu__group--collapsible:not([open]) > summary {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.cafe-menu__count {
+  font-family: var(--font-body, inherit);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(59, 35, 20, 0.08);
+  color: var(--choco);
+}
+
+.cafe-menu__chevron {
+  margin-left: auto;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform 0.2s ease;
+}
+
+.cafe-menu__group--collapsible:not([open]) .cafe-menu__chevron {
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cafe-menu__chevron { transition: none; }
 }
 
 .cafe-menu__heading-icon {

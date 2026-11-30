@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Shop toolbar: the same search, filter and sort controls on every shop page
+   (Menu, Cakes, Breads, Traditional Sweets, World of Desserts, Gluten-Free).
+
+   [ search field ................ ]  ( filter-icon ▾ | sort-icon Featured ▾ )
+
+   - The search field looks like every other form field on the site
+     (cream pill, thin choco border, terracotta focus glow).
+   - Filter and Sort sit in a pill group styled like the section switcher
+     (All Menu / Cakes / Breads), and each opens a cream dropdown.
+   js/shop-toolbar.js builds the dropdowns from the page's existing chips
+   (.shop-chips) and sort <select>, so each page's own filtering code still runs.
+   Loaded after css/theme.css so it wins over older page styles.
+   ========================================================================== */
+
+/* .shop-results / .shop-toolbar: theme.css paints ".collection-header + div" and
+   ".results-bar" tan on the dessert pages; these rows have no band anywhere */
+.shop-toolbar,
+.results-bar.shop-results {
+  background: none !important;
+  border-radius: 0 !important;
+}
+
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0.6rem;
+}
+
+/* ---------- Search: same look as the site's form fields ---------- */
+.shop-toolbar .shop-search {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 520px;
+  margin: 0;
+}
+
+.shop-toolbar .shop-search__icon {
+  position: absolute;
+  left: 0.95rem;
+  z-index: 1;
+  width: 15px;
+  height: 15px;
+  color: var(--choco, #3b2314);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* !important: css/theme.css styles every form input with !important */
+.shop-toolbar .shop-search input[type="search"] {
+  width: 100%;
+  height: 2.5rem;
+  margin: 0;
+  padding: 0 2.3rem 0 2.4rem !important;
+  font-family: var(--font-body, inherit);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--choco, #3b2314) !important;
+  background-color: var(--cream, #fcebd8) !important;
+  border: 1.5px solid rgba(59, 35, 20, 0.2) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shop-toolbar .shop-search input[type="search"]::placeholder {
+  color: rgba(59, 35, 20, 0.5);
+}
+
+.shop-toolbar .shop-search input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.shop-toolbar .shop-search input[type="search"]:focus {
+  background-color: var(--cb-field-focus, #fff8ee) !important;
+  border-color: var(--terracotta, #c9503a) !important;
+  box-shadow: var(--cb-focus-glow, 0 0 0 3px rgba(201, 80, 58, 0.18)) !important;
+}
+
+.shop-toolbar .shop-search__clear {
+  position: absolute;
+  right: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--choco, #3b2314);
+  background: rgba(59, 35, 20, 0.08);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.shop-toolbar .shop-search__clear[hidden],
+.shop-toolbar .shop-search__clear.d-none {
+  display: none;
+}
+
+/* ---------- Filter + Sort: a pill group like the section switcher ---------- */
+.shop-toolbar .shop-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+  padding: 0.25rem;
+  background-color: var(--cream, #fcebd8);
+  border: 1.5px solid rgba(59, 35, 20, 0.15);
+  border-radius: 999px;
+}
+
+.shop-dd {
+  position: relative;
+}
+
+.shop-dd__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2rem;
+  padding: 0 0.8rem;
+  font-family: var(--font-body, inherit);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--choco, #3b2314);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.shop-dd__btn:hover {
+  background-color: rgba(59, 35, 20, 0.06);
+}
+
+.shop-dd__btn[aria-expanded="true"],
+.shop-dd__btn.is-set {
+  color: var(--cream, #fcebd8);
+  background-color: var(--choco, #3b2314);
+}
+
+.shop-dd__btn:focus-visible,
+.shop-dd__option:focus-visible {
+  outline: 2px solid var(--terracotta, #c9503a);
+  outline-offset: 2px;
+}
+
+.shop-dd__btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.shop-dd__btn .shop-dd__chevron {
+  width: 10px;
+  height: 10px;
+  opacity: 0.75;
+}
+
+/* Little terracotta dot on the filter icon while a filter is on */
+.shop-dd__dot {
+  width: 7px;
+  height: 7px;
+  margin-left: -0.15rem;
+  border-radius: 50%;
+  background-color: var(--terracotta, #c9503a);
+}
+
+.shop-dd__dot[hidden] {
+  display: none;
+}
+
+/* ---------- Dropdown panel ---------- */
+.shop-dd__panel {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: -0.3rem;
+  z-index: 40;
+  min-width: 13rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.4rem;
+  background-color: var(--cream, #fcebd8);
+  border: 1.5px solid rgba(59, 35, 20, 0.15);
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(59, 35, 20, 0.16);
+}
+
+.shop-dd__panel[hidden] {
+  display: none;
+}
+
+.shop-dd__title {
+  margin: 0.2rem 0.6rem 0.35rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(59, 35, 20, 0.55);
+}
+
+/* Options: the page's own filter chips, or the sort choices, shown as small rows */
+.shop-dd__panel .shop-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.shop-dd__panel .shop-chip,
+.shop-dd__option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: auto;
+  min-height: 2rem;
+  padding: 0.4rem 0.75rem;
+  font-family: var(--font-body, inherit);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--choco, #3b2314);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Older dessert-page styles give .filter-pill a border and fill; options here have neither */
+.shop-dd__panel .shop-chip.filter-pill,
+.shop-dd__panel .shop-chip.bc-filter-chip {
+  border: 0 !important;
+  background: transparent;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.shop-dd__panel .shop-chip:hover,
+.shop-dd__option:hover {
+  background-color: rgba(59, 35, 20, 0.07);
+}
+
+.shop-dd__panel .shop-chip.is-active,
+.shop-dd__panel .shop-chip.active,
+.shop-dd__option[aria-checked="true"] {
+  color: var(--cream, #fcebd8) !important;
+  background-color: var(--choco, #3b2314) !important;
+}
+
+/* The real <select> stays in the page for the sort code to read; only the dropdown shows */
+.shop-toolbar.is-enhanced .shop-sort {
+  display: none;
+}
+
+/* Before the script runs (or without JS) the chips and select still work in a row */
+.shop-toolbar:not(.is-enhanced) .shop-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+/* ---------- "Showing N …" line ---------- */
+.shop-results {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0 0.35rem;
+  background: none;
+  border: 0;
+}
+
+.shop-results .shop-results__count {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--choco, #3b2314);
+}
+
+.shop-results .price-tip {
+  margin: 0;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 575.98px) {
+  .shop-toolbar .shop-search {
+    max-width: none;
+  }
+
+  .shop-dd__btn .shop-dd__label {
+    display: none; /* icons only, to leave room for the search field */
+  }
+}

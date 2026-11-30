@@ -34,6 +34,7 @@
     searchInput: document.getElementById("dessert-search"),
     searchForm: document.getElementById("nav-search-form"),
     searchClear: document.getElementById("search-clear"),
+    sortSelect: document.getElementById("dessert-sort"),
     filterPills: document.querySelectorAll(".filter-pill"),
     resetPricesBtn: document.getElementById("reset-prices-btn"),
     clearFiltersBtn: document.getElementById("clear-filters-btn"),
@@ -106,8 +107,11 @@
   function getFilteredDesserts() {
     const query = state.searchQuery.trim().toLowerCase();
 
-    return pageDesserts.filter((dessert) => {
-      if (pageMode === "world") {
+    const filtered = pageDesserts.filter((dessert) => {
+      // "cat:<category>" chips (gluten-free page) filter by the dessert's category
+      if (state.activeFilter.startsWith("cat:")) {
+        if (dessert.category !== state.activeFilter.slice(4)) return false;
+      } else if (pageMode === "world") {
         if (state.activeFilter !== "all" && dessert.continent !== state.activeFilter) {
           return false;
         }
@@ -121,6 +125,13 @@
       const haystack = `${dessert.name} ${dessert.description} ${dessert.category} ${dessert.continent || ""} ${dessert.dietary}`.toLowerCase();
       return haystack.includes(query);
     });
+
+    // Same sort options as the Menu, Cakes and Breads pages
+    const mode = els.sortSelect ? els.sortSelect.value : "default";
+    if (mode === "price-asc") return [...filtered].sort((a, b) => getPrice(a) - getPrice(b));
+    if (mode === "price-desc") return [...filtered].sort((a, b) => getPrice(b) - getPrice(a));
+    if (mode === "name-asc") return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+    return filtered;
   }
 
   function createDessertCard(dessert) {
@@ -495,6 +506,8 @@
   }
 
   function bindEvents() {
+    if (els.sortSelect) els.sortSelect.addEventListener("change", renderDesserts);
+
     // Search
     if (els.searchInput) {
       els.searchInput.addEventListener("input", (event) => {

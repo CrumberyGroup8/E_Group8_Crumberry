@@ -10,12 +10,13 @@
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
   <!-- Crumbery shared theme: fonts, tokens, then the bridge (keep these last) -->
   <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=DM+Sans:wght@400;500;700&family=Gluten:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/shop-toolbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
 </head>
 <body data-page="traditional">
   <a class="skip-link" href="#collection">Skip to Traditional Sweets</a>
@@ -24,11 +25,11 @@
   <div class="cb-header-wrap" id="top">
     <header class="cb-header">
       <nav class="site-nav" aria-label="Main navigation">
-        <div class="cb-only-desktop"><ul class="site-nav__group site-nav__group--left"><li><a class="site-nav__link" href="index.html">Home</a></li><li><a class="site-nav__link" href="pages/menu.html">Menu</a></li><li><a class="site-nav__link" href="traditional-sweets.html" data-nav="home" aria-current="page">Desserts</a></li><li><a class="site-nav__link" href="studio.html">Cake Studio</a></li></ul></div>
         <div class="cb-only-mobile"><button class="nav-hamburger" type="button" data-cb-drawer-open aria-controls="cbDrawer" aria-expanded="false">Menu</button></div>
-        <a href="index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
-        <div class="cb-only-desktop"><ul class="site-nav__group site-nav__group--right"><li><a class="site-nav__link" href="rewards.html">Rewards</a></li><li><a class="site-nav__link" href="estimate.html">Delivery</a></li><li><a class="site-nav__link" href="pages/about.html">About</a></li><li><a class="site-nav__cart" href="pages/cart.html">Cart</a></li></ul></div>
-        <div class="cb-only-mobile cb-text-end"><a class="site-nav__cart" href="pages/cart.html">Cart</a></div>
+        <a href="../index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
+        <div class="cb-only-desktop site-nav__utils"><a class="site-nav__account site-nav__account--icon" href="account.html" aria-label="Sign in" title="Sign in or create an account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></a></div>
+        <div class="cb-only-mobile cb-text-end"><a class="site-nav__cart" href="cart.html">Cart</a></div>
+        <div class="cb-only-desktop site-nav__links"><ul class="site-nav__group site-nav__group--main"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="traditional-sweets.html" data-nav="home" aria-current="page">Desserts</a></li><li><a class="site-nav__link" href="studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="rewards.html">Rewards</a></li><li><a class="site-nav__link" href="estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li class="site-nav__cart-item"><a class="site-nav__cart" href="cart.html">Cart</a></li></ul></div>
       </nav>
     </header>
   </div>
@@ -39,7 +40,7 @@
         <span class="wordmark" id="cbDrawerTitle">crumbery</span>
         <button type="button" class="cb-drawer__close" data-cb-drawer-close aria-label="Close navigation">&times;</button>
       </div>
-      <ul class="cb-drawer__links"><li><a class="site-nav__link" href="index.html">Home</a></li><li><a class="site-nav__link" href="pages/menu.html">Menu</a></li><li><a class="site-nav__link" href="traditional-sweets.html" data-nav="home" aria-current="page">Desserts</a></li><li><a class="site-nav__link" href="studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="rewards.html">Rewards</a></li><li><a class="site-nav__link" href="estimate.html">Delivery</a></li><li><a class="site-nav__link" href="pages/about.html">About</a></li><li><a class="site-nav__link" href="pages/cart.html">Cart</a></li></ul>
+      <ul class="cb-drawer__links"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="traditional-sweets.html" data-nav="home" aria-current="page">Desserts</a></li><li><a class="site-nav__link" href="studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="rewards.html">Rewards</a></li><li><a class="site-nav__link" href="estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li><a class="site-nav__link site-nav__account" href="account.html">Sign in</a></li><li><a class="site-nav__link" href="cart.html">Cart</a></li></ul>
       <div class="cb-drawer__foot">
         <div>Contact: <strong>+92 51 265 4321</strong></div>
         <div>hello@crumbery.pk</div>
@@ -87,32 +88,7 @@
         <p class="cb-pagebar__note">Freshly handcrafted daily in small batches &middot; Authentic saffron, pure ghee &amp; cardamom</p>
         <nav class="cb-pagebar__sections" aria-label="Section pages"><a href="traditional-sweets.html" data-nav="home" aria-current="page">Traditional Sweets</a><a href="world-of-desserts.html">World of Desserts</a><a href="gluten-free-desserts.html">Gluten-Free</a></nav>
         <div class="cb-pagebar__actions">
-            <!-- Search Form -->
-            <form class="search-box" id="nav-search-form" role="search" aria-label="Search desserts">
-              <label for="dessert-search" class="sr-only">Search traditional sweets</label>
-              <span class="search-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="11" cy="11" r="7" />
-                  <path d="M20 20L16.2 16.2" stroke-linecap="round" />
-                </svg>
-              </span>
-              <input
-                type="search"
-                id="dessert-search"
-                name="search"
-                placeholder="Search sweets..."
-                autocomplete="off"
-              />
-              <button
-                type="button"
-                class="search-clear"
-                id="search-clear"
-                aria-label="Clear search"
-                hidden
-              >
-                &times;
-              </button>
-            </form>
+
   
             <!-- Cart Trigger -->
             <button
@@ -144,23 +120,34 @@
             <h2 id="collection-heading" class="section-title">Traditional Sweets Collection</h2>
           </div>
 
-          <div class="collection-controls">
-            <div class="filter-pills" role="group" aria-label="Filter desserts">
-              <button type="button" class="filter-pill is-active" data-filter="all">
-                All Sweets (<span id="count-all">10</span>)
-              </button>
-              <button type="button" class="filter-pill" data-filter="vegetarian">
-                Vegetarian
-              </button>
-              <button type="button" class="filter-pill" data-filter="gluten-free">
-                Gluten-Free
-              </button>
-              <button type="button" class="filter-pill" data-filter="chilled">
-                Chilled &amp; Creamy
-              </button>
-            </div>
+        </div>
+        <div class="shop-toolbar">
+          <form class="shop-search" id="nav-search-form" role="search">
+            <svg class="shop-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+            <label for="dessert-search" class="visually-hidden sr-only">Search traditional sweets</label>
+            <input type="search" id="dessert-search" placeholder="Search sweets..." autocomplete="off">
+            <button type="button" class="shop-search__clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
+          </form>
+          <div class="shop-chips" role="group" aria-label="Filter desserts">
+            <button type="button" class="shop-chip filter-pill is-active" data-filter="all" aria-pressed="true">All Sweets (<span id="count-all">10</span>)</button>
+            <button type="button" class="shop-chip filter-pill" data-filter="vegetarian" aria-pressed="false">Vegetarian</button>
+            <button type="button" class="shop-chip filter-pill" data-filter="gluten-free" aria-pressed="false">Gluten-Free</button>
+            <button type="button" class="shop-chip filter-pill" data-filter="chilled" aria-pressed="false">Chilled &amp; Creamy</button>
+          </div>
+          <div class="shop-sort">
+            <label for="dessert-sort" class="visually-hidden sr-only">Sort desserts</label>
+            <select id="dessert-sort"><option value="default">Sort: Featured</option><option value="price-asc">Price: Low to High</option><option value="price-desc">Price: High to Low</option><option value="name-asc">Name: A–Z</option></select>
+          </div>
+        </div>
 
-            <button
+        <!-- Live Search & Filter Status -->
+        <div class="results-bar shop-results" aria-live="polite">
+          <p id="results-summary" class="results-summary shop-results__count">Showing all 10 traditional sweets</p>
+          <p class="price-tip">
+            <span class="price-tip-dot" aria-hidden="true"></span>
+            Tip: Click any <strong>PKR</strong> price to customize it — changes save automatically.
+          </p>
+          <button
               type="button"
               class="btn-link-subtle"
               id="reset-prices-btn"
@@ -169,16 +156,6 @@
             >
               Reset Edited Prices
             </button>
-          </div>
-        </div>
-
-        <!-- Live Search & Filter Status -->
-        <div class="results-bar" aria-live="polite">
-          <p id="results-summary" class="results-summary">Showing all 10 traditional sweets</p>
-          <p class="price-tip">
-            <span class="price-tip-dot" aria-hidden="true"></span>
-            Tip: Click any <strong>PKR</strong> price to customize it — changes save automatically.
-          </p>
         </div>
 
         <!-- Product Grid -->
@@ -246,12 +223,14 @@
   <!-- Footer -->
   <div id="siteFooterSlot"></div>
 
-  <script src="js/shared-cart.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/site-footer.js"></script>
-  <script src="js/site-nav.js"></script>
-  <script src="js/reveal.js"></script>
+  <script src="../js/shared-cart.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/shop-toolbar.js"></script>
+  <script src="../js/site-footer.js"></script>
+  <script src="../js/site-nav.js"></script>
+  <script src="../js/sticky-header.js"></script>
+  <script src="../js/reveal.js"></script>
 </body>
 </html>

@@ -84,3 +84,35 @@
   window.addEventListener('storage', sync);
   if (pageBadge) new MutationObserver(sync).observe(pageBadge, { childList: true, characterData: true, subtree: true });
 })();
+
+/**
+ * Header Account link. Every header has a .site-nav__account link to
+ * pages/account.html; it reads "Sign in" until someone signs in on that page
+ * (js/shared-auth-nav.js stores them under crumbery_current_user), then "Account".
+ */
+(function () {
+  const links = document.querySelectorAll('.site-nav__account');
+  if (!links.length) return;
+
+  const sync = () => {
+    let user = null;
+    try {
+      user = JSON.parse(localStorage.getItem('crumbery_current_user') || 'null');
+    } catch (error) {
+      user = null;
+    }
+    const signedIn = Boolean(user && user.name);
+    links.forEach((link) => {
+      const label = signedIn ? 'Account' : 'Sign in';
+      link.title = signedIn ? `Signed in as ${user.name}` : 'Sign in or create an account';
+      // The desktop header shows a person icon; the mobile menu shows the word
+      if (link.classList.contains('site-nav__account--icon')) link.setAttribute('aria-label', label);
+      else link.textContent = label;
+    });
+  };
+  sync();
+  window.addEventListener('crumbery:user', sync);
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'crumbery_current_user') sync();
+  });
+})();

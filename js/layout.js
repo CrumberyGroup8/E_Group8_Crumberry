@@ -5,11 +5,14 @@
 
 import { getMember } from './store.js';
 import './site-footer.js';
+import './sticky-header.js';
+import './reveal.js'; // scroll reveal, shared with every other page
 
 // Same links, in the same order, as every other page's header (see css/theme.css).
+// Only pages inside pages/ (studio, rewards, estimate) use this header, so links are relative to pages/.
 const NAV_LEFT = [
-  { label: 'Home', href: 'index.html' },
-  { label: 'Menu', href: 'pages/menu.html' },
+  { label: 'Home', href: '../index.html' },
+  { label: 'Menu', href: 'menu.html' },
   { label: 'Desserts', href: 'traditional-sweets.html' },
   { label: 'Cake Studio', href: 'studio.html' },
 ];
@@ -17,10 +20,12 @@ const NAV_LEFT = [
 const NAV_RIGHT = [
   { label: 'Rewards', href: 'rewards.html' },
   { label: 'Delivery', href: 'estimate.html' },
-  { label: 'About', href: 'pages/about.html' },
+  { label: 'About', href: 'about.html' },
 ];
 
-const MOBILE_NAV_LINKS = [...NAV_LEFT, ...NAV_RIGHT, { label: 'Cart', href: 'pages/cart.html' }];
+const ACCOUNT_LINK = { label: 'Sign in', href: 'account.html' };
+
+const MOBILE_NAV_LINKS = [...NAV_LEFT, ...NAV_RIGHT, ACCOUNT_LINK, { label: 'Cart', href: 'cart.html' }];
 
 function getCurrentPage() {
   const path = window.location.pathname.split('/').pop();
@@ -38,29 +43,27 @@ function renderHeader(targetEl) {
 
   targetEl.innerHTML = `
     <nav class="site-nav" aria-label="Main navigation">
-      <div class="d-none d-lg-block">
-        <ul class="site-nav__group site-nav__group--left">
-          ${NAV_LEFT.map(linkHtml).join('')}
-        </ul>
-      </div>
-
       <div class="d-lg-none">
         <button class="nav-hamburger" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavOffcanvas" aria-controls="mobileNavOffcanvas" aria-label="Open menu">
           Menu
         </button>
       </div>
 
-      <a href="index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
+      <a href="../index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
 
-      <div class="d-none d-lg-flex align-items-center justify-content-start gap-3">
-        <ul class="site-nav__group site-nav__group--right">
-          ${NAV_RIGHT.map(linkHtml).join('')}
-          <li><a class="site-nav__cart" href="pages/cart.html">Cart</a></li>
-        </ul>
+      <div class="d-none d-lg-flex site-nav__utils">
+        <a class="site-nav__account site-nav__account--icon" href="${ACCOUNT_LINK.href}" aria-label="Sign in" title="Sign in or create an account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></a>
       </div>
 
       <div class="d-lg-none text-end">
-        <a class="site-nav__cart" href="pages/cart.html">Cart</a>
+        <a class="site-nav__cart" href="cart.html">Cart</a>
+      </div>
+
+      <div class="d-none d-lg-block site-nav__links">
+        <ul class="site-nav__group site-nav__group--main">
+          ${[...NAV_LEFT, ...NAV_RIGHT].map(linkHtml).join('')}
+          <li class="site-nav__cart-item"><a class="site-nav__cart" href="cart.html">Cart</a></li>
+        </ul>
       </div>
     </nav>
 
@@ -77,7 +80,7 @@ function renderHeader(targetEl) {
         <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
           ${MOBILE_NAV_LINKS.map((item) => `
             <li>
-              <a class="site-nav__link fs-6 d-block py-2" href="${item.href}" ${current === item.href ? 'aria-current="page"' : ''}>
+              <a class="site-nav__link fs-6 d-block py-2${item === ACCOUNT_LINK ? ' site-nav__account' : ''}" href="${item.href}" ${current === item.href ? 'aria-current="page"' : ''}>
                 ${item.label}
               </a>
             </li>
@@ -95,44 +98,37 @@ function renderHeader(targetEl) {
 // The footer is shared with every other page: js/site-footer.js renders it
 // into #siteFooterSlot (imported above).
 
-function initScrollReveal() {
-  const targets = document.querySelectorAll('.reveal-on-scroll');
-  if (!targets.length) return;
-
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-
-  document.documentElement.classList.add('js-reveal');
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0, rootMargin: '0px 0px -60px 0px' }
-  );
-
-  targets.forEach((el) => observer.observe(el));
-
-  // Each section waits until it is scrolled into view. When printing, show everything.
-  window.addEventListener('beforeprint', () => {
-    targets.forEach((el) => el.classList.add('is-visible'));
-  });
-}
-
 function updateMobileGreeting(member) {
   const m = member || getMember();
   const greetingEl = document.getElementById('mobileMenuGreeting');
   const pointsEl = document.getElementById('mobileMenuPoints');
   if (greetingEl) greetingEl.textContent = `Hi ${m.name}`;
   if (pointsEl) pointsEl.textContent = `${m.balance} pts`;
+}
+
+// Header Account link: "Sign in" until someone signs in on pages/account.html, then "Account"
+function initHeaderAccount() {
+  const links = document.querySelectorAll('.site-nav__account');
+  const sync = () => {
+    let user = null;
+    try {
+      user = JSON.parse(localStorage.getItem('crumbery_current_user') || 'null');
+    } catch (error) {
+      user = null;
+    }
+    const signedIn = Boolean(user && user.name);
+    links.forEach((link) => {
+      const label = signedIn ? 'Account' : 'Sign in';
+      link.title = signedIn ? `Signed in as ${user.name}` : 'Sign in or create an account';
+      // The desktop header shows a person icon; the mobile menu shows the word
+      if (link.classList.contains('site-nav__account--icon')) link.setAttribute('aria-label', label);
+      else link.textContent = label;
+    });
+  };
+  sync();
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'crumbery_current_user') sync();
+  });
 }
 
 // Header Cart count from the site-wide cart (same key as js/shared-cart.js)
@@ -170,9 +166,10 @@ export function initLayout() {
   const footerSlot = document.getElementById('siteFooterSlot');
 
   if (headerSlot) renderHeader(headerSlot);
+  window.CrumberyStickyHeader?.init();
   if (footerSlot && window.CrumberyFooter) window.CrumberyFooter.render(footerSlot);
-  initScrollReveal();
   initHeaderCartCount();
+  initHeaderAccount();
 
   window.addEventListener('crumbery:member-changed', (e) => updateMobileGreeting(e.detail));
   window.addEventListener('storage', (e) => {

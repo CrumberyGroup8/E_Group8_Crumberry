@@ -149,9 +149,24 @@ function renderReviews(reviews) {
 }
 
 function initMenuPage() {
-  const popularGrid = document.getElementById("popularProductsGrid");
-  const popularProducts = BAKERY_PRODUCTS.filter((item) => item.showOnMenu);
-  renderProductGrid(popularGrid, popularProducts, "col-lg-4 col-md-6");
+  // The full menu: every bakery product, popular ones first ("Featured" order)
+  const menuItems = [
+    ...BAKERY_PRODUCTS.filter((item) => item.showOnMenu),
+    ...BAKERY_PRODUCTS.filter((item) => !item.showOnMenu),
+  ];
+  initShopCatalog({
+    grid: "popularProductsGrid", search: "menuSearchInput", clear: "clearMenuSearch", sort: "menuSortSelect",
+    count: "menuResultCount", empty: "menuEmptyState", reset: "resetMenuBtn",
+    items: menuItems,
+    noun: ["item", "items"],
+    chipAttr: "data-menu-filter",
+    filters: {
+      cakes: (item) => item.category === "cakes",
+      breads: (item) => item.category === "breads",
+      pastries: (item) => item.category === "pastries",
+      treats: (item) => item.category === "treats",
+    },
+  });
 
   // Morning pastries (also featured on the home page, whose cards link here)
   const pastriesGrid = document.getElementById("pastriesGrid");
@@ -242,144 +257,113 @@ function initMenuPage() {
 }
 
 /* ==========================================================================
-   Page 2: Cakes Page Logic (Vertical Prototype: Live Search + 2-Column Grid)
+   Shop catalog: search + filter chips + sort, the same on Menu, Cakes and Breads
+   (and the same controls as the dessert pages, see css/shop-toolbar.css)
    ========================================================================== */
-function initCakesPage() {
-  const cakesGrid = document.getElementById("cakesGrid");
-  const searchInput = document.getElementById("cakesSearchInput");
-  const clearBtn = document.getElementById("clearCakesSearch");
-  const emptyState = document.getElementById("cakesEmptyState");
-  const emptyQuerySpan = document.getElementById("cakesEmptyQuery");
-  const resetBtn = document.getElementById("resetCakesSearchBtn");
-  const countLabel = document.getElementById("cakesResultCount");
-  const sortSelect = document.getElementById("cakesSortSelect");
+function initShopCatalog(opts) {
+  const grid = document.getElementById(opts.grid);
+  if (!grid) return;
+  const searchInput = document.getElementById(opts.search);
+  const clearBtn = document.getElementById(opts.clear);
+  const sortSelect = document.getElementById(opts.sort);
+  const countLabel = document.getElementById(opts.count);
+  const emptyState = document.getElementById(opts.empty);
+  const emptyQuery = opts.emptyQuery ? document.getElementById(opts.emptyQuery) : null;
+  const resetBtn = document.getElementById(opts.reset);
+  const chips = document.querySelectorAll(`[${opts.chipAttr}]`);
+  let activeFilter = "all";
 
-  const allCakes = BAKERY_PRODUCTS.filter((item) => item.showOnCakes);
+  function update() {
+    const raw = searchInput ? searchInput.value.trim() : "";
+    const query = raw.toLowerCase();
+    if (clearBtn) clearBtn.classList.toggle("d-none", !query);
 
-  function updateCakesView() {
-    const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
-    const sortMode = sortSelect ? sortSelect.value : "default";
+    let list = opts.items.filter((item) => {
+      if (activeFilter !== "all" && !opts.filters[activeFilter](item)) return false;
+      if (!query) return true;
+      return `${item.name} ${item.description} ${item.categoryLabel || ""}`.toLowerCase().includes(query);
+    });
 
-    if (clearBtn) {
-      clearBtn.classList.toggle("d-none", query.length === 0);
-    }
-
-    let filtered = allCakes.filter((cake) =>
-      cake.name.toLowerCase().includes(query) ||
-      cake.description.toLowerCase().includes(query)
-    );
-
-    if (sortMode === "price-asc") {
-      filtered = [...filtered].sort((a, b) => a.price - b.price);
-    } else if (sortMode === "price-desc") {
-      filtered = [...filtered].sort((a, b) => b.price - a.price);
-    }
+    const mode = sortSelect ? sortSelect.value : "default";
+    if (mode === "price-asc") list = [...list].sort((x, y) => x.price - y.price);
+    else if (mode === "price-desc") list = [...list].sort((x, y) => y.price - x.price);
+    else if (mode === "name-asc") list = [...list].sort((x, y) => x.name.localeCompare(y.name));
 
     if (countLabel) {
-      countLabel.textContent =
-        query.length > 0
-          ? `Showing ${filtered.length} cake${filtered.length === 1 ? "" : "s"} for "${searchInput.value.trim()}"`
-          : `Showing all ${filtered.length} cakes`;
+      const total = opts.items.length;
+      countLabel.textContent = list.length === total && !query
+        ? `Showing all ${total} ${opts.noun[1]}`
+        : `Showing ${list.length} of ${total} ${opts.noun[1]}${raw ? ` for "${raw}"` : ""}`;
     }
 
-    if (filtered.length === 0) {
-      cakesGrid.innerHTML = "";
-      emptyState.classList.remove("d-none");
-      if (emptyQuerySpan) {
-        emptyQuerySpan.textContent = searchInput.value.trim();
-      }
+    if (list.length === 0) {
+      grid.innerHTML = "";
+      if (emptyState) emptyState.classList.remove("d-none");
+      if (emptyQuery) emptyQuery.textContent = raw;
     } else {
-      emptyState.classList.add("d-none");
-      renderProductGrid(cakesGrid, filtered, "col-lg-4 col-md-6");
+      if (emptyState) emptyState.classList.add("d-none");
+      renderProductGrid(grid, list, "col-lg-4 col-md-6");
     }
   }
 
-  function resetSearch() {
+  function setFilter(value) {
+    activeFilter = value;
+    chips.forEach((chip) => {
+      const on = chip.getAttribute(opts.chipAttr) === value;
+      chip.classList.toggle("is-active", on);
+      chip.classList.toggle("active", on);
+      chip.setAttribute("aria-pressed", String(on));
+    });
+    update();
+  }
+
+  function reset() {
     if (searchInput) searchInput.value = "";
     if (sortSelect) sortSelect.value = "default";
-    updateCakesView();
+    setFilter("all");
     if (searchInput) searchInput.focus();
   }
 
-  if (searchInput) searchInput.addEventListener("input", updateCakesView);
-  if (sortSelect) sortSelect.addEventListener("change", updateCakesView);
-  if (clearBtn) clearBtn.addEventListener("click", resetSearch);
-  if (resetBtn) resetBtn.addEventListener("click", resetSearch);
+  chips.forEach((chip) => chip.addEventListener("click", () => setFilter(chip.getAttribute(opts.chipAttr))));
+  if (searchInput) searchInput.addEventListener("input", update);
+  if (sortSelect) sortSelect.addEventListener("change", update);
+  if (clearBtn) clearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    update();
+    searchInput.focus();
+  });
+  if (resetBtn) resetBtn.addEventListener("click", reset);
 
-  updateCakesView();
+  update();
 }
 
-/* ==========================================================================
-   Page 3: Breads Page Logic (3-Column Grid + Search + Allergen Filter)
-   ========================================================================== */
-function initBreadsPage() {
-  const breadsGrid = document.getElementById("breadsGrid");
-  const searchInput = document.getElementById("breadsSearchInput");
-  const clearBtn = document.getElementById("clearBreadsSearch");
-  const emptyState = document.getElementById("breadsEmptyState");
-  const resetBtn = document.getElementById("resetBreadsFilterBtn");
-  const countLabel = document.getElementById("breadsResultCount");
-  const filterChips = document.querySelectorAll("[data-bread-filter]");
-
-  const allBreads = BAKERY_PRODUCTS.filter((item) => item.showOnBreads);
-  let activeFilter = "all";
-
-  function updateBreadsView() {
-    const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
-
-    if (clearBtn) {
-      clearBtn.classList.toggle("d-none", query.length === 0);
-    }
-
-    const filtered = allBreads.filter((bread) => {
-      const matchesQuery =
-        bread.name.toLowerCase().includes(query) ||
-        bread.description.toLowerCase().includes(query);
-
-      if (!matchesQuery) return false;
-      if (activeFilter === "dairy-free") {
-        return !bread.allergens.includes("Milk");
-      }
-      if (activeFilter === "milk-enriched") {
-        return bread.allergens.includes("Milk");
-      }
-      return true;
-    });
-
-    if (countLabel) {
-      countLabel.textContent = `Showing ${filtered.length} of ${allBreads.length} freshly baked breads`;
-    }
-
-    if (filtered.length === 0) {
-      breadsGrid.innerHTML = "";
-      emptyState.classList.remove("d-none");
-    } else {
-      emptyState.classList.add("d-none");
-      renderProductGrid(breadsGrid, filtered, "col-lg-4 col-md-6");
-    }
-  }
-
-  filterChips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      filterChips.forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      activeFilter = chip.getAttribute("data-bread-filter");
-      updateBreadsView();
-    });
+function initCakesPage() {
+  initShopCatalog({
+    grid: "cakesGrid", search: "cakesSearchInput", clear: "clearCakesSearch", sort: "cakesSortSelect",
+    count: "cakesResultCount", empty: "cakesEmptyState", emptyQuery: "cakesEmptyQuery", reset: "resetCakesSearchBtn",
+    items: BAKERY_PRODUCTS.filter((item) => item.showOnCakes),
+    noun: ["cake", "cakes"],
+    chipAttr: "data-cake-filter",
+    filters: {
+      "under-1500": (cake) => cake.price < 1500,
+      "1500-2000": (cake) => cake.price >= 1500 && cake.price <= 2000,
+      "over-2000": (cake) => cake.price > 2000,
+    },
   });
+}
 
-  function resetBreads() {
-    if (searchInput) searchInput.value = "";
-    activeFilter = "all";
-    filterChips.forEach((c) => c.classList.toggle("active", c.getAttribute("data-bread-filter") === "all"));
-    updateBreadsView();
-  }
-
-  if (searchInput) searchInput.addEventListener("input", updateBreadsView);
-  if (clearBtn) clearBtn.addEventListener("click", resetBreads);
-  if (resetBtn) resetBtn.addEventListener("click", resetBreads);
-
-  updateBreadsView();
+function initBreadsPage() {
+  initShopCatalog({
+    grid: "breadsGrid", search: "breadsSearchInput", clear: "clearBreadsSearch", sort: "breadsSortSelect",
+    count: "breadsResultCount", empty: "breadsEmptyState", reset: "resetBreadsFilterBtn",
+    items: BAKERY_PRODUCTS.filter((item) => item.showOnBreads),
+    noun: ["bread", "breads"],
+    chipAttr: "data-bread-filter",
+    filters: {
+      "dairy-free": (bread) => !bread.allergens.includes("Milk"),
+      "milk-enriched": (bread) => bread.allergens.includes("Milk"),
+    },
+  });
 }
 
 /* ==========================================================================

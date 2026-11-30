@@ -36,10 +36,10 @@
             <h3 class="cb-footer__heading">Pages</h3>
             <ul class="cb-footer__links">
               <li><a href="${root}pages/menu.html">Menu</a></li>
-              <li><a href="${root}traditional-sweets.html">Desserts</a></li>
-              <li><a href="${root}studio.html">Cake Studio</a></li>
-              <li><a href="${root}rewards.html">Sweet Rewards</a></li>
-              <li><a href="${root}estimate.html">Delivery</a></li>
+              <li><a href="${root}pages/traditional-sweets.html">Desserts</a></li>
+              <li><a href="${root}pages/studio.html">Cake Studio</a></li>
+              <li><a href="${root}pages/rewards.html">Sweet Rewards</a></li>
+              <li><a href="${root}pages/estimate.html">Delivery</a></li>
               <li><a href="${root}pages/about.html">About</a></li>
             </ul>
           </div>

@@ -18,11 +18,11 @@
   <div class="cb-header-wrap">
     <header class="cb-header">
       <nav class="site-nav" aria-label="Main navigation">
-        <div class="cb-only-desktop"><ul class="site-nav__group site-nav__group--left"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="../traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="../studio.html">Cake Studio</a></li></ul></div>
         <div class="cb-only-mobile"><button class="nav-hamburger" type="button" data-cb-drawer-open aria-controls="cbDrawer" aria-expanded="false">Menu</button></div>
         <a href="../index.html" class="site-nav__brand wordmark" aria-label="Crumbery home">crumbery</a>
-        <div class="cb-only-desktop"><ul class="site-nav__group site-nav__group--right"><li><a class="site-nav__link" href="../rewards.html">Rewards</a></li><li><a class="site-nav__link" href="../estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li><a class="site-nav__cart" href="cart.html">Cart</a></li></ul></div>
+        <div class="cb-only-desktop site-nav__utils"><a class="site-nav__account site-nav__account--icon" href="account.html" aria-current="page" aria-label="Sign in" title="Sign in or create an account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></a></div>
         <div class="cb-only-mobile cb-text-end"><a class="site-nav__cart" href="cart.html">Cart</a></div>
+        <div class="cb-only-desktop site-nav__links"><ul class="site-nav__group site-nav__group--main"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="rewards.html">Rewards</a></li><li><a class="site-nav__link" href="estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li class="site-nav__cart-item"><a class="site-nav__cart" href="cart.html">Cart</a></li></ul></div>
       </nav>
     </header>
   </div>
@@ -33,7 +33,7 @@
         <span class="wordmark" id="cbDrawerTitle">crumbery</span>
         <button type="button" class="cb-drawer__close" data-cb-drawer-close aria-label="Close navigation">&times;</button>
       </div>
-      <ul class="cb-drawer__links"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="../traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="../studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="../rewards.html">Rewards</a></li><li><a class="site-nav__link" href="../estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li><a class="site-nav__link" href="cart.html">Cart</a></li></ul>
+      <ul class="cb-drawer__links"><li><a class="site-nav__link" href="../index.html">Home</a></li><li><a class="site-nav__link" href="menu.html">Menu</a></li><li><a class="site-nav__link" href="traditional-sweets.html">Desserts</a></li><li><a class="site-nav__link" href="studio.html">Cake Studio</a></li><li><a class="site-nav__link" href="rewards.html">Rewards</a></li><li><a class="site-nav__link" href="estimate.html">Delivery</a></li><li><a class="site-nav__link" href="about.html">About</a></li><li><a class="site-nav__link site-nav__account" href="account.html" aria-current="page">Sign in</a></li><li><a class="site-nav__link" href="cart.html">Cart</a></li></ul>
       <div class="cb-drawer__foot">
         <div>Contact: <strong>+92 51 265 4321</strong></div>
         <div>hello@crumbery.pk</div>
@@ -47,14 +47,12 @@
         <h1 id="account-page-title">Customer Account</h1>
         <p>Log in to your Crumbery account or sign up as a new customer so your name shows in the header and pre-fills at checkout.</p>
       </div>
-      <img class="page-hero-thumb" src="../assets/images/morning-pastries.jpg" alt="Warm Crumbery cinnamon rolls and cardamom knots" />
+      <img class="page-hero-thumb" src="../images/morning-pastries.jpg" alt="Warm Crumbery cinnamon rolls and cardamom knots" />
     </section>
     <div class="cb-pagebar">
       <div class="cb-pagebar__inner">
         <p class="cb-pagebar__note">Sign in and we'll fill in your details at checkout.</p>
-        <nav class="cb-pagebar__sections" aria-label="Section pages"><a href="cart.html">Cart</a><a href="checkout.html">Checkout</a><a href="account.html" aria-current="page">Account</a></nav>
         <div class="cb-pagebar__actions">
-          <div class="header-user-area" id="header-user-area"></div>
           <a href="cart.html" class="nav-cart-pill" aria-label="View shopping cart">
             Cart <span class="cart-count-badge" id="header-cart-count">0</span>
           </a>
@@ -65,7 +63,7 @@
     <div class="account-layout">
       <!-- Left Card: Bakery Showcase -->
       <aside class="account-showcase">
-        <img src="../assets/images/hero-bakery.jpg" alt="Crumbery Home Bakery table with fresh sourdough and cinnamon rolls" />
+        <img src="../images/hero-bakery.jpg" alt="Crumbery Home Bakery table with fresh sourdough and cinnamon rolls" />
         <div class="account-showcase-body">
           <h2>Welcome to Our Home Kitchen</h2>
           <p>With a Crumbery account your name shows in the header and your details are filled in for you at checkout.</p>
@@ -230,6 +228,7 @@
   <script src="../js/account.js"></script>
   <script src="../js/site-footer.js"></script>
   <script src="../js/site-nav.js"></script>
+  <script src="../js/sticky-header.js"></script>
   <script src="../js/reveal.js"></script>
 </body>
 </html>

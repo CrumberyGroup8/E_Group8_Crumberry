@@ -6,7 +6,7 @@
 
 import { BAKERY, DELIVERY, ORDER_RULES, TAX_RATE } from './config.js';
 import { formatPKR, formatCountdown, formatTime12h, haversineKm } from './format.js';
-import { MENU_ITEMS } from './data/menu.js';
+import { MENU_ITEMS, MENU_CATEGORIES } from './data/menu.js';
 import {
   getEstimate,
   saveEstimate,
@@ -22,6 +22,9 @@ import {
 let activeCategory = 'all';
 let searchTerm = '';
 let sortMode = 'popular';
+// Under "All" every category starts collapsed; these are the ones the customer opened
+// (kept across re-renders, e.g. after adding an item)
+const openCategories = new Set();
 let activeModalItem = null;
 let productModal = null;
 let prevReceiptItemIds = new Set();
@@ -389,9 +392,8 @@ function renderMenu() {
   }
 
   // Grouped by category for default/popular view
-  const categoryOrder = ['Pastries', 'Breads', 'Sweets', 'Cakes'];
   const grouped = new Map();
-  for (const cat of categoryOrder) grouped.set(cat, []);
+  for (const cat of MENU_CATEGORIES) grouped.set(cat, []);
   for (const item of items) {
     if (!grouped.has(item.category)) grouped.set(item.category, []);
     grouped.get(item.category).push(item);
@@ -401,20 +403,32 @@ function renderMenu() {
   for (const [cat, catItems] of grouped.entries()) {
     if (catItems.length === 0) continue;
     const iconHtml = getCategoryIconHtml(cat);
+    // A search or a single-category filter always shows its results open
+    const isOpen = searchTerm || activeCategory !== 'all' || openCategories.has(cat);
     sections.push(`
-      <section class="cafe-menu__group" aria-label="${escapeHtml(cat)}">
-        <h3 class="cafe-menu__heading">
+      <details class="cafe-menu__group cafe-menu__group--collapsible" data-category="${escapeHtml(cat)}" ${isOpen ? 'open' : ''}>
+        <summary class="cafe-menu__heading">
           ${iconHtml ? `<span class="cafe-menu__heading-icon" aria-hidden="true">${iconHtml}</span>` : ''}
           <span>${escapeHtml(cat)}</span>
-        </h3>
+          <span class="cafe-menu__count">${catItems.length}</span>
+          <span class="cafe-menu__chevron" aria-hidden="true"></span>
+        </summary>
         <ul class="cafe-menu__list">
           ${catItems.map((item) => renderMenuRow(item, estItems)).join('')}
         </ul>
-      </section>
+      </details>
     `);
   }
 
   grid.innerHTML = sections.join('');
+  grid.querySelectorAll('details[data-category]').forEach((group) => {
+    group.addEventListener('toggle', () => {
+      // Only remember choices made in the "All" view; a filter or search opens its results anyway
+      if (searchTerm || activeCategory !== 'all') return;
+      if (group.open) openCategories.add(group.dataset.category);
+      else openCategories.delete(group.dataset.category);
+    });
+  });
 }
 
 function openProductModal(itemId) {

@@ -4,7 +4,7 @@
 Theme #20: Home Bakery
 
 ## Links
-- Live Website: https://username.github.io/...
+- Live Website: https://imaanasghar.github.io/crumbery/
 - Google Form: https://forms.gle/...
 
 ## About the Website
@@ -20,12 +20,12 @@ Crumbery is a home bakery in F-7 Markaz, Islamabad. The website lets customers b
     <tr><td rowspan="3"><strong>Muhammad Fahad</strong></td><td>Menu</td><td><code>pages/menu.html</code></td></tr>
     <tr><td>Cakes</td><td><code>pages/cakes.html</code></td></tr>
     <tr><td>Breads</td><td><code>pages/breads.html</code></td></tr>
-    <tr><td rowspan="3"><strong>Arooj Fatima</strong></td><td>Traditional Sweets</td><td><code>traditional-sweets.html</code></td></tr>
-    <tr><td>World of Desserts</td><td><code>world-of-desserts.html</code></td></tr>
-    <tr><td>Gluten-Free Desserts</td><td><code>gluten-free-desserts.html</code></td></tr>
-    <tr><td rowspan="3"><strong>Imaan Asghar</strong></td><td>Cake Studio</td><td><code>studio.html</code></td></tr>
-    <tr><td>Sweet Rewards</td><td><code>rewards.html</code></td></tr>
-    <tr><td>Delivery &amp; Bill Estimator</td><td><code>estimate.html</code></td></tr>
+    <tr><td rowspan="3"><strong>Arooj Fatima</strong></td><td>Traditional Sweets</td><td><code>pages/traditional-sweets.html</code></td></tr>
+    <tr><td>World of Desserts</td><td><code>pages/world-of-desserts.html</code></td></tr>
+    <tr><td>Gluten-Free Desserts</td><td><code>pages/gluten-free-desserts.html</code></td></tr>
+    <tr><td rowspan="3"><strong>Imaan Asghar</strong></td><td>Cake Studio</td><td><code>pages/studio.html</code></td></tr>
+    <tr><td>Sweet Rewards</td><td><code>pages/rewards.html</code></td></tr>
+    <tr><td>Delivery &amp; Bill Estimator</td><td><code>pages/estimate.html</code></td></tr>
     <tr><td rowspan="3"><strong>Tayyab Nisar</strong></td><td>Cart</td><td><code>pages/cart.html</code></td></tr>
     <tr><td>Checkout</td><td><code>pages/checkout.html</code></td></tr>
     <tr><td>Account</td><td><code>pages/account.html</code></td></tr>
@@ -49,19 +49,18 @@ An internet connection is needed for Google Fonts and Bootstrap, which load from
 
 ## Folder Structure
 ```
-index.html, studio.html, rewards.html, estimate.html      top-level pages
-traditional-sweets.html, world-of-desserts.html, gluten-free-desserts.html
-pages/            menu, cakes, breads, about, cart, checkout, account
-assets/images/    every photo used on the site
-css/tokens.css    colours, fonts and radii shared by all pages
-css/theme.css     makes the older pages match the shared design
-css/footer.css    the footer every page uses
-css/              each page's own stylesheet (pages/ for studio, rewards, estimate)
-js/shared-cart.js one cart for every page (localStorage "crumbery_cart")
-js/site-nav.js    header menu and cart count;  js/site-footer.js  the footer
-js/pricing.js     cart/checkout totals, using the estimator's rules in js/config.js
-js/               each page's own scripts (data/ and cake/ for the estimator and Cake Studio)
-docs/             AI logs, prototype and feedback photos
+index.html        home page (the only page at the root)
+pages/            every other page: menu, cakes, breads, traditional-sweets, world-of-desserts,
+                  gluten-free-desserts, studio, rewards, estimate, about, cart, checkout, account
+css/              styles: tokens.css (colours, fonts), theme.css (shared design), footer.css,
+                  each page's own stylesheet (css/pages/ for studio, rewards, estimate)
+js/               scripts: shared-cart.js (one cart), site-nav.js (header, cart count, account link),
+                  site-footer.js, pricing.js (totals), data_bakery.js + data.js (product catalogs),
+                  data/ and cake/ for the estimator and Cake Studio
+images/           every photo used on the site
+docs/             Prototype_and_Feedback_Report.pdf, prototype-photos/, feedback-photos/,
+                  ai-logs/<roll no>/
+README.md
 ```
 
 ## Feature Table
@@ -88,7 +87,7 @@ docs/             AI logs, prototype and feedback photos
     <tr><td>Redeem confirmation modal, history filters (All / Earned / Redeemed), monthly oven-timer game and FAQ accordion</td><td>Interaction</td><td>Sweet Rewards</td></tr>
     <tr><td>Points, tier, history and the sign-up bonus kept after reload and shared with the Estimator, Cart and Checkout</td><td>State &amp; Memory</td><td>Sweet Rewards</td></tr>
     <tr><td>Points count-up and balance changes announced to screen readers (<code>aria-live</code>), with the count-up skipped when reduced motion is on</td><td>Responsive &amp; Accessible</td><td>Sweet Rewards</td></tr>
-    <tr><td>Menu rendered from data with category filter, search, sorting, product details modal and recently viewed items</td><td>Data &amp; Display</td><td>Delivery Estimator</td></tr>
+    <tr><td>Menu rendered from the same product data as the Menu and Dessert pages, in collapsible categories, with category filter, search, sorting, product details modal and recently viewed items</td><td>Data &amp; Display</td><td>Delivery Estimator</td></tr>
     <tr><td>Delivery or pickup, GPS or sector, address and schedule inputs with a clear error message at each step; order tracker form</td><td>Forms &amp; Input</td><td>Delivery Estimator</td></tr>
     <tr><td>PKR bill with tier discount, distance-based delivery fee (Rs 150–700 within 25 km) and 5% tax, ETA range with peak hours, and points earned</td><td>Logic &amp; Calculation</td><td>Delivery Estimator</td></tr>
     <tr><td>Earliest delivery respects cake notice (3 days, 5 for gluten-free or sugar-free), the 2 PM same-day cut-off and 9 AM – 9 PM hours</td><td>Logic &amp; Calculation</td><td>Delivery Estimator</td></tr>
@@ -121,4 +120,4 @@ docs/             AI logs, prototype and feedback photos
 - CSS 3D transforms (`perspective`, `preserve-3d`, `rotateX/Y`, `translateZ`) for the Cake Studio cake
 
 ## Image Credits
-All photos are stored locally in `assets/images/`. Some product photos are AI-generated.
+All photos are stored locally in `images/`. Some product photos are AI-generated.
