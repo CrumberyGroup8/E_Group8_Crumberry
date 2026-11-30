@@ -33,17 +33,21 @@ function renderHero(member, tier) {
 
   // Count the balance up (or down after redeeming)
   const el = $('#heroPointsCount');
+  const bannerPtsEl = $('#bannerPoints');
   const from = shownBalance ?? 0;
   const to = member.balance;
   shownBalance = to;
   if (reduceMotion || from === to) {
     el.textContent = `${fmt(to)} pts`;
+    if (bannerPtsEl) bannerPtsEl.textContent = fmt(to);
     return;
   }
   const start = performance.now();
   const step = (now) => {
     const t = Math.min(1, (now - start) / 700);
-    el.textContent = `${fmt(Math.round(from + (to - from) * (1 - (1 - t) ** 3)))} pts`;
+    const val = Math.round(from + (to - from) * (1 - (1 - t) ** 3));
+    el.textContent = `${fmt(val)} pts`;
+    if (bannerPtsEl) bannerPtsEl.textContent = fmt(val);
     if (t < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -53,22 +57,43 @@ function renderHero(member, tier) {
 
 function renderProgress(member, tier) {
   const tiers = REWARDS.tiers;
-  const next = tiers[tiers.indexOf(tier) + 1];
+  const idx = tiers.indexOf(tier);
+  const next = tiers[idx + 1];
+
+  // Overall path progress: Crumb (0%) -> Loaf (50%) -> Crust (100%)
+  let pathPct = 100;
   if (next) {
     const span = next.minPoints - tier.minPoints;
-    const pct = Math.min(100, Math.round(((member.lifetime - tier.minPoints) / span) * 100));
+    const segPct = Math.min(1, Math.max(0, (member.lifetime - tier.minPoints) / span));
+    const stepSize = 100 / (tiers.length - 1);
+    pathPct = Math.round((idx + segPct) * stepSize);
     $('#progressHeading').textContent = `Progress to ${next.name} Tier`;
     $('#pointsToNextText').textContent = `${fmt(next.minPoints - member.lifetime)} points to ${next.name}`;
-    $('#tierProgressFill').style.width = `${pct}%`;
   } else {
     $('#progressHeading').textContent = `${tier.name} Tier`;
     $('#pointsToNextText').textContent = 'You’ve reached the top tier';
-    $('#tierProgressFill').style.width = '100%';
   }
-  $('.tier-progress-track').setAttribute('role', 'progressbar');
-  $('.tier-progress-track').setAttribute('aria-valuenow', $('#tierProgressFill').style.width.replace('%', ''));
-  $('.tier-progress-track').setAttribute('aria-valuemin', '0');
-  $('.tier-progress-track').setAttribute('aria-valuemax', '100');
+
+  const fillEl = $('#tierProgressFill');
+  if (fillEl) {
+    fillEl.style.setProperty('--tier-fill', `${pathPct}%`);
+    fillEl.style.width = `${pathPct}%`;
+  }
+  const markerEl = $('#tierPathMarker');
+  if (markerEl) {
+    markerEl.style.left = `${Math.min(92, Math.max(8, pathPct))}%`;
+    markerEl.textContent = `You are here · ${fmt(member.balance)} pts`;
+  }
+  const pathEl = $('.tier-path');
+  if (pathEl) {
+    pathEl.setAttribute('aria-valuenow', String(pathPct));
+    pathEl.querySelectorAll('.tier-path__node').forEach((node) => {
+      const nodeTier = tiers.find((t) => t.id === node.dataset.tier);
+      const reached = nodeTier ? member.lifetime >= nodeTier.minPoints : false;
+      node.classList.toggle('is-reached', reached);
+      node.classList.toggle('is-current', node.dataset.tier === tier.id);
+    });
+  }
 
   // Next points to expire: the oldest points still earned within the expiry window
   const oldest = member.history.filter((h) => h.points > 0).at(-1);
@@ -122,11 +147,20 @@ function renderCatalog(member) {
   $('#redeemCatalog').innerHTML = REWARDS.redemptions
     .map((r, idx) => {
       const short = r.cost - member.balance;
+      const pct = Math.min(100, Math.max(0, Math.round((member.balance / r.cost) * 100)));
       const theme = themes[idx % themes.length];
       const icon = REWARD_ICONS[r.id] || REWARD_ICONS['free-croissant'];
       return `
         <div class="col-12 col-md-4">
           <article class="scallop-bubble ${theme} h-100 text-center p-4">
+            ${
+              short <= 0
+                ? `<span class="sticker sticker--sm mb-2">Ready to redeem</span>`
+                : `<div class="redeem-progress mb-2">
+                     <div class="redeem-progress__label">${fmt(short)} pts to go</div>
+                     <div class="redeem-progress__track"><div class="redeem-progress__fill" style="width: ${pct}%;"></div></div>
+                   </div>`
+            }
             <div class="scallop-bubble__badge" style="width: 68px; height: 68px;">
               ${icon}
             </div>

@@ -28,8 +28,8 @@
 }
 
 .tier-card.is-locked {
-  opacity: 0.75;
-  filter: grayscale(0.2);
+  opacity: 1;
+  filter: none;
 }
 
 .tier-card__current-label {
@@ -61,8 +61,42 @@
   margin: 0;
 }
 
+.tier-card--crumb {
+  background-color: var(--tan);
+  border-color: rgba(59, 35, 20, 0.14);
+}
+
+.tier-card--loaf {
+  background-color: var(--cream);
+  border-color: var(--terracotta);
+}
+
 .tier-card--loaf .tier-card__name { color: var(--terracotta); }
-.tier-card--crust .tier-card__name { color: var(--plum); }
+
+.tier-card--crust {
+  background-color: var(--choco);
+  border-color: var(--choco);
+  color: var(--butter);
+}
+
+.tier-card--crust .tier-card__badge {
+  color: rgba(248, 224, 142, 0.72);
+}
+
+.tier-card--crust .tier-card__name,
+.tier-card--crust .tier-card__discount,
+.tier-card--crust .tier-card__perks {
+  color: var(--butter);
+}
+
+.tier-card--crust .tier-card__perks li::before {
+  color: var(--butter);
+}
+
+.tier-card--crust .tier-card__threshold {
+  color: var(--butter);
+  background: rgba(248, 224, 142, 0.14);
+}
 
 .tier-card__discount {
   font-size: 1.1rem;
@@ -107,65 +141,864 @@
   width: 100%;
 }
 
-/* Progress track */
-.tier-progress-track {
-  background-color: var(--cream);
-  border-radius: 20px;
-  height: 10px;
+/* ==========================================================================
+   Rewards header: terracotta greeting band (replaces the hero headline)
+   ========================================================================== */
+
+.rewards-banner {
+  padding: 1.5rem 0 0.5rem;
+}
+
+.rewards-banner__band {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: var(--terracotta);
+  color: var(--cream);
+  border-radius: var(--radius-section);
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--shadow-lift);
   overflow: hidden;
 }
 
-.tier-progress-fill {
-  height: 100%;
-  background-color: var(--terracotta);
-  border-radius: 20px;
-  transition: width 0.6s ease;
+/* Faint diagonal stripes so the band has some texture */
+.rewards-banner__band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255, 255, 255, 0.045) 18px 36px);
+  pointer-events: none;
 }
 
-/* Ways to earn cards */
-.earn-card {
+.rewards-banner__band > * {
+  position: relative;
+}
+
+@media (min-width: 992px) {
+  .rewards-banner__band {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: 2.25rem 3rem;
+  }
+}
+
+.rewards-banner__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.rewards-banner__club {
+  font-family: var(--font-sticker);
+  font-size: 0.85rem;
+  background-color: var(--plum);
+  color: var(--butter);
+  padding: 0.2rem 0.8rem;
+  border-radius: var(--radius-pill);
+  transform: rotate(-3deg);
+}
+
+.rewards-banner__tier {
+  font-family: var(--font-sticker);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  background-color: var(--choco);
+  color: var(--butter);
+  padding: 0.2rem 0.8rem;
+  border-radius: var(--radius-pill);
+  transform: rotate(2deg);
+}
+
+.rewards-banner__greeting {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.rewards-banner__points {
+  display: inline-block;
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  line-height: 1;
+  color: var(--butter);
+  font-variant-numeric: tabular-nums;
+  vertical-align: -0.1em;
+  margin-inline: 0.15em;
+}
+
+.rewards-banner__offer {
+  display: block;
+  margin-top: 0.35rem;
+}
+
+.rewards-banner__meta {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(252, 235, 216, 0.78);
+}
+
+.rewards-banner__actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+@media (min-width: 992px) {
+  .rewards-banner__actions {
+    align-items: center;
+    text-align: center;
+    max-width: 220px;
+  }
+}
+
+.rewards-banner__use {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   background-color: var(--cream);
-  border-radius: 18px;
-  padding: 1rem;
+  color: var(--terracotta);
+  border: 2px solid var(--cream);
+  border-radius: var(--radius-pill);
+  padding: 0.85rem 1.6rem;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-snappy), background-color 0.2s ease, color 0.2s ease;
+}
+
+.rewards-banner__use:hover {
+  transform: translateY(-2px);
+}
+
+.rewards-banner__use:active {
+  transform: scale(0.97);
+}
+
+.rewards-banner__use[aria-pressed="true"] {
+  background-color: var(--choco);
+  border-color: var(--choco);
+  color: var(--butter);
+}
+
+.rewards-banner__use:focus-visible,
+.rewards-banner__signup-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.rewards-banner__note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: rgba(252, 235, 216, 0.8);
+}
+
+.rewards-banner__signup {
+  margin: 1rem 0 0;
   text-align: center;
-  border: 1.5px solid rgba(59, 35, 20, 0.1);
+}
+
+.rewards-banner__signup-btn {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  font-weight: 700;
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.rewards-banner__signup-btn:hover {
+  color: var(--choco);
+}
+
+.rewards-banner__signup-btn:disabled {
+  color: var(--choco-muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rewards-banner__use,
+  .rewards-banner__use:hover,
+  .rewards-banner__use:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Redeem Progress */
+.redeem-progress {
+  width: 100%;
+  max-width: 190px;
+  margin-inline: auto;
+}
+
+.redeem-progress__label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.redeem-progress__track {
+  height: 6px;
+  background-color: rgba(59, 35, 20, 0.18);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.redeem-progress__fill {
   height: 100%;
+  background-color: var(--butter);
+  border-radius: var(--radius-pill);
 }
 
 /* History table */
 .history-table-wrap {
   background-color: var(--cream);
   border-radius: 18px;
-  padding: 0.5rem;
+  padding: 0.5rem 1rem;
   overflow: hidden;
 }
 
-/* Countdown pill */
-.countdown-pill {
+#pointsHistoryTable tbody tr {
+  border-bottom: 1.5px dashed rgba(59, 35, 20, 0.18);
+}
+
+#pointsHistoryTable tbody tr:last-child {
+  border-bottom: 0;
+}
+
+/* ==========================================================================
+   Tier Path (14px track, 44px stops, marker pill)
+   ========================================================================== */
+.tier-path {
+  position: relative;
+  padding-top: 2.25rem;
+}
+
+.tier-path__marker {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  background: var(--choco);
+  color: var(--butter);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(45, 24, 16, 0.2);
+}
+
+.tier-path__track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(59, 35, 20, 0.12);
+  overflow: hidden;
+  margin: 0 22px;
+}
+
+.tier-path__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--terracotta);
+  width: 0;
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll:not(.is-visible) .tier-path__fill {
+  width: 0 !important;
+}
+
+.tier-path__nodes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: -29px;
+  position: relative;
+  z-index: 2;
+}
+
+.tier-path__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.tier-path__dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background-color: var(--butter);
-  color: var(--choco);
-  border-radius: var(--radius-pill);
-  padding: 0.4rem 1rem;
+  justify-content: center;
+  background: var(--cream);
+  color: var(--choco-muted);
+  border: 3px solid rgba(59, 35, 20, 0.18);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.tier-path__node.is-reached .tier-path__dot {
+  background: var(--terracotta);
+  border-color: var(--cream);
+  color: var(--cream);
+}
+
+.tier-path__label {
   font-size: 0.85rem;
   font-weight: 700;
 }
 
-/* Points hero stat in wavy panel */
-.points-hero-stat {
+.tier-path__pts {
+  font-size: 0.72rem;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   Ways to Earn Cards (tan tiles, cream icon circle, big terracotta number)
+   ========================================================================== */
+.earn-card {
+  background: var(--tan);
+  color: var(--choco);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 1rem 1.2rem;
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  transition: transform 0.2s var(--ease-snappy), box-shadow 0.2s ease;
+}
+
+.earn-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+}
+
+.earn-card__icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 0.6rem;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--terracotta);
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
+}
+
+.earn-card__amount {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--terracotta);
+  margin-bottom: 0.35rem;
+}
+
+/* ==========================================================================
+   Oven Timer Game
+   ========================================================================== */
+.oven-machine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.oven-body {
+  width: 100%;
+  max-width: 520px;
+  background: var(--choco);
+  border-radius: 1.5rem;
+  padding: 1rem 1.25rem 1.25rem;
+  box-shadow: 0 12px 28px rgba(45, 24, 16, 0.28);
+  border: 2px solid rgba(252, 235, 216, 0.15);
+}
+
+.oven-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.oven-knobs {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.oven-knob {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--tan);
+  border: 2px solid var(--cream);
+  position: relative;
+}
+
+.oven-knob::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  background: var(--choco);
+  transform: translateX(-50%);
+}
+
+.oven-temp {
+  background: rgba(252, 235, 216, 0.14);
+  color: var(--butter);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+.oven-window {
+  position: relative;
+  height: 170px;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, var(--butter) 0%, var(--terracotta) 100%);
+  border: 4px solid rgba(252, 235, 216, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.oven-machine.is-baking .oven-window {
+  animation: ovenGlowPulse 1.4s ease-in-out infinite alternate;
+}
+
+.oven-machine.is-closed .oven-window {
+  background: #3b261d;
+  animation: none;
+}
+
+@keyframes ovenGlowPulse {
+  from { filter: brightness(0.95); }
+  to { filter: brightness(1.12); }
+}
+
+.oven-rack {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: rgba(45, 24, 16, 0.45);
+  border-radius: 999px;
+}
+
+.oven-rack--top { top: 34%; }
+.oven-rack--bottom { bottom: 26%; }
+
+.oven-croissant {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.oven-croissant.is-puffed {
+  transform: scale(1.16);
+}
+
+.oven-steam,
+.oven-smoke {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.oven-steam span {
+  width: 6px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(252, 235, 216, 0.8);
+}
+
+.oven-smoke span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(45, 24, 16, 0.55);
+}
+
+.oven-steam.is-steaming {
+  opacity: 1;
+  animation: ovenRise 1.4s ease-out infinite;
+}
+
+.oven-smoke.is-smoking {
+  opacity: 1;
+  animation: ovenRise 1s ease-out infinite;
+}
+
+@keyframes ovenRise {
+  0% { transform: translate(-50%, 6px); opacity: 0.9; }
+  100% { transform: translate(-50%, -18px); opacity: 0; }
+}
+
+.oven-stamp {
+  position: absolute;
+  z-index: 4;
+  background: var(--cream);
+  color: var(--choco);
+  border: 3px solid var(--choco);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.5rem;
+  transform: rotate(-8deg);
+  box-shadow: 0 4px 12px rgba(45, 24, 16, 0.3);
+  animation: ovenStampIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ovenStampIn {
+  from { transform: rotate(-8deg) scale(1.35); opacity: 0; }
+  to { transform: rotate(-8deg) scale(1); opacity: 1; }
+}
+
+.oven-closed-sign {
+  position: absolute;
+  z-index: 4;
+  background: var(--cream);
+  color: var(--choco);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--choco);
+  transform: rotate(-3deg);
+}
+
+/* Semicircle Gauge */
+.oven-gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+}
+
+.oven-gauge {
+  position: relative;
+  width: 240px;
+  height: 130px;
+}
+
+.oven-gauge__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.oven-gauge__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-top: -0.25rem;
+  opacity: 0.9;
+}
+
+.oven-gauge__needle {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 4px;
+  height: 88px;
+  background: var(--cream);
+  border-radius: 999px;
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(-90deg);
+  box-shadow: 0 0 4px rgba(45, 24, 16, 0.45);
+}
+
+.oven-gauge__hub {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--butter);
+  border: 2px solid var(--choco);
+  transform: translateX(-50%);
+}
+
+.oven-bake-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--cream);
+  background: var(--terracotta);
+  color: var(--cream);
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(45, 24, 16, 0.35);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.oven-bake-btn:active:not(:disabled) {
+  transform: translateY(4px) scale(0.95, 0.9);
+  box-shadow: 0 2px 0 rgba(45, 24, 16, 0.35);
+}
+
+.oven-bake-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tier-path__fill,
+  .earn-card,
+  .oven-croissant {
+    transition: none;
+  }
+  .oven-machine.is-baking .oven-window,
+  .oven-steam.is-steaming,
+  .oven-smoke.is-smoking,
+  .oven-stamp {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   Rewards page polish: one section-heading style, light panels,
+   and a two-column oven game
+   ========================================================================== */
+
+/* Section headings: small handwritten eyebrow + condensed display title */
+.rw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.rw-head__eyebrow {
+  display: block;
+  font-family: var(--font-sticker);
+  font-size: 1rem;
+  color: var(--terracotta);
+  margin-bottom: 0.15rem;
+}
+
+.rw-head__title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 75, 'opsz' 72;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--choco);
+  margin: 0;
+}
+
+/* Light tan panel (replaces the old plum band) */
+.rw-panel {
   background-color: var(--tan);
-  border-radius: 20px;
+  color: var(--choco);
+  border-radius: var(--radius-section);
+  padding: 1.75rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .rw-panel {
+    padding: 2rem 2.5rem;
+  }
+}
+
+.rw-progress__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.rw-progress__next {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--terracotta);
+}
+
+.rw-progress .tier-path__label {
+  color: var(--choco);
+}
+
+.rw-progress .tier-path__pts,
+.rw-progress #expiringPointsNote {
+  color: var(--choco-muted);
+  opacity: 1;
+}
+
+/* Points history: tan card, no white Bootstrap table background */
+.history-table-wrap {
+  background-color: var(--tan);
+  border-radius: var(--radius-card);
   padding: 0.75rem 1.25rem;
 }
 
-.points-hero-stat__value {
-  font-size: 2rem;
-  font-weight: 800;
+#pointsHistoryTable {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--choco);
+}
+
+#pointsHistoryTable thead th {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--choco-muted);
+  border-bottom: 2px solid rgba(59, 35, 20, 0.15);
+}
+
+/* ---------- Oven Timer game ---------- */
+.oven-game {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  background-color: var(--plum);
+  /* faint kitchen-tile grid */
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: var(--cream);
+  border-radius: var(--radius-section);
+  padding: 2rem 1.5rem;
+  overflow: hidden;
+}
+
+@media (min-width: 992px) {
+  .oven-game {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 3rem;
+    padding: 2.75rem 3rem;
+  }
+}
+
+.oven-game__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.oven-game__sticker {
+  font-family: var(--font-sticker);
+  font-size: 0.9rem;
+  background-color: var(--terracotta);
+  color: var(--cream);
+  padding: 0.2rem 0.85rem;
+  border-radius: var(--radius-pill);
+  transform: rotate(-3deg);
+}
+
+.oven-game__badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background-color: var(--butter);
   color: var(--choco);
-  line-height: 1;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.oven-game__title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 75, 'opsz' 72;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--butter);
+  margin: 0 0 0.85rem;
+}
+
+.oven-game__desc {
+  font-size: 0.95rem;
+  color: rgba(252, 235, 216, 0.85);
+  margin: 0 0 1.5rem;
+  max-width: 420px;
+}
+
+.oven-game__desc strong {
+  color: var(--cream);
+}
+
+.oven-game__play {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.oven-game__status {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.95rem;
+  max-width: 240px;
+}
+
+/* Oven + dial column */
+.oven-game .oven-machine {
+  gap: 0.5rem;
+}
+
+.oven-game .oven-body {
+  max-width: 460px;
+}
+
+.oven-game .oven-window {
+  height: 180px;
+}
+
+.oven-game .oven-gauge__labels {
+  color: var(--cream);
+}
+
+@media (max-width: 575.98px) {
+  .oven-game .oven-window {
+    height: 150px;
+  }
+
+  .oven-game .oven-croissant {
+    width: 140px;
+    height: auto;
+  }
+
+  .oven-game__play {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

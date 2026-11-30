@@ -449,5 +449,9 @@ export function createCake3D(root, { onSelect = () => {}, onExplode = () => {}, 
       onSelect(-1);
       onExplode(0);
     },
+    /** Enable or disable idle auto-rotation (used by hero to resume after drag). */
+    enableSpin(on) {
+      v.spin = on;
+    },
   };
 }

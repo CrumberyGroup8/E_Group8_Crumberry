@@ -10,12 +10,12 @@
   --cream: #FCEBD8;
   --tan: #F3D9BF;
   --tan-hover: #ECD0B2;
-  --terracotta: #C9503A;
-  --terracotta-stripe: #BF4834;
+  --terracotta: #C8523B;
+  --terracotta-stripe: #BC4933;
   --butter: #F8E08E;
   --butter-deep: #EFCF69;
-  --plum: #5B2A4A;
-  --plum-stripe: #683355;
+  --plum: #6E4A75;
+  --plum-stripe: #624069;
 
   /* Semantic Aliases */
   --bg-page: var(--cream);

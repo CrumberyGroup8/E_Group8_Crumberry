@@ -697,3 +697,145 @@
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Date Chips, Reference Upload, Mobile Fixed Price Bar, Order Placed Modal
+   ========================================================================== */
+.date-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.date-chip {
+  border: 1.5px solid rgba(45, 24, 16, 0.2);
+  background: var(--cream);
+  color: var(--choco);
+  border-radius: 999px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.date-chip.is-selected {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--cream);
+}
+
+.date-chip.is-disabled,
+.date-chip:disabled {
+  opacity: 0.45;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.ref-upload__preview {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.65rem;
+}
+
+.ref-upload__preview img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(45, 24, 16, 0.2);
+}
+
+.ref-upload__remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--choco);
+  color: var(--cream);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mobile-price-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1030;
+  background: var(--cream);
+  border-top: 2px solid rgba(45, 24, 16, 0.15);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -6px 18px rgba(45, 24, 16, 0.12);
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.mobile-price-bar.is-hidden {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-price-bar__label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.75;
+}
+
+.mobile-price-bar__price {
+  font-family: var(--font-logo);
+  font-size: 1.35rem;
+  color: var(--terracotta);
+}
+
+@media (max-width: 991.98px) {
+  body {
+    padding-bottom: 76px;
+  }
+}
+
+.order-modal {
+  background: var(--cream);
+  color: var(--choco);
+  border-radius: 1.5rem;
+  border: 2px solid rgba(45, 24, 16, 0.15);
+}
+
+.order-tick-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #2e7d32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-tick-svg__check {
+  stroke-dasharray: 42;
+  stroke-dashoffset: 42;
+  animation: drawTick 0.5s ease-out 0.15s forwards;
+}
+
+@keyframes drawTick {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .order-tick-svg__check {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .mobile-price-bar {
+    transition: none;
+  }
+}

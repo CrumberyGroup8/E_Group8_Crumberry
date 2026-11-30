@@ -8,7 +8,7 @@ import { CAKE } from './config.js';
 import { formatPKR } from './format.js';
 import { addItemToEstimate, getCakeDraft, saveCakeDraft, getSavedDesigns, saveCakeDesign, deleteSavedDesign, pointsFor } from './store.js';
 import { createCake3D } from './cake/cake3d.js';
-import { pick, cakePrice, leadHours, caption, describe, frostingName, sameSponge } from './cake/pricing.js';
+import { pick, cakePrice, leadHours, noticeText, caption, describe, frostingName, sameSponge } from './cake/pricing.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (str) => String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -147,7 +147,7 @@ $('#layerInfo').addEventListener('click', (e) => {
 function renderSummary() {
   const { total, lines } = cakePrice(state);
   $('#cakePrice').textContent = formatPKR(total);
-  $('#cakeLead').textContent = `Needs ${leadHours(state)} hours’ notice`;
+  $('#cakeLead').textContent = `Needs ${noticeText(leadHours(state))}`;
   $('#cakePoints').textContent = `Earn +${pointsFor(total)} Sweet Points`;
   $('#priceLines').innerHTML = lines.map(([label, amount]) => `<li><span>${esc(label)}</span><span>${formatPKR(amount)}</span></li>`).join('');
 }
@@ -377,7 +377,7 @@ $('#addToEstimateBtn').addEventListener('click', () => {
     prepMinutes: CAKE.prepMinutes,
     isCustomCake: true,
     leadHours: leadHours(state),
-    meta: `${describe(state)} · needs ${leadHours(state)}h notice${state.notes.trim() ? ` · Note: ${state.notes.trim()}` : ''}`,
+    meta: `${describe(state)} · needs ${noticeText(leadHours(state))}${state.notes.trim() ? ` · Note: ${state.notes.trim()}` : ''}`,
   });
   $('#afterAdd').classList.remove('d-none');
 });

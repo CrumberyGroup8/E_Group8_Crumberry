@@ -10,9 +10,19 @@ export const BAKERY = {
   phone: '+92 51 265 4321',
   coords: { lat: 33.7215, lng: 73.0561 },
   openHour: 9,
-  closeHour: 23,
-  sameDayCutoffHour: 20,
+  closeHour: 21,
+  sameDayCutoffHour: 14,
   defaultPrepMinutes: 25,
+};
+
+export const ORDER_RULES = {
+  breadPastryCutoffHour: 14,
+  breadPastryLabel: 'Bread & pastries: same day, before 2pm',
+  customCakeNoticeDays: 3,
+  customCakeLabel: "All custom cakes (1, 2 or 3 tiers): 3 days' notice",
+  specialDietNoticeDays: 5,
+  specialDietLabel: "Gluten-free or sugar-free cakes: 5 days' notice",
+  deliveryHoursLabel: 'Delivery hours: 9am–9pm',
 };
 
 export const DELIVERY = {
@@ -170,7 +180,13 @@ export const CAKE = {
     { id: 'sugar-free', label: 'Sugar-free', price: 500 },
     { id: 'nut-free', label: 'Nut-free', price: 0 },
   ],
-  leadHours: { standard: 24, special: 48 }, // special = 4 layers or any dietary option
+  // Notice the bakery needs, taken from ORDER_RULES so every page shows the same rule:
+  // standard = any custom cake (3 days), special = gluten-free or sugar-free (5 days)
+  leadHours: {
+    standard: ORDER_RULES.customCakeNoticeDays * 24,
+    special: ORDER_RULES.specialDietNoticeDays * 24,
+  },
+  specialDietIds: ['gluten-free', 'sugar-free'],
   prepMinutes: 90, // assembly time used by the delivery estimator
   roundTo: 50,
 };

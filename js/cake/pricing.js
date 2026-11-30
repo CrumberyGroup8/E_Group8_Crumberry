@@ -55,7 +55,12 @@ export const sameSponge = (s) => s.sponges.slice(0, s.layers).every((id) => id =
 
 /** Hours of notice the bakery needs for this design. */
 export function leadHours(s) {
-  return s.layers >= 4 || s.dietary.length ? CAKE.leadHours.special : CAKE.leadHours.standard;
+  return s.dietary.some((id) => CAKE.specialDietIds.includes(id)) ? CAKE.leadHours.special : CAKE.leadHours.standard;
+}
+
+/** "3 days’ notice" for whole days, otherwise "36 hours’ notice". */
+export function noticeText(hours) {
+  return hours % 24 === 0 ? `${hours / 24} days’ notice` : `${hours} hours’ notice`;
 }
 
 /** Short caption, e.g. "2 kg round · vanilla · 3 layers · buttercream". */

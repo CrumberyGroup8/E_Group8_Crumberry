@@ -970,3 +970,74 @@ header.striped-frame .wavy-panel {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   Paper Grain, Piped-Icing Edges & Hero Stickers
+   ========================================================================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero-piped-edge {
+  position: relative;
+  height: 28px;
+  width: 100%;
+  background-image:
+    radial-gradient(circle at 14px 6px, var(--cream) 2.5px, transparent 3px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='18' viewBox='0 0 28 18'%3E%3Cpath d='M0 18 L0 8 Q14 0 28 8 L28 18 Z' fill='%23FCEBD8'/%3E%3C/svg%3E");
+  background-repeat: repeat-x, repeat-x;
+  background-position: 0 0, 0 10px;
+  background-size: 28px 12px, 28px 18px;
+}
+
+.site-footer {
+  position: relative;
+  margin-top: 2.5rem;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  top: -17px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='18' viewBox='0 0 28 18'%3E%3Cpath d='M0 18 L0 8 Q14 0 28 8 L28 18 Z' fill='%232D1810'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 28px 18px;
+  pointer-events: none;
+}
+
+.hero-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.hero-sticker {
+  font-family: var(--font-logo);
+  font-size: 0.85rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  display: inline-block;
+  box-shadow: 0 2px 6px rgba(45, 24, 16, 0.14);
+}
+
+.hero-sticker--plum {
+  background: var(--plum);
+  color: var(--cream);
+  transform: rotate(-2deg);
+}
+
+.hero-sticker--butter {
+  background: var(--butter);
+  color: var(--choco);
+  transform: rotate(2deg);
+}

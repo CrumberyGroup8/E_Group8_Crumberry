@@ -3,13 +3,24 @@
  * Marks the active navigation link and wires the footer newsletter form.
  */
 
+import { getMember } from './store.js';
+
 const NAV_LEFT = [
   { label: 'Cake Studio', href: 'index.html' },
   { label: 'Rewards', href: 'rewards.html' },
 ];
 
 const NAV_RIGHT = [
-  { label: 'Estimator', href: 'estimate.html' },
+  { label: 'Delivery', href: 'estimate.html' },
+];
+
+const MOBILE_NAV_LINKS = [
+  { label: 'Home', href: 'index.html' },
+  { label: 'Menu', href: 'estimate.html#menu' },
+  { label: 'Custom Order', href: 'index.html#studio' },
+  { label: 'Rewards', href: 'rewards.html' },
+  { label: 'Delivery Info', href: 'estimate.html' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 function getCurrentPage() {
@@ -19,6 +30,7 @@ function getCurrentPage() {
 
 function renderHeader(targetEl) {
   const current = getCurrentPage();
+  const member = getMember();
 
   const linkHtml = (item) => {
     const isActive = current === item.href;
@@ -48,7 +60,7 @@ function renderHeader(targetEl) {
       </div>
 
       <div class="d-md-none text-end">
-        <a href="estimate.html" class="site-nav__link">Estimate</a>
+        <a href="estimate.html" class="site-nav__link">Delivery</a>
       </div>
     </nav>
 
@@ -59,11 +71,11 @@ function renderHeader(targetEl) {
       </div>
       <div class="offcanvas-body d-flex flex-column gap-3">
         <div class="d-flex align-items-center justify-content-between p-2 rounded-3" style="background: rgba(201, 80, 58, 0.14);">
-          <span class="small fw-bold">Hi Baker</span>
-          <span class="badge rounded-pill" style="background: var(--terracotta); color: var(--cream);">680 pts</span>
+          <span class="small fw-bold" id="mobileMenuGreeting">Hi ${member.name}</span>
+          <span class="badge rounded-pill" id="mobileMenuPoints" style="background: var(--terracotta); color: var(--cream);">${member.balance} pts</span>
         </div>
         <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-          ${[...NAV_LEFT, ...NAV_RIGHT].map((item) => `
+          ${MOBILE_NAV_LINKS.map((item) => `
             <li>
               <a class="site-nav__link fs-6 d-block py-2" href="${item.href}" ${current === item.href ? 'aria-current="page"' : ''}>
                 ${item.label}
@@ -109,10 +121,10 @@ function renderFooter(targetEl) {
             <ul class="list-unstyled d-flex flex-column gap-2 small">
               <li><a href="index.html" class="text-decoration-none">Cake Studio</a></li>
               <li><a href="rewards.html" class="text-decoration-none">Sweet Rewards</a></li>
-              <li><a href="estimate.html" class="text-decoration-none">Delivery &amp; Bill Estimator</a></li>
+              <li><a href="estimate.html" class="text-decoration-none">Delivery</a></li>
             </ul>
           </div>
-          <div class="col-6 col-md-4">
+          <div class="col-6 col-md-4" id="contact">
             <h3 class="h6 text-uppercase fw-bold opacity-75 mb-3">Islamabad Bakery</h3>
             <p class="small opacity-75 mb-2">
               Jinnah Super, F-7 Markaz, Islamabad<br>
@@ -130,7 +142,7 @@ function renderFooter(targetEl) {
           <span>&copy; ${new Date().getFullYear()} Crumbery Bakery Islamabad. All prices in PKR.</span>
           <div class="d-flex flex-wrap gap-3">
             <a href="index.html#storyHeading" class="text-cream text-decoration-none">About Us</a>
-            <a href="estimate.html" class="text-cream text-decoration-none">Contact</a>
+            <a href="#contact" class="text-cream text-decoration-none">Contact</a>
             <span>crumbery@gmail.com</span>
             <span>0342-87498125</span>
           </div>
@@ -187,6 +199,14 @@ function initScrollReveal() {
   }, 1800);
 }
 
+function updateMobileGreeting(member) {
+  const m = member || getMember();
+  const greetingEl = document.getElementById('mobileMenuGreeting');
+  const pointsEl = document.getElementById('mobileMenuPoints');
+  if (greetingEl) greetingEl.textContent = `Hi ${m.name}`;
+  if (pointsEl) pointsEl.textContent = `${m.balance} pts`;
+}
+
 export function initLayout() {
   const headerSlot = document.getElementById('siteHeaderSlot');
   const footerSlot = document.getElementById('siteFooterSlot');
@@ -194,6 +214,11 @@ export function initLayout() {
   if (headerSlot) renderHeader(headerSlot);
   if (footerSlot) renderFooter(footerSlot);
   initScrollReveal();
+
+  window.addEventListener('crumbery:member-changed', (e) => updateMobileGreeting(e.detail));
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'crumbery_member') updateMobileGreeting();
+  });
 }
 
 initLayout();

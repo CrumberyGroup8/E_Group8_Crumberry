@@ -4,7 +4,7 @@
  * 4-step validation, Haversine GPS/sector distance, peak-hour ETA, and PKR receipt.
  */
 
-import { BAKERY, DELIVERY, TAX_RATE } from './config.js';
+import { BAKERY, DELIVERY, ORDER_RULES, TAX_RATE } from './config.js';
 import { formatPKR, formatCountdown, formatTime12h, haversineKm } from './format.js';
 import { MENU_ITEMS } from './data/menu.js';
 import {
@@ -24,6 +24,27 @@ let searchTerm = '';
 let sortMode = 'popular';
 let activeModalItem = null;
 let productModal = null;
+let prevReceiptItemIds = new Set();
+let prevTotalValue = 0;
+let totalAnimFrame = null;
+
+function updateInfoStrip() {
+  const tagEl = document.getElementById('estLocationTag');
+  const noteEl = document.getElementById('estRulesNote');
+  if (noteEl) {
+    noteEl.textContent = `${ORDER_RULES.breadPastryLabel} · ${ORDER_RULES.customCakeLabel} · ${ORDER_RULES.specialDietLabel}`;
+  }
+  if (tagEl) {
+    const est = getEstimate();
+    if (est.fulfillmentMode === 'pickup') {
+      tagEl.textContent = 'Pickup at F-7 Markaz · 9am–9pm';
+    } else {
+      const select = document.getElementById('sectorSelect');
+      const sectorName = select?.selectedOptions?.[0]?.textContent?.trim() || 'F-7 Markaz';
+      tagEl.textContent = `Delivering to: ${sectorName} · 9am–9pm`;
+    }
+  }
+}
 
 function initEstimator() {
   const menuGrid = document.getElementById('menuGrid');
@@ -34,10 +55,23 @@ function initEstimator() {
     productModal = new window.bootstrap.Modal(modalEl);
   }
 
+  const hoursHint = document.getElementById('scheduleHoursHint');
+  if (hoursHint) hoursHint.textContent = `(${formatTime12h(BAKERY.openHour)} – ${formatTime12h(BAKERY.closeHour)})`;
+
   populateSectors();
   hydrateFormFromState();
+  updateInfoStrip();
   bindEvents();
   startCountdownTimer();
+
+  const receiptDateEl = document.getElementById('receiptDate');
+  if (receiptDateEl) {
+    receiptDateEl.textContent = new Date().toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  }
 
   renderMenu();
   renderRecentlyViewed();
@@ -74,7 +108,9 @@ function hydrateFormFromState() {
 
   const dateInput = document.getElementById('scheduleDateInput');
   const timeInput = document.getElementById('scheduleTimeInput');
-  const todayStr = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  // Local date, not toISOString(): UTC would give yesterday before 5 AM in Pakistan.
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   if (dateInput) {
     dateInput.min = todayStr;
     dateInput.value = est.scheduleDate || todayStr;
@@ -196,6 +232,7 @@ function bindEvents() {
       est.fulfillmentMode = e.target.value;
       saveEstimate(est);
       toggleFulfillmentFields(est.fulfillmentMode);
+      updateInfoStrip();
       renderReceiptAndEta();
     });
   });
@@ -206,6 +243,7 @@ function bindEvents() {
     est.sectorId = e.target.value;
     est.gpsCoords = null;
     saveEstimate(est);
+    updateInfoStrip();
     updateDistanceStatus();
     renderReceiptAndEta();
   });
@@ -249,6 +287,7 @@ function bindEvents() {
   document.getElementById('clearEstimateBtn')?.addEventListener('click', () => {
     resetEstimate();
     hydrateFormFromState();
+  updateInfoStrip();
     renderMenu();
     renderReceiptAndEta();
   });
@@ -282,6 +321,37 @@ function getFilteredMenu() {
   return list;
 }
 
+function getCategoryIconHtml(category) {
+  const svg = document.querySelector(`#categoryFilterBar [data-cat="${category}"] svg`);
+  return svg ? svg.outerHTML : '';
+}
+
+function renderMenuRow(item, estItems) {
+  const inCart = estItems.find((e) => e.id === item.id);
+  const badgeHtml = item.badge
+    ? `<span class="cafe-menu__badge">${escapeHtml(item.badge)}</span>`
+    : '';
+
+  const actionHtml = inCart
+    ? `<div class="cafe-menu__stepper">
+         <button type="button" class="cafe-menu__step-btn" data-id="${item.id}" data-card-qty="-1" aria-label="Decrease ${escapeHtml(item.name)}">−</button>
+         <span class="cafe-menu__qty">${inCart.qty}</span>
+         <button type="button" class="cafe-menu__step-btn" data-id="${item.id}" data-card-qty="1" aria-label="Increase ${escapeHtml(item.name)}">+</button>
+       </div>`
+    : `<button type="button" class="cafe-menu__add-btn" data-add-id="${item.id}" aria-label="Add ${escapeHtml(item.name)}">+</button>`;
+
+  return `
+    <li class="cafe-menu__row">
+      <button type="button" class="cafe-menu__name" data-detail-id="${item.id}">
+        <span>${escapeHtml(item.name)}</span>${badgeHtml}
+      </button>
+      <span class="cafe-menu__leader" aria-hidden="true"></span>
+      <span class="cafe-menu__price">${formatPKR(item.price)}</span>
+      ${actionHtml}
+    </li>
+  `;
+}
+
 function renderMenu() {
   const grid = document.getElementById('menuGrid');
   if (!grid) return;
@@ -291,11 +361,9 @@ function renderMenu() {
 
   if (items.length === 0) {
     grid.innerHTML = `
-      <div class="col-12">
-        <div class="p-4 text-center rounded-4" style="background: var(--cream); border: 1.5px dashed rgba(59,35,20,0.2);">
-          <p class="fw-bold mb-2">No bakes matched "${escapeHtml(searchTerm)}".</p>
-          <button type="button" class="pill-btn pill-btn--sm pill-btn--outline" id="resetFiltersBtn">Reset filters</button>
-        </div>
+      <div class="p-4 text-center rounded-4" style="background: var(--cream); border: 1.5px dashed rgba(59,35,20,0.2);">
+        <p class="fw-bold mb-2">No bakes matched "${escapeHtml(searchTerm)}".</p>
+        <button type="button" class="pill-btn pill-btn--sm pill-btn--outline" id="resetFiltersBtn">Reset filters</button>
       </div>
     `;
     document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
@@ -308,40 +376,45 @@ function renderMenu() {
     return;
   }
 
-  grid.innerHTML = items
-    .map((item) => {
-      const inCart = estItems.find((e) => e.id === item.id);
-      const badgeHtml = item.badge
-        ? `<span class="sticker sticker--sm position-absolute top-0 start-0 m-2" style="font-size: 0.7rem;">${escapeHtml(item.badge)}</span>`
-        : '';
+  // Flat list when sorting by price or name
+  if (sortMode !== 'popular') {
+    grid.innerHTML = `
+      <div class="cafe-menu__group">
+        <ul class="cafe-menu__list">
+          ${items.map((item) => renderMenuRow(item, estItems)).join('')}
+        </ul>
+      </div>
+    `;
+    return;
+  }
 
-      const actionHtml = inCart
-        ? `<div class="d-inline-flex align-items-center gap-1 rounded-pill px-2 py-1" style="background: var(--choco); color: var(--cream);">
-             <button type="button" class="btn btn-sm p-0 text-cream fw-bold border-0" style="width:22px;" data-id="${item.id}" data-card-qty="-1" aria-label="Decrease ${escapeHtml(item.name)}">−</button>
-             <span class="small fw-bold px-1">${inCart.qty}</span>
-             <button type="button" class="btn btn-sm p-0 text-cream fw-bold border-0" style="width:22px;" data-id="${item.id}" data-card-qty="1" aria-label="Increase ${escapeHtml(item.name)}">+</button>
-           </div>`
-        : `<button type="button" class="pill-btn pill-btn--sm" data-add-id="${item.id}">Add +</button>`;
+  // Grouped by category for default/popular view
+  const categoryOrder = ['Pastries', 'Breads', 'Sweets', 'Cakes'];
+  const grouped = new Map();
+  for (const cat of categoryOrder) grouped.set(cat, []);
+  for (const item of items) {
+    if (!grouped.has(item.category)) grouped.set(item.category, []);
+    grouped.get(item.category).push(item);
+  }
 
-      return `
-        <div class="col-12 col-sm-6">
-          <article class="product-card" style="background: var(--cream);">
-            ${badgeHtml ? `<div class="mb-2">${badgeHtml}</div>` : ''}
-            <div class="product-card__cat">${escapeHtml(item.category)}</div>
-            <h3 class="product-card__title">
-              <button type="button" class="btn btn-link p-0 text-start text-decoration-none fw-bold" style="color: var(--choco); font-size: inherit;" data-detail-id="${item.id}">
-                ${escapeHtml(item.name)}
-              </button>
-            </h3>
-            <div class="product-card__footer">
-              <span class="product-card__price">${formatPKR(item.price)}</span>
-              ${actionHtml}
-            </div>
-          </article>
-        </div>
-      `;
-    })
-    .join('');
+  const sections = [];
+  for (const [cat, catItems] of grouped.entries()) {
+    if (catItems.length === 0) continue;
+    const iconHtml = getCategoryIconHtml(cat);
+    sections.push(`
+      <section class="cafe-menu__group" aria-label="${escapeHtml(cat)}">
+        <h3 class="cafe-menu__heading">
+          ${iconHtml ? `<span class="cafe-menu__heading-icon" aria-hidden="true">${iconHtml}</span>` : ''}
+          <span>${escapeHtml(cat)}</span>
+        </h3>
+        <ul class="cafe-menu__list">
+          ${catItems.map((item) => renderMenuRow(item, estItems)).join('')}
+        </ul>
+      </section>
+    `);
+  }
+
+  grid.innerHTML = sections.join('');
 }
 
 function openProductModal(itemId) {
@@ -355,8 +428,10 @@ function openProductModal(itemId) {
   document.getElementById('modalProductCat').textContent = item.category;
   document.getElementById('modalProductTitle').textContent = item.name;
   const img = document.getElementById('modalProductImg');
-  img.src = item.image;
-  img.alt = item.name;
+  if (img) {
+    img.src = item.image;
+    img.alt = item.name;
+  }
   document.getElementById('modalProductDesc').textContent = item.description;
   document.getElementById('modalProductIngredients').textContent = item.ingredients;
   document.getElementById('modalProductAllergens').textContent = item.allergens;
@@ -575,13 +650,19 @@ const HOUR = 60 * MINUTE;
 
 /** Longest notice any custom cake in the estimate needs, in hours (0 if none). */
 function cakeLeadHours(est) {
+  const minimum = ORDER_RULES.customCakeNoticeDays * 24;
   return est.items.reduce((max, item) => {
     if (!item.isCustomCake) return max;
-    // Cakes added before leadHours was stored carry it in their description
-    const fromMeta = Number((item.meta || '').match(/needs (\d+)h notice/)?.[1]);
-    return Math.max(max, item.leadHours || fromMeta || 24);
+    // Older saved cakes carry their notice in the description ("needs 48h notice" / "needs 5 days’ notice")
+    const meta = item.meta || '';
+    const metaHours = Number(meta.match(/needs (\d+)h notice/)?.[1]) || Number(meta.match(/needs (\d+) days/)?.[1]) * 24 || 0;
+    // Never less than the standard custom-cake rule, even for cakes saved under the old 24h rule
+    return Math.max(max, item.leadHours || 0, metaHours, minimum);
   }, 0);
 }
+
+/** "3 days’" for whole days, otherwise "36 hours’". */
+const noticeLabel = (hours) => (hours % 24 === 0 ? `${hours / 24} days’` : `${hours} hours’`);
 
 function openingOn(date, addDays = 0) {
   const d = new Date(date);
@@ -656,7 +737,7 @@ function computeEta(est, distanceKm) {
       noticeIsError = true;
     } else if (scheduled < earliestArrival) {
       notice = lead
-        ? `Your custom cake needs ${lead} hours’ notice, so the earliest we can deliver is ${formatWhen(earliestArrival)}.`
+        ? `Your custom cake needs ${noticeLabel(lead)} notice, so the earliest we can deliver is ${formatWhen(earliestArrival)}.`
         : `That’s too soon. The earliest we can deliver is ${formatWhen(earliestArrival)}.`;
       noticeIsError = true;
     } else {
@@ -664,7 +745,7 @@ function computeEta(est, distanceKm) {
       arrivalEnd = new Date(scheduled.getTime() + (travel.max - travel.min) * MINUTE);
     }
   } else if (lead) {
-    notice = `Your custom cake needs ${lead} hours’ notice, so the earliest ${pickup ? 'pickup' : 'delivery'} is ${formatWhen(earliestArrival)}.`;
+    notice = `Your custom cake needs ${noticeLabel(lead)} notice, so the earliest ${pickup ? 'pickup' : 'delivery'} is ${formatWhen(earliestArrival)}.`;
   }
 
   const sameDayAsap = !scheduled && start === now;
@@ -697,8 +778,10 @@ function renderReceiptAndEta() {
     } else {
       listEl.innerHTML = est.items
         .map(
-          (item) => `
-          <div class="d-flex justify-content-between align-items-start gap-2 py-2 border-bottom border-dark border-opacity-10">
+          (item) => {
+            const isNew = !prevReceiptItemIds.has(item.id);
+            return `
+          <div class="d-flex justify-content-between align-items-start gap-2 py-2 receipt-line${isNew ? ' receipt-line--entering' : ''}">
             <div>
               <div class="fw-bold" style="color: var(--choco);">${escapeHtml(item.name)}</div>
               ${item.meta ? `<div class="opacity-75" style="font-size:0.75rem;">${escapeHtml(item.meta)}</div>` : ''}
@@ -710,10 +793,12 @@ function renderReceiptAndEta() {
             </div>
             <div class="fw-bold text-nowrap">${formatPKR(item.price * item.qty)}</div>
           </div>
-        `
+        `;
+          }
         )
         .join('');
     }
+    prevReceiptItemIds = new Set(est.items.map((item) => item.id));
   }
 
   const subtotal = est.items.reduce((sum, item) => sum + item.price * item.qty, 0);
@@ -740,10 +825,14 @@ function renderReceiptAndEta() {
     }
   }
   if (taxEl) taxEl.textContent = formatPKR(tax);
-  if (totalEl) totalEl.textContent = formatPKR(total);
+  if (totalEl) {
+    animateTotalCount(totalEl, prevTotalValue, total);
+    prevTotalValue = total;
+  }
   if (pointsEl) pointsEl.textContent = `Earn +${pointsEarned} Sweet Points`;
 
   const eta = computeEta(est, distanceKm);
+  updateSectorMap(est);
   const prepEl = document.getElementById('etaPrepRange');
   const travelEl = document.getElementById('etaTravelRange');
   const totalEtaEl = document.getElementById('etaTotalRange');
@@ -777,6 +866,7 @@ function useEarliestSlot(date) {
   est.scheduleTime = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
   saveEstimate(est);
   hydrateFormFromState();
+  updateInfoStrip();
   renderReceiptAndEta();
 }
 
@@ -792,9 +882,10 @@ function startCountdownTimer() {
     cutoff.setHours(BAKERY.sameDayCutoffHour, 0, 0, 0);
     const diff = cutoff.getTime() - now.getTime();
     if (diff > 0) {
-      el.textContent = `Order in ${formatCountdown(diff)} for delivery today`;
+      const digits = formatCountdown(diff).split(':').join(' : ');
+      el.innerHTML = `<span class="countdown-clock__digits">${digits}</span> <span class="countdown-clock__label">left to order for same-day delivery</span>`;
     } else {
-      el.textContent = 'Same-day cutoff (8:00 PM) passed — next-day delivery open';
+      el.innerHTML = `<span class="countdown-clock__label">Same-day cutoff (${formatTime12h(BAKERY.sameDayCutoffHour)}) passed — next-day delivery open</span>`;
     }
   };
 
@@ -829,6 +920,103 @@ async function handleCopyEstimate() {
   } catch {
     if (btn) btn.textContent = 'Copy ready';
   }
+}
+
+let scooterAnimFrame = null;
+let lastAnimatedSector = null;
+
+function updateSectorMap(est) {
+  const svg = document.getElementById('islamabadSectorMap');
+  if (!svg) return;
+  const route = document.getElementById('sectorMapRoute');
+  const scooter = document.getElementById('sectorMapScooter');
+  const isPickup = est.fulfillmentMode === 'pickup';
+  const selectedId = !isPickup ? est.sectorId : '';
+
+  svg.querySelectorAll('.sector-map__cell').forEach((cell) => {
+    cell.classList.toggle('is-selected', Boolean(selectedId && cell.dataset.sector === selectedId));
+  });
+
+  if (isPickup || !selectedId) {
+    if (route) route.setAttribute('d', '');
+    if (scooter) scooter.setAttribute('hidden', '');
+    lastAnimatedSector = null;
+    return;
+  }
+
+  const targetCell = svg.querySelector(`.sector-map__cell[data-sector="${selectedId}"] rect`);
+  if (!route || !scooter) return;
+  if (!targetCell) {
+    // No cell for this sector: clear the old route rather than leave it pointing elsewhere.
+    route.setAttribute('d', '');
+    scooter.setAttribute('hidden', '');
+    lastAnimatedSector = null;
+    return;
+  }
+
+  const startX = 206;
+  const startY = 73;
+  const endX = Number(targetCell.getAttribute('x')) + Number(targetCell.getAttribute('width')) / 2;
+  const endY = Number(targetCell.getAttribute('y')) + Number(targetCell.getAttribute('height')) / 2;
+  const midX = (startX + endX) / 2;
+  const midY = Math.min(startY, endY) - 22;
+
+  route.setAttribute('d', `M ${startX} ${startY} Q ${midX} ${midY} ${endX} ${endY}`);
+  scooter.removeAttribute('hidden');
+
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const totalLen = route.getTotalLength();
+
+  if (reducedMotion || lastAnimatedSector === selectedId) {
+    const pt = route.getPointAtLength(totalLen * 0.65);
+    scooter.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+    lastAnimatedSector = selectedId;
+    return;
+  }
+
+  lastAnimatedSector = selectedId;
+  if (scooterAnimFrame) cancelAnimationFrame(scooterAnimFrame);
+  const duration = 650;
+  const start = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const pt = route.getPointAtLength(totalLen * eased * 0.75);
+    scooter.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
+    if (t < 1) {
+      scooterAnimFrame = requestAnimationFrame(step);
+    } else {
+      scooterAnimFrame = null;
+    }
+  };
+  scooterAnimFrame = requestAnimationFrame(step);
+}
+
+function animateTotalCount(el, fromVal, toVal) {
+  if (totalAnimFrame) {
+    cancelAnimationFrame(totalAnimFrame);
+    totalAnimFrame = null;
+  }
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion || fromVal === toVal) {
+    el.textContent = formatPKR(toVal);
+    return;
+  }
+  const duration = 280;
+  const start = performance.now();
+  const step = (now) => {
+    const progress = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(fromVal + (toVal - fromVal) * eased);
+    el.textContent = formatPKR(current);
+    if (progress < 1) {
+      totalAnimFrame = requestAnimationFrame(step);
+    } else {
+      el.textContent = formatPKR(toVal);
+      totalAnimFrame = null;
+    }
+  };
+  totalAnimFrame = requestAnimationFrame(step);
 }
 
 function escapeHtml(str) {

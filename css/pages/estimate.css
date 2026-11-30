@@ -200,14 +200,15 @@
   flex-shrink: 0;
 }
 
-/* Sticky Receipt Card with Scalloped Top Edge */
+/* Sticky Receipt Card with Scalloped Top Edge & Zig-Zag Bottom Edge */
 .receipt-card {
   position: relative;
   background-color: var(--tan);
-  border-radius: 0 0 24px 24px;
-  padding: 1.5rem 1.35rem;
+  border-radius: 0;
+  padding: 1.5rem 1.35rem 1.75rem;
   box-shadow: var(--shadow-soft);
   margin-top: 12px;
+  margin-bottom: 12px;
 }
 
 .receipt-card::before {
@@ -222,6 +223,75 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q12 -4 24 12 Z' fill='%23F3D9BF'/%3E%3C/svg%3E");
 }
 
+.receipt-card::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background-repeat: repeat-x;
+  background-size: 16px 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10' preserveAspectRatio='none'%3E%3Cpolygon points='0,0 8,10 16,0' fill='%23F3D9BF'/%3E%3C/svg%3E");
+}
+
+.receipt-card__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.receipt-card__wordmark {
+  font-family: var(--font-logo);
+  font-size: 1.15rem;
+  color: var(--choco);
+  letter-spacing: 0.01em;
+}
+
+.receipt-card__date {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--choco-muted);
+}
+
+.receipt-divider {
+  border: 0;
+  border-top: 1.5px dashed rgba(59, 35, 20, 0.24);
+  margin: 0.75rem 0;
+  opacity: 1;
+}
+
+.receipt-line {
+  border-bottom: 1px dashed rgba(59, 35, 20, 0.16);
+}
+
+.receipt-line:last-child {
+  border-bottom: 0;
+}
+
+@keyframes receiptPrintIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.receipt-line--entering {
+  animation: receiptPrintIn 260ms var(--ease-snappy) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receipt-line--entering {
+    animation: none;
+  }
+}
+
 @media (min-width: 992px) {
   .receipt-card {
     position: sticky;
@@ -229,17 +299,193 @@
   }
 }
 
-/* Countdown pill */
-.countdown-pill {
+/* Hero Countdown Clock */
+.countdown-clock {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
   background-color: var(--butter);
   color: var(--choco);
-  border-radius: var(--radius-pill);
-  padding: 0.4rem 1rem;
+  border-radius: var(--radius-card);
+  padding: 0.75rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.countdown-clock__digits {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-clock__label {
   font-size: 0.85rem;
   font-weight: 700;
+}
+
+/* Compact Info Strip */
+.est-info-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  background-color: var(--tan);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 0.9rem 1.25rem;
+}
+
+.est-info-strip__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.est-info-strip__tag {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--terracotta);
+}
+
+.est-info-strip__note {
+  font-size: 0.8rem;
+  color: var(--choco-muted);
+}
+
+.est-info-strip__metrics {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.est-info-strip__metric {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cream);
+  border-radius: 12px;
+  padding: 0.35rem 0.75rem;
+  text-align: center;
+}
+
+.est-info-strip__metric-label {
+  font-size: 0.7rem;
+  color: var(--choco-muted);
+  font-weight: 600;
+}
+
+.est-info-strip__metric-val {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--choco);
+}
+
+.est-info-strip__track {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.est-info-strip__track .crumb-input--sm {
+  width: 150px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+}
+
+/* Islamabad Sector SVG Map */
+.sector-map-wrap {
+  background-color: var(--cream);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 0.75rem;
+}
+
+.sector-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sector-map__cell rect {
+  fill: var(--tan);
+  stroke: rgba(59, 35, 20, 0.22);
+  stroke-width: 1.2;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.sector-map__cell text {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--choco);
+  text-anchor: middle;
+}
+
+.sector-map__cell.is-bakery rect {
+  fill: var(--butter);
+  stroke: var(--terracotta);
+  stroke-width: 1.6;
+}
+
+.sector-map__cell.is-selected rect {
+  fill: var(--terracotta);
+  stroke: var(--choco);
+  stroke-width: 1.8;
+}
+
+.sector-map__cell.is-selected text {
+  fill: var(--cream);
+}
+
+.sector-map__pin path {
+  fill: var(--terracotta);
+  stroke: var(--choco);
+  stroke-width: 1.4;
+}
+
+.sector-map__route {
+  stroke: var(--terracotta);
+  stroke-width: 2.2;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+}
+
+/* ETA Summary Row below map */
+.eta-summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.eta-summary-row__item {
+  background-color: var(--cream);
+  border-radius: 14px;
+  padding: 0.65rem 0.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.eta-summary-row__item--total {
+  border: 2px solid var(--terracotta);
+}
+
+.eta-summary-row__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--choco-muted);
+}
+
+.eta-summary-row__val {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--choco);
 }
 
 /* Earliest-time notice (custom cake notice, too-early or out-of-hours schedule) */
@@ -269,4 +515,173 @@
 
 .est-arrival:empty {
   display: none;
+}
+
+/* ==========================================================================
+   Printed Café-Menu List (#menuGrid)
+   ========================================================================== */
+.cafe-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cafe-menu__group {
+  background-color: rgba(252, 235, 216, 0.72);
+  border: 1.5px solid rgba(59, 35, 20, 0.1);
+  border-radius: 20px;
+  padding: 1rem 1.15rem;
+}
+
+.cafe-menu__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--choco);
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px dashed rgba(59, 35, 20, 0.18);
+}
+
+.cafe-menu__heading-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--terracotta);
+  flex-shrink: 0;
+}
+
+.cafe-menu__heading-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.cafe-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.cafe-menu__row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.cafe-menu__name {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--choco);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.cafe-menu__name:hover {
+  color: var(--terracotta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cafe-menu__badge {
+  display: inline-block;
+  background-color: var(--butter);
+  color: var(--choco);
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-pill);
+}
+
+.cafe-menu__leader {
+  flex: 1 1 16px;
+  min-width: 12px;
+  border-bottom: 2px dotted rgba(59, 35, 20, 0.25);
+  transform: translateY(-3px);
+}
+
+.cafe-menu__price {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--choco);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cafe-menu__add-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--choco);
+  background-color: var(--cream);
+  color: var(--choco);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.cafe-menu__add-btn:hover {
+  background-color: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--cream);
+}
+
+.cafe-menu__stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background-color: var(--choco);
+  color: var(--cream);
+  border-radius: var(--radius-pill);
+  padding: 0.15rem 0.35rem;
+  flex-shrink: 0;
+}
+
+.cafe-menu__step-btn {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font-weight: 800;
+  font-size: 0.9rem;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cafe-menu__qty {
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-width: 1.1rem;
+  text-align: center;
 }
