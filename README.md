@@ -19,14 +19,14 @@ Theme #20: Home Bakery
 | Demo login session persists using browser storage | State & Memory | Login / Logout | Tayyab Nisar |
 | Search, category filters and sorting | Interaction | Menu | Muhammad Fahad |
 | Continent filter buttons | Interaction | World Desserts | Arooj Fatima |
-| Allergen filters ("No nuts", "No egg", "No dairy") | Interaction | Allergy Info | Imaan Asghar |
+| Earning rewards through different ways | Interaction | Sweet Rewards | Imaan Asghar |
 | Mobile hamburger navigation | Interaction | Home | Mian Muhammad Hashir |
 | Quantity totals and subtotal calculation | Logic & Calculation | Cart | Tayyab Nisar |
 | Promo codes (MITHAI10, WELCOME200) and checkout total | Logic & Calculation | Cart | Tayyab Nisar |
 | Cake options (shape, size, layers, sponge, filling, finish, colour, toppings, dietary) rendered from config | Data & Display | Cake Studio | Imaan Asghar |
 | Pure CSS 3D cake: drag to turn, open layers, tap a layer to change its sponge, cut a slice, keyboard controls | Interaction | Cake Studio | Imaan Asghar |
 | Live cake price breakdown, notice period and Sweet Points preview at the member's tier rate | Logic & Calculation | Cake Studio | Imaan Asghar |
-| Cake message with 24-character limit and counter, delivery date chips, plus notes | Forms & Input | Cake Studio | Imaan Asghar |
+| Cake message with 24-character limit, delivery date chips, plus notes | Forms & Input | Cake Studio | Imaan Asghar |
 | Cake draft and saved designs (with canvas thumbnails) kept between visits; custom cake sent to the estimator | State & Memory | Cake Studio | Imaan Asghar |
 | Points balance, lifetime points, tier badge and count-up animation | Data & Display | Rewards | Imaan Asghar |
 | Tier based on lifetime points, so redeeming never lowers it; progress to next tier and points expiry | Logic & Calculation | Rewards | Imaan Asghar |
@@ -46,7 +46,7 @@ Theme #20: Home Bakery
 | Mian Muhammad Hashir | 26I-3278 | Home, About, Contact | Mobile hamburger navigation, contact form validation and success message |
 | Muhammad Fahad | 26I-3224 | Menu, Cakes, Breads | Product cards from JavaScript data, search, category filters, sorting, add to cart |
 | Arooj Fatima | 26I-3243 | Pakistani Sweets, World Desserts, Gluten-Free | Continent filter, gluten-free product filtering, product cards, add to cart |
-| Imaan Asghar | 26I-3282 | Allergy Info, Custom Orders, Events | Allergen filters, custom order form with validation and review summary |
+| Imaan Asghar | 26I-3282 | Custom Orders, Rewards, Delivery Info | Custom order form with validation and delivery estimation on all orders |
 | Tayyab Nisar | 26I-3218 | Cart, Payment, Login / Logout | Cart quantity and totals, promo codes, demo checkout, demo login/sign-up with browser storage |
 
 ## Cake Studio, Rewards and Estimator (Imaan Asghar)
